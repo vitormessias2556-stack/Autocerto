@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AutoCerto</title>
+<meta name="description" content="Consulta rápida do Manual Brasileiro de Fiscalização de Trânsito (MBFT): fichas e Parte Geral.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101f36">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AutoCerto">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--navy:#101f36;--navy2:#182b4a;--or:#f19f0b;--or2:#c97f00;
+--bg:light-dark(#eef1f6,#0b1628);--card:light-dark(#ffffff,#13233d);--ink:light-dark(#0f1b2e,#e8edf5);--mut:light-dark(#56627a,#9aa8c0);--line:light-dark(#dbe1ea,#233757);
+--leve:#2f80ed;--media:#e2b007;--grave:#f07d0b;--gravissima:#e0342b;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+h1,h2,h3,.brand,.code{font-family:Archivo,system-ui,sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px}
+header img{width:36px;height:40px}
+.brand{font-weight:800;font-size:22px;line-height:1;letter-spacing:-.01em}
+.brand b{color:var(--or)}
+.tag{font-size:11px;letter-spacing:.08em;color:#c9d3e3;margin-top:3px}
+#back{display:none;align-items:center;gap:4px;flex:none;height:44px;padding:0 14px 0 10px;border-radius:12px;border:1px solid #2d4570;background:var(--navy2);color:#fff;font-weight:700;font-size:16px}
+#back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#back.on{display:inline-flex}
+#back.on~img{display:none}
+header .grow{flex:1}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #23395e}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;text-decoration:none;color:#aab6cb;font-size:12px;font-weight:600;min-height:60px}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--or)}
+
+main{max-width:860px;margin:0 auto;padding:0 14px}
+.hero{background:var(--navy);color:#fff;margin:0 -14px;padding:18px 18px 26px;border-radius:0 0 22px 22px}
+.hero h1{font-size:30px;line-height:1.08;margin:4px 0 14px;font-weight:800}
+.hero h1 b{color:var(--or)}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:17px;padding:15px 48px 15px 46px;border-radius:14px;border:2px solid transparent;background:#fff;color:#0f1b2e}
+.search input:focus{border-color:var(--or);outline:none}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:22px;height:22px;stroke:#56627a;fill:none;stroke-width:2.2}
+.search .clr{position:absolute;right:4px;top:50%;translate:0 -50%;width:44px;height:44px;border:0;background:none;color:#56627a;font-size:22px;display:none}
+.search.has .clr{display:block}
+.hint{font-size:13px;color:#b8c4d8;margin-top:8px}
+
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.qbtn{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;min-height:72px;font-weight:700;font-size:16px;line-height:1.2}
+.qbtn span.ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:var(--or)}
+.qbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qbtn small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+
+h2.sec{font-size:19px;margin:22px 0 10px;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;height:40px;font-weight:600;font-size:15px}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .chips button.on{background:var(--or);color:#101f36;border-color:var(--or)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button.on{background:var(--or);color:#101f36;border-color:var(--or)}}
+.count{font-size:14px;color:var(--mut);margin:8px 2px}
+
+.list{display:grid;gap:10px;margin-bottom:16px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--g,#999);border-radius:14px;padding:12px 14px;text-decoration:none}
+.item .code{font-weight:800;font-size:17px;white-space:nowrap}
+.item .t{font-weight:600;line-height:1.3}
+.item .m{grid-column:2;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:var(--g)}
+.pill.media{color:#2a2100}
+.more{display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;margin:4px 0 20px}
+
+.fhead{background:var(--navy);color:#fff;margin:0 -14px;padding:16px 18px 20px;border-radius:0 0 22px 22px}
+.fhead .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fhead .code{font-size:34px;font-weight:800;line-height:1;color:var(--or)}
+.fhead h1{font-size:22px;line-height:1.2;margin:10px 0 6px;font-weight:700}
+.fhead .art{color:#c9d3e3;font-size:15px}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.acts button,.acts a{height:44px;padding:0 14px;border-radius:12px;border:1px solid #2d4570;background:var(--navy2);color:#fff;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.acts .fav.on{background:var(--or);color:#101f36;border-color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cell.w{grid-column:1/-1}
+.cell .k{font-size:12px;color:var(--mut);font-weight:600}
+.cell .v{font-weight:700;line-height:1.3}
+.cell.big .v{font-size:26px;font-family:Archivo,sans-serif;font-weight:800}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.tip .k{font-size:12px;color:var(--mut);font-weight:600}
+
+details.box{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+details.box summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;font-weight:700;font-size:17px;min-height:52px;cursor:pointer}
+details.box summary::-webkit-details-marker{display:none}
+details.box summary .n{margin-left:auto;font-size:13px;color:var(--mut);font-weight:600}
+details.box summary::after{content:"";width:10px;height:10px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);rotate:45deg;margin:-4px 4px 0 4px;transition:rotate .15s}
+details.box[open] summary::after{rotate:225deg;margin-top:4px}
+details.box .dot{width:12px;height:12px;border-radius:50%;flex:none}
+ol.it{list-style:none;margin:0;padding:0 14px 12px}
+ol.it li{padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+ol.it li .num{flex:none;min-width:30px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+ol.it li.sub{padding-left:22px}
+ol.it li .tx{flex:1}
+.cp{flex:none;height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:none;font-size:13px;font-weight:700;align-self:flex-start}
+.cp.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+a.ref{color:var(--or2);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) a.ref{color:var(--or)}}
+:root[data-theme=dark] a.ref{color:var(--or)}
+.note{font-size:13px;color:var(--mut);padding:0 14px 12px}
+.info p{margin:0;padding:8px 14px;border-top:1px solid var(--line);font-size:15px}
+
+.pg h1{font-size:24px;margin:26px 0 8px;line-height:1.15;padding-top:8px;border-top:3px solid var(--or)}
+.pg h2{font-size:18px;margin:20px 0 6px;line-height:1.25}
+.pg p{margin:0 0 10px;max-width:70ch}
+.pg .src{font-size:13px;color:var(--mut)}
+.toc{position:sticky;top:60px;z-index:10;background:var(--bg);padding:10px 0;margin:0}
+.toc select{width:100%;font:inherit;font-size:16px;font-weight:600;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.install{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0}
+.install h3{margin:0 0 6px;font-size:17px}
+.install p{margin:4px 0;font-size:15px}
+footer{font-size:13px;color:var(--mut);padding:18px 2px 10px;line-height:1.45}
+footer a{color:inherit}
+#load{padding:40px 10px;text-align:center;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));translate:-50% 0;background:#0f1b2e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button id="back" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>
+  <img src="mark.png" alt="">
+  <div class="grow"><div class="brand">Auto<b>Certo</b></div><div class="tag">FISCALIZAÇÃO DE TRÂNSITO</div></div>
+</header>
+<main id="app"><div id="load">Carregando o manual…</div></main>
+<nav class="tabs" aria-label="Menu">
+  <a href="#inicio" data-t="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+  <a href="#fichas" data-t="fichas"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Fichas</a>
+  <a href="#parte-geral" data-t="parte-geral"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Parte geral</a>
+  <a href="#favoritos" data-t="favoritos"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Favoritos</a>
+</nav>
+<div id="toast" role="status"></div>
+<script>
+{
+const PDF='https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/mbvt20222.pdf';
+const app=document.getElementById('app'),back=document.getElementById('back'),toast=document.getElementById('toast');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const GC={'Leve':'var(--leve)','Média':'var(--media)','Grave':'var(--grave)','Gravíssima':'var(--gravissima)'};
+const gcol=g=>GC[g]||'#8a94a6';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('ac-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ac-'+k,JSON.stringify(v))}catch(e){}}};
+let F=[],PG=[],byCode={},state={q:store.get('q',''),g:store.get('g','Todas'),n:40};
+let favs=store.get('favs',[]),recent=store.get('recent',[]);
+
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),1600)}
+const slug=c=>'f-'+c;
+
+function linkCodes(t){
+  return esc(t).replace(/\b(\d{3})\s?-\s?(\d{2})\b/g,(m,a,b)=>{const c=a+'-'+b;return byCode[c]?`<a class="ref" href="#${slug(c)}">${c}</a>`:m})
+    .replace(/(Vide (a )?Parte Geral( deste Manual)?)/gi,'<a class="ref" href="#parte-geral">$1</a>');
+}
+function search(q,g){
+  const nq=norm(q).trim();let r=F;
+  if(g&&g!=='Todas')r=r.filter(f=>f.gravidade===g);
+  if(!nq)return r;
+  const code=nq.replace(/[^0-9]/g,'');
+  const artM=nq.match(/^(?:art\.?\s*)?(\d{2,3})(?:\s*,?\s*(.*))?$/);
+  const words=nq.split(/\s+/).filter(Boolean);
+  const sc=f=>{
+    let s=0;const c=f.codigo.replace('-','');
+    if(/^\d{3,5}$/.test(code)&&code.length>=3&&c.startsWith(code)&&/^[\d\s-]+$/.test(nq))s+=100;
+    const am=norm(f.amparo);
+    if(artM){const num=artM[1];const re=new RegExp('art\\.?\\s*'+num+'\\b');if(re.test(am)){s+=60;if(artM[2]){const t=norm(artM[2]).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(new RegExp(num+'\\b[^a-z0-9]*'+t+'\\b').test(am))s+=40}}}
+    const hay=f._h;let all=true;for(const w of words){if(!hay.includes(w)){all=false;break}}
+    if(all){s+=30;if(norm(f.resumo).includes(nq))s+=15}
+    return s};
+  return r.map(f=>[sc(f),f]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+}
+function itemHTML(f){
+  return `<a class="item" href="#${slug(f.codigo)}" style="--g:${gcol(f.gravidade)}">
+    <span class="code">${esc(f.codigo)}</span><span class="t">${esc(f.resumo)}</span>
+    <span class="m"><span class="pill ${f.gravidade==='Média'?'media':''}" style="--g:${gcol(f.gravidade)}">${esc(f.gravidade)}</span><span>${esc(f.amparo)}</span><span>${/^\d/.test(f.pontuacao)?esc(f.pontuacao.split(' ')[0])+' pts':esc(f.pontuacao)}</span></span></a>`;
+}
+const searchBox=(ph)=>`<div class="search ${state.q?'has':''}"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+  <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="${ph}" value="${esc(state.q)}" aria-label="Buscar ficha"><button class="clr" id="clr" aria-label="Limpar">×</button></div>`;
+const G=['Todas','Leve','Média','Grave','Gravíssima'];
+
+function viewHome(){
+  const rec=recent.map(c=>byCode[c]).filter(Boolean).slice(0,5);
+  app.innerHTML=`<section class="hero"><h1>Qual infração você <b>procura?</b></h1>
+    ${searchBox('Código, artigo ou palavra')}
+    <div class="hint">Ex.: 518-51 · art 230 · cinto · celular · estacionar</div></section>
+  <div class="quick">
+    <a class="qbtn" href="#fichas"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Fichas<small>${F.length} enquadramentos</small></span></a>
+    <a class="qbtn" href="#parte-geral"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></span><span>Parte geral<small>Regras e conceitos</small></span></a>
+    <a class="qbtn" href="#medidas"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Medidas administrativas<small>Retenção, remoção…</small></span></a>
+    <a class="qbtn" href="#favoritos"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><span>Favoritos<small>${favs.length} salvas</small></span></a>
+  </div>
+  <h2 class="sec">Por gravidade</h2>
+  <div class="quick">${G.slice(1).map(g=>`<a class="qbtn" href="#fichas" data-g="${g}" style="border-left:6px solid ${gcol(g)}"><span>${g}<small>${F.filter(f=>f.gravidade===g).length} fichas</small></span></a>`).join('')}</div>
+  ${rec.length?`<h2 class="sec">Vistas recentemente</h2><div class="list">${rec.map(itemHTML).join('')}</div>`:''}
+  <div class="install"><h3>Coloque na tela do celular</h3>
+    <p><b>Android (Chrome):</b> toque em ⋮ e depois em “Adicionar à tela inicial”.</p>
+    <p><b>iPhone (Safari):</b> toque em Compartilhar e depois em “Adicionar à Tela de Início”.</p></div>
+  ${foot()}`;
+  const q=document.getElementById('q');
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){state.q=q.value;store.set('q',state.q);state.n=40;go('fichas')}});
+  q.addEventListener('input',()=>q.parentNode.classList.toggle('has',!!q.value));
+  document.getElementById('clr').onclick=()=>{q.value='';q.parentNode.classList.remove('has');q.focus()};
+  app.querySelectorAll('[data-g]').forEach(a=>a.addEventListener('click',()=>{state.g=a.dataset.g;state.q='';store.set('g',state.g);store.set('q','')}));
+}
+function viewList(){
+  app.innerHTML=`<div style="padding-top:14px">${searchBox('Código, artigo ou palavra')}</div>
+  <div class="chips" role="group" aria-label="Gravidade">${G.map(g=>`<button data-g="${g}" class="${state.g===g?'on':''}">${g}</button>`).join('')}</div>
+  <div class="count" id="cnt"></div><div class="list" id="res"></div><div id="mr"></div>${foot()}`;
+  const q=document.getElementById('q'),res=document.getElementById('res'),cnt=document.getElementById('cnt'),mr=document.getElementById('mr');
+  const draw=()=>{const r=search(state.q,state.g);cnt.textContent=r.length+(r.length===1?' ficha':' fichas')+(state.q?` para “${state.q}”`:'');
+    res.innerHTML=r.length?r.slice(0,state.n).map(itemHTML).join(''):`<div class="empty"><b>Nada encontrado</b>Tente outra palavra, o código (ex.: 605-03) ou o artigo (ex.: art 181).</div>`;
+    mr.innerHTML=r.length>state.n?`<button class="more" id="more">Mostrar mais (${r.length-state.n})</button>`:'';
+    const m=document.getElementById('more');if(m)m.onclick=()=>{state.n+=60;draw()}};
+  let t;q.addEventListener('input',()=>{q.parentNode.classList.toggle('has',!!q.value);clearTimeout(t);t=setTimeout(()=>{state.q=q.value;state.n=40;store.set('q',state.q);draw()},120)});
+  document.getElementById('clr').onclick=()=>{q.value='';state.q='';store.set('q','');q.parentNode.classList.remove('has');draw();q.focus()};
+  app.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{state.g=b.dataset.g;store.set('g',state.g);state.n=40;app.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+  draw();
+}
+function items(arr,copy){
+  return `<ol class="it">${arr.map(t=>{const m=t.match(/^(\d+(?:\.\d+)*)\s*\.?\s*(.*)$/s);const n=m?m[1]:'',tx=m?m[2]:t;
+    return `<li class="${n.includes('.')?'sub':''}"><span class="num">${esc(n)}</span><span class="tx">${linkCodes(tx)}</span>${copy?`<button class="cp" data-c="${esc(tx)}">Copiar</button>`:''}</li>`}).join('')}</ol>`;
+}
+function box(title,color,arr,open,copy){
+  if(!arr||!arr.length)return '';
+  return `<details class="box" ${open?'open':''}><summary><span class="dot" style="background:${color}"></span>${title}<span class="n">${arr.length}</span></summary>${items(arr,copy)}</details>`;
+}
+function viewFicha(c){
+  const f=byCode[c];if(!f){app.innerHTML=`<div class="empty"><b>Ficha ${esc(c)} não encontrada</b><a href="#fichas">Ver todas as fichas</a></div>`;return}
+  recent=[c,...recent.filter(x=>x!==c)].slice(0,12);store.set('recent',recent);
+  const fav=favs.includes(c);
+  app.innerHTML=`<section class="fhead"><div class="top"><span class="code">${esc(f.codigo)}</span><span class="pill ${f.gravidade==='Média'?'media':''}" style="--g:${gcol(f.gravidade)};font-size:14px;padding:3px 12px">${esc(f.gravidade)}</span></div>
+    <h1>${esc(f.resumo)}</h1><div class="art">${esc(f.amparo.replace(/\.\s*$/,""))} do CTB</div>
+    <div class="acts"><button class="fav ${fav?'on':''}" id="fav">${fav?'★ Favorita':'☆ Favoritar'}</button><button id="cpf">Copiar resumo</button><a href="${PDF}#page=${f.pagina}" target="_blank" rel="noopener">PDF oficial ↗</a></div></section>
+  <div class="grid">
+    <div class="cell big"><div class="k">Pontuação</div><div class="v">${esc(f.pontuacao)}</div></div>
+    <div class="cell"><div class="k">Penalidade</div><div class="v">${esc(f.penalidade)}</div></div>
+    <div class="cell w"><div class="k">Medida administrativa</div><div class="v">${linkCodes(f.medida)}</div></div>
+    <div class="cell"><div class="k">Infrator</div><div class="v">${esc(f.infrator)}</div></div>
+    <div class="cell"><div class="k">Constatação</div><div class="v">${esc(f.constatacao)}</div></div>
+    <div class="cell"><div class="k">Pode ser crime?</div><div class="v">${esc(f.crime)}</div></div>
+    <div class="cell"><div class="k">Competência</div><div class="v" style="font-weight:600;font-size:15px">${esc(f.competencia)}</div></div>
+  </div>
+  <div class="tip"><div class="k">Tipificação do enquadramento</div>${linkCodes(f.tipificacao)}</div>
+  ${box('Quando autuar','var(--ok)',f.autuar,true)}
+  ${box('Quando NÃO autuar','var(--gravissima)',f.naoAutuar,true)}
+  ${box('Definições e procedimentos','var(--leve)',f.definicoes,false)}
+  ${box('Exemplos para o campo de observações','var(--or)',f.exemplos,false,true)}
+  ${f.info&&f.info.length?`<details class="box"><summary><span class="dot" style="background:#8a94a6"></span>Informações complementares<span class="n">${f.info.length}</span></summary><p class="note">Esta parte pode ter tabelas. Se algo parecer desalinhado, confira no <a class="ref" href="${PDF}#page=${f.pagina}" target="_blank" rel="noopener">PDF oficial</a>.</p><div class="info">${f.info.map(p=>`<p>${linkCodes(p)}</p>`).join('')}</div></details>`:''}
+  ${foot()}`;
+  document.getElementById('fav').onclick=e=>{const b=e.currentTarget;favs=favs.includes(c)?favs.filter(x=>x!==c):[c,...favs];store.set('favs',favs);const on=favs.includes(c);b.classList.toggle('on',on);b.textContent=on?'★ Favorita':'☆ Favoritar';say(on?'Salva nos favoritos':'Removida dos favoritos')};
+  document.getElementById('cpf').onclick=()=>copy(`${f.codigo} – ${f.resumo} (${f.amparo} CTB) – ${f.gravidade}, ${f.pontuacao} pts`);
+  app.querySelectorAll('.cp').forEach(b=>b.onclick=()=>copy(b.dataset.c,b));
+}
+function copy(t,b){navigator.clipboard.writeText(t).then(()=>{say('Copiado');if(b){b.classList.add('done');b.textContent='Copiado';setTimeout(()=>{b.classList.remove('done');b.textContent='Copiar'},1500)}}).catch(()=>say('Não foi possível copiar'))}
+function viewPG(anchor){
+  const heads=PG.map((b,i)=>[b,i]).filter(([b])=>b.type!=='p');
+  app.innerHTML=`<div class="toc"><select id="toc" aria-label="Ir para a seção"><option value="">Ir para a seção…</option>${heads.map(([b,i])=>`<option value="pg${i}">${b.type==='h2'?'   ':''}${esc(b.text)}</option>`).join('')}</select></div>
+  <article class="pg">${PG.map((b,i)=>b.type==='p'?`<p>${linkCodes(b.text)}</p>`:`<${b.type} id="pg${i}">${esc(b.text)} <a class="src" href="${PDF}#page=${b.page}" target="_blank" rel="noopener">pág. ${b.page}</a></${b.type}>`).join('')}</article>${foot()}`;
+  document.getElementById('toc').onchange=e=>{const el=document.getElementById(e.target.value);if(el)el.scrollIntoView();e.target.value=''};
+  if(anchor){const i=PG.findIndex(b=>b.type==='h1'&&b.text.startsWith(anchor));if(i>=0)setTimeout(()=>document.getElementById('pg'+i).scrollIntoView(),0)}
+}
+function viewFav(){
+  const l=favs.map(c=>byCode[c]).filter(Boolean);
+  app.innerHTML=`<h2 class="sec" style="margin-top:18px">Favoritos</h2>${l.length?`<div class="list">${l.map(itemHTML).join('')}</div>`:`<div class="empty"><b>Nenhuma ficha salva ainda</b>Abra uma ficha e toque em “☆ Favoritar” para ela aparecer aqui.</div>`}${foot()}`;
+}
+const foot=()=>`<footer>App independente, sem vínculo com órgãos de trânsito. Conteúdo do Manual Brasileiro de Fiscalização de Trânsito (Resolução Contran nº 985/2022), extraído do <a href="${PDF}" target="_blank" rel="noopener">PDF oficial do gov.br</a>. Consulte sempre o texto oficial e as atualizações publicadas.</footer>`;
+
+function go(h){location.hash=h}
+function route(){
+  const h=location.hash.slice(1)||'inicio';
+  let tab=h;
+  if(h.startsWith('f-')){viewFicha(h.slice(2));tab='fichas'}
+  else if(h==='fichas')viewList();
+  else if(h==='parte-geral')viewPG();
+  else if(h==='medidas'){viewPG('8.');tab='parte-geral'}
+  else if(h==='favoritos')viewFav();
+  else {viewHome();tab='inicio'}
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
+  back.classList.toggle('on',h!=='inicio');
+  const y=pos[h];
+  if(h!=='medidas')window.scrollTo(0,goingBack&&y?y:0);
+  if(goingBack&&y)setTimeout(()=>window.scrollTo(0,y),30);
+  goingBack=false;cur=h;
+}
+let stack=[],pos={},cur=location.hash.slice(1)||'inicio',goingBack=false;
+addEventListener('scroll',()=>{pos[cur]=window.scrollY},{passive:true});
+back.onclick=()=>{
+  const h=cur;let to=stack.pop();
+  while(to===h)to=stack.pop();
+  if(!to)to=h.startsWith('f-')?'fichas':'inicio';
+  goingBack=true;skip=true;location.hash=to;
+};
+let skip=false;
+addEventListener('hashchange',()=>{
+  const h=location.hash.slice(1)||'inicio';
+  if(skip)skip=false;
+  else if(stack.length&&stack[stack.length-1]===h){stack.pop();goingBack=true}
+  else stack.push(cur);
+  if(stack.length>50)stack.shift();
+  route();
+});
+Promise.all([fetch('fichas.json').then(r=>r.json()),fetch('parte-geral.json').then(r=>r.json())]).then(([a,b])=>{
+  F=a.sort((x,y)=>x.codigo.localeCompare(y.codigo));PG=b;F.forEach(f=>{byCode[f.codigo]=byCode[f.codigo]||f;f._h=norm([f.codigo,f.resumo,f.tipificacao,f.amparo,f.autuar.join(' ')].join(' '))});
+  route();
+}).catch(()=>{app.innerHTML='<div class="empty"><b>Não foi possível carregar o manual</b>Verifique a internet e recarregue a página.</div>'});
+}
+</script>
+<script>
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
