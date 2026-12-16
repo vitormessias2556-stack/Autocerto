@@ -18,7 +18,11 @@ Funciona no celular, pode ser instalado na tela inicial e funciona sem internet 
 
 PDF oficial do MBFT no gov.br (Resolução Contran 985/2022, versão de jan/2023).
 
-## Publicação (Cloudflare Pages)
+## Publicação (Cloudflare)
+
+Cloudflare Workers: o `wrangler.jsonc` já aponta para `public/` (comando de deploy `npx wrangler deploy`, build vazio).
+
+Ou, se usar Cloudflare Pages:
 
 - Framework preset: **None**
 - Build command: *(vazio)*
