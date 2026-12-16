@@ -142,6 +142,18 @@ footer a{color:inherit}
 .biz ul{margin:0 0 8px;padding-left:20px}
 .biz mark{background:color-mix(in srgb,var(--or) 30%,transparent);color:inherit;border-radius:3px;padding:0 2px}
 .biz .from{font-size:13px;color:var(--mut)}
+.biz .tbl{overflow-x:auto;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px}
+.biz table{border-collapse:collapse;width:100%;font-size:14px}
+.biz th,.biz td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.biz th{background:var(--navy);color:#fff;font-weight:700;white-space:nowrap}
+.biz tr:last-child td{border-bottom:0}
+.biz .dica{background:color-mix(in srgb,var(--or) 14%,transparent);border-left:4px solid var(--or);border-radius:8px;padding:8px 10px}
+.fig{margin:0 0 10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;overflow:hidden}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13px;color:#56627a;padding:4px 4px 0}
+details.ans{border:1px dashed var(--ok);border-radius:10px;margin:8px 0;padding:0 10px}
+details.ans summary::after{display:none}
+details.ans summary{cursor:pointer;font-weight:700;color:var(--ok);padding:9px 0;min-height:40px}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));translate:-50% 0;background:#0f1b2e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -299,14 +311,24 @@ const foot=()=>`<footer>App independente, sem vínculo com órgãos de trânsito
 let EST=null;
 const loadEst=()=>EST?Promise.resolve(EST):fetch('estudos.json').then(r=>r.json()).then(d=>EST=d).catch(()=>({secoes:[]}));
 function fmt(t){
-  // Formatação simples: **negrito**, ==destaque==, linhas com "- " viram lista.
+  // Formatação simples: **negrito**, ==destaque==, "- " lista, "| a | b |" tabela, "> " dica.
   const inl=x=>linkCodes(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<mark>$1</mark>');
-  const out=[];let ul=[];
-  const flush=()=>{if(ul.length){out.push('<ul>'+ul.map(l=>'<li>'+inl(l)+'</li>').join('')+'</ul>');ul=[]}};
-  String(t||'').split('\n').forEach(l=>{const m=l.match(/^\s*[-•]\s+(.*)$/);if(m)ul.push(m[1]);else{flush();if(l.trim())out.push('<p>'+inl(l)+'</p>')}});
+  const out=[];let ul=[],tb=[];
+  const flush=()=>{
+    if(ul.length){out.push('<ul>'+ul.map(l=>'<li>'+inl(l)+'</li>').join('')+'</ul>');ul=[]}
+    if(tb.length){const rows=tb.map(r=>r.replace(/^\s*\||\|\s*$/g,'').split('|').map(c=>c.trim()));
+      out.push('<div class="tbl"><table><thead><tr>'+rows[0].map(c=>'<th>'+inl(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+r.map(c=>'<td>'+inl(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');tb=[]}
+  };
+  String(t||'').split('\n').forEach(l=>{
+    let m;
+    if(/^\s*\|/.test(l)){if(ul.length)flush();tb.push(l);return}
+    if(tb.length)flush();
+    if(m=l.match(/^\s*[-•]\s+(.*)$/))ul.push(m[1]);
+    else{flush();if(m=l.match(/^>\s*(.*)$/))out.push('<p class="dica">'+inl(m[1])+'</p>');else if(l.trim())out.push('<p>'+inl(l)+'</p>')}
+  });
   flush();return out.join('');
 }
-const estItem=(it,sec,open)=>`<details class="box"${open?' open':''}><summary><span class="dot" style="background:var(--or)"></span><span style="flex:1">${esc(it.titulo)}</span></summary><div class="biz">${fmt(it.texto)}${sec?`<p class="from">${esc(sec)}</p>`:''}</div></details>`;
+const estItem=(it,sec,open)=>`<details class="box"${open?' open':''}><summary><span class="dot" style="background:${it.resposta?'var(--ok)':'var(--or)'}"></span><span style="flex:1">${esc(it.titulo)}</span></summary><div class="biz">${it.imagem?`<figure class="fig"><img src="${esc(it.imagem)}" alt="${esc(it.legenda||it.titulo)}" loading="lazy">${it.legenda?`<figcaption>${esc(it.legenda)}</figcaption>`:''}</figure>`:''}${fmt(it.texto)}${it.resposta?`<details class="ans"><summary>Ver resposta</summary>${fmt(it.resposta)}</details>`:''}${sec?`<p class="from">${esc(sec)}</p>`:''}</div></details>`;
 function viewEst(){
   app.innerHTML='<div id="load">Carregando…</div>';
   loadEst().then(d=>{if(cur!=='estudos')return;
@@ -334,7 +356,7 @@ function viewEstSec(id){
     if(!s){app.innerHTML='<div class="empty"><b>Seção não encontrada</b><a href="#estudos">Voltar para Estudos</a></div>';return}
     const it=s.itens||[];
     app.innerHTML=`<section class="fhead"><h1>${esc(s.titulo)}</h1>${s.descricao?`<div class="art">${esc(s.descricao)}</div>`:''}</section>
-      ${it.length?it.map(x=>estItem(x,'',it.length<=3)).join(''):'<div class="empty"><b>Ainda sem bizus aqui</b>Esta seção vai ser preenchida aos poucos.</div>'}${foot()}`;
+      ${it.length?it.map((x,i)=>(x.grupo&&x.grupo!==(it[i-1]||{}).grupo?`<h2 class="sec">${esc(x.grupo)}</h2>`:'')+estItem(x,'',it.length<=3)).join(''):'<div class="empty"><b>Ainda sem bizus aqui</b>Esta seção vai ser preenchida aos poucos.</div>'}${foot()}`;
   });
 }
 
