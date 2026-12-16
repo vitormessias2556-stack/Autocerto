@@ -306,7 +306,7 @@ function fmt(t){
   String(t||'').split('\n').forEach(l=>{const m=l.match(/^\s*[-•]\s+(.*)$/);if(m)ul.push(m[1]);else{flush();if(l.trim())out.push('<p>'+inl(l)+'</p>')}});
   flush();return out.join('');
 }
-const estItem=(it,sec,open)=>`<details class="box"${open?' open':''}><summary><span class="dot" style="background:var(--or)"></span>${esc(it.titulo)}</summary><div class="biz">${fmt(it.texto)}${sec?`<p class="from">${esc(sec)}</p>`:''}</div></details>`;
+const estItem=(it,sec,open)=>`<details class="box"${open?' open':''}><summary><span class="dot" style="background:var(--or)"></span><span style="flex:1">${esc(it.titulo)}</span></summary><div class="biz">${fmt(it.texto)}${sec?`<p class="from">${esc(sec)}</p>`:''}</div></details>`;
 function viewEst(){
   app.innerHTML='<div id="load">Carregando…</div>';
   loadEst().then(d=>{if(cur!=='estudos')return;

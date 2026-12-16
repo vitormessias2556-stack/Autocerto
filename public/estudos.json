@@ -1,11 +1,88 @@
 {
-  "titulo": "Para meus estudos",
-  "secoes": [
+ "titulo": "Para meus estudos",
+ "secoes": [
+  {
+   "id": "motocicleta",
+   "titulo": "Motocicleta",
+   "descricao": "Instrução 1 (OTETRAN RO 22) e bizuário, conferidos com o MBFT.",
+   "itens": [
     {
-      "id": "bizuario",
-      "titulo": "Bizuário",
-      "descricao": "Macetes e dicas rápidas para memorizar.",
-      "itens": []
+     "titulo": "Por que fiscalizar motos",
+     "texto": "Objetivo da instrução: conhecer as normas de circulação dos ciclomotorizados e entender a fiscalização como ferramenta para **prevenir acidentes**.\n- De 2000 a 2016, as mortes de motociclistas cresceram sem parar e passaram as de carro e de pedestres.\n- Em 2021, os acidentes com moto bateram recorde e custaram ==R$ 279 milhões== ao SUS."
+    },
+    {
+     "titulo": "Base legal",
+     "texto": "- **CTB:** arts. 54, 55, 57, 139-A e 244 (e também 169, 187, 192 e 230)\n- **Res. 940/22:** capacete (antes Res. 453)\n- **Res. 943/22:** motofrete e mototáxi\n- **Res. 947/22:** ciclos elétricos (Lei 14.071/2020)\n- **Res. 970/22:** iluminação e sinalização\n- **Res. 966/22 e 916/22:** retrovisores (e Res. 682/17)\n- **Res. 912/22:** equipamentos obrigatórios\n- **Res. 913/22:** pneus (moto não pode usar pneu reformado)\n- **Res. 573/15:** quadriciclo\n- **Res. 452/13 e Port. Inmetro 71/22:** escapamento"
+    },
+    {
+     "titulo": "Mobilidade individual x ciclomotor",
+     "texto": "**Mobilidade individual (autopropelido):**\n- Sem acelerador manual\n- Potência ==até 350 W== e velocidade ==até 25 km/h==\n- Dispensa ACC/CNH, placa e licenciamento\n\n**Ciclomotor:**\n- Potência ==acima de 350 W até 4 kW== (ou motor a combustão ==até 50 cm³==)\n- Velocidade ==acima de 25 até 50 km/h==\n- Exige ==ACC ou CNH A==, placa e capacete\n\n**Pegadinha:** scooter elétrica de 2000 W que chega a 45 km/h é vendida como \"sem CNH, sem placa\", mas é **ciclomotor** e exige documentação."
+    },
+    {
+     "titulo": "Regras básicas: condutor e passageiro (arts. 54 e 55)",
+     "texto": "- **Capacete** para os dois, com viseira ou óculos de proteção e cinta jugular presa.\n- **Condutor** segura o guidom com ==as duas mãos== (709-91).\n- **Passageiro** só no assento suplementar atrás do condutor ou em carro lateral (704-83).\n- **Vestuário de proteção:** está no CTB, mas ainda ==não foi regulamentado==."
+    },
+    {
+     "titulo": "Sem capacete: 703-01 (condutor) e 704-81 (passageiro)",
+     "texto": "Art. 244, I e II. **Gravíssima.**\nConta como \"sem capacete\":\n- Capacete ==pendurado no cotovelo==\n- Capacete tipo ==coquinho, ciclístico ou EPI== (de obra)\n- Capacete não encaixado na cabeça\n\nObservação: \"Capacete encontrava-se pendurado no cotovelo do condutor.\" / \"Condutor utilizava capacete do tipo ciclístico.\""
+    },
+    {
+     "titulo": "Capacete solto ou modular aberto: 520-70",
+     "texto": "Atenção: o enquadramento é o ==art. 169== (dirigir sem atenção), não o 244. **Leve.**\n- Capacete sem estar preso pela **cinta jugular e engate** por baixo do maxilar.\n- Capacete **modular com a queixeira levantada** ou não travada.\n\nRes. 940/22. ==Regularização no local.=="
+    },
+    {
+     "titulo": "Capacete danificado ou sem refletivo: 664-50",
+     "texto": "Art. 230, X (equipamento obrigatório em desacordo). **Grave.**\n- Capacete com **avarias ou danos** que comprometam a eficiência\n- Capacete **sem os refletivos** nas laterais e atrás\n- Capacete sem selo do Inmetro\n\nNa observação, descreva o dano ou o que está faltando."
+    },
+    {
+     "titulo": "Viseira e óculos: 768-42 e 771-42",
+     "texto": "Art. 244, X (condutor, 768-42) e XI (passageiro, 771-42). **Média.**\nAutua quando a viseira ou os óculos:\n- estão ==totalmente levantados== sem proteger os olhos\n- estão em más condições ou com película\n- são escuros (fumê/metalizada) ==à noite==: só a viseira **cristal** vale à noite. As escuras trazem escrito ==USO EXCLUSIVO DIURNO / DAY TIME USE ONLY==\n- são trocados por óculos de sol, de grau ou EPI\n\n**Exceção:** com a moto ==parada na via==, por qualquer motivo, a viseira pode ficar levantada. Ao sair, tem que baixar. ==Não há infração.==\n\n**Sem viseira e sem óculos:** 768-41 (condutor) e 771-41 (passageiro).\n\nObservação: \"Condutor utilizando capacete com a viseira totalmente levantada sem dar proteção total aos olhos. Não utilizava óculos de proteção. Res. 940/22 Contran.\""
+    },
+    {
+     "titulo": "Criança na garupa: 707-21 e 707-22",
+     "texto": "Art. 244, V. **Gravíssima.** ==Regularização no local.==\n- **707-21:** criança com ==menos de 10 anos==.\n- **707-22:** criança que não tem condição de cuidar da própria segurança (não alcança o estribo, tem deficiência ou incapacidade temporária, está engessada)."
+    },
+    {
+     "titulo": "Retrovisores",
+     "texto": "**664-50** (art. 230, X): retrovisor não circular em que ==não cabe um círculo de 78 mm== na parte que reflete. Res. 682/17 e 966/22.\n\n**661-02** (art. 230, VII): troca dos retrovisores originais ==sem constar no CRLV==. Res. 916/22. CRLV recolhido eletronicamente."
+    },
+    {
+     "titulo": "Escapamento",
+     "texto": "**665-31** (art. 230, XI): ==descarga livre==, cano reto, sem silenciador. Res. 912/22. CRLV recolhido eletronicamente.\n\n**665-32** (art. 230, XI): silenciador ==sem o miolo, adulterado ou furado==. Res. 912/22. RRD.\n\n**661-02** (art. 230, VII): ==escapamento paralelo não certificado==. Res. 452/13 e Port. Inmetro 71/22. Só vale se a moto cumprir **todos** estes pontos:\n- até ==450 cc== (ou 25 kW)\n- fabricada de ==2009 em diante==\n- não é de uso off-road\n- custava até ==R$ 25.000== nova (preço de tabela)\n- trocou o escapamento original ==a partir de 24/09/2021==\n\nConsulta de certificado: site do Inmetro (prodcert)."
+    },
+    {
+     "titulo": "Pneus reformados: 664-50",
+     "texto": "Art. 230, X. Moto ==não pode== usar pneu reformado por **remoldagem, recauchutagem ou recapagem**.\nCite o desacordo com a Res. 913/22. CRLV recolhido eletronicamente."
+    },
+    {
+     "titulo": "Sem equipamento obrigatório: 663-71",
+     "texto": "Art. 230, IX. **Grave**, 5 pontos, ==R$ 195,23==.\nNa observação, diga qual equipamento obrigatório está faltando (Res. 912/22)."
+    },
+    {
+     "titulo": "Carga: 710-21 e 710-23",
+     "texto": "Art. 244, VIII. **Grave.** ==Regularização no local.==\n- **710-21:** carga incompatível (ex.: botijão de gás, galão de água, prancha, sacolas).\n- **710-23:** transporte ==não remunerado== de combustível, produto inflamável ou tóxico, galões (desacordo com o § 2º do art. 139-A)."
+    },
+    {
+     "titulo": "Motofrete e mototáxi: 755-21 e 755-22",
+     "texto": "Art. 244, IX. Res. 943/22.\n- **755-21 (motofrete):** sem ==antena corta-pipas== (aparador de linha), sem protetor de pernas e motor (mata-cachorro), sem suporte do baú, sem autorização ou sem inspeção.\n- **755-22 (mototáxi):** sem autorização, sem inspeção, sem alças para o passageiro, sem mata-cachorro, sem corta-pipas, ou levando passageiro e carga juntos.\n\nNa instrução o código aparecia como \"710-XX\". Os códigos certos no MBFT são estes acima."
+    },
+    {
+     "titulo": "Entre faixas: 580-00",
+     "texto": "Art. 192. **Grave.** Não guardar distância lateral e frontal segura.\nObservação: \"A motocicleta transitava entre as faixas em alta velocidade, não mantendo distância segura em relação aos outros veículos, com risco de colisão.\""
+    },
+    {
+     "titulo": "Ciclomotor em rodovia: 712-93",
+     "texto": "Art. 244, § 2º. **Média.** Ciclomotor ==não pode andar na pista de rolamento== da rodovia. Só pode se houver acostamento ou faixa própria.\nDois casos:\n1. Andava na pista, mesmo ==havendo acostamento==.\n2. Andava na pista de rodovia ==sem acostamento==.\n\nEm via de trânsito rápido: 712-92."
+    },
+    {
+     "titulo": "Quadriciclo em rodovia: 574-61",
+     "texto": "Art. 187, I. **Média.** Transitar em local não permitido: quadriciclo em rodovia em desacordo com a Res. 573/15.\n==Remoção ao pátio.=="
+    },
+    {
+     "titulo": "Dica: lacre da placa enferrujado",
+     "texto": "Placa traseira com lacre rompido pela ferrugem: registre o desacordo com a ==Res. 231/2007== e o recolhimento eletrônico do CRLV."
     }
-  ]
+   ]
+  }
+ ]
 }
