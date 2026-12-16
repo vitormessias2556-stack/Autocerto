@@ -1,0 +1,11 @@
+{
+  "titulo": "Para meus estudos",
+  "secoes": [
+    {
+      "id": "bizuario",
+      "titulo": "Bizuário",
+      "descricao": "Macetes e dicas rápidas para memorizar.",
+      "itens": []
+    }
+  ]
+}

@@ -39,7 +39,7 @@ header img{width:36px;height:40px}
 #back.on~img{display:none}
 header .grow{flex:1}
 
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #23395e}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #23395e}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;text-decoration:none;color:#aab6cb;font-size:12px;font-weight:600;min-height:60px}
 nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a.on{color:var(--or)}
@@ -130,6 +130,18 @@ a.ref{color:var(--or2);font-weight:700;text-decoration:underline;text-underline-
 footer{font-size:13px;color:var(--mut);padding:18px 2px 10px;line-height:1.45}
 footer a{color:inherit}
 #load{padding:40px 10px;text-align:center;color:var(--mut)}
+.biz-ic{background:var(--or)!important;color:var(--navy)!important}
+.qbtn.wide{grid-column:1/-1}
+.secs{display:grid;gap:10px;margin:14px 0 18px}
+.sec-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--or);border-radius:14px;padding:14px;text-decoration:none;min-height:64px}
+.sec-card b{display:block;font-size:17px}
+.sec-card small{display:block;color:var(--mut);font-size:14px}
+.sec-card .n{margin-left:auto;flex:none;font-weight:800;font-size:15px;background:var(--bg);border-radius:999px;padding:3px 11px;color:var(--mut)}
+.biz{padding:0 14px 14px;font-size:16px;line-height:1.5}
+.biz p{margin:0 0 8px}
+.biz ul{margin:0 0 8px;padding-left:20px}
+.biz mark{background:color-mix(in srgb,var(--or) 30%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.biz .from{font-size:13px;color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));translate:-50% 0;background:#0f1b2e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -147,6 +159,7 @@ footer a{color:inherit}
   <a href="#fichas" data-t="fichas"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Fichas</a>
   <a href="#parte-geral" data-t="parte-geral"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Parte geral</a>
   <a href="#favoritos" data-t="favoritos"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Favoritos</a>
+  <a href="#estudos" data-t="estudos"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Estudos</a>
 </nav>
 <div id="toast" role="status"></div>
 <script>
@@ -204,6 +217,7 @@ function viewHome(){
     <a class="qbtn" href="#parte-geral"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></span><span>Parte geral<small>Regras e conceitos</small></span></a>
     <a class="qbtn" href="#medidas"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Medidas administrativas<small>Retenção, remoção…</small></span></a>
     <a class="qbtn" href="#favoritos"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><span>Favoritos<small>${favs.length} salvas</small></span></a>
+    <a class="qbtn wide" href="#estudos"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span>Para meus estudos<small>Bizuário e anotações</small></span></a>
   </div>
   <h2 class="sec">Por gravidade</h2>
   <div class="quick">${G.slice(1).map(g=>`<a class="qbtn" href="#fichas" data-g="${g}" style="border-left:6px solid ${gcol(g)}"><span>${g}<small>${F.filter(f=>f.gravidade===g).length} fichas</small></span></a>`).join('')}</div>
@@ -281,6 +295,49 @@ function viewFav(){
 }
 const foot=()=>`<footer>App independente, sem vínculo com órgãos de trânsito. Conteúdo do Manual Brasileiro de Fiscalização de Trânsito (Resolução Contran nº 985/2022), extraído do <a href="${PDF}" target="_blank" rel="noopener">PDF oficial do gov.br</a>. Consulte sempre o texto oficial e as atualizações publicadas.</footer>`;
 
+// ---- Para meus estudos (conteúdo em estudos.json) ----
+let EST=null;
+const loadEst=()=>EST?Promise.resolve(EST):fetch('estudos.json').then(r=>r.json()).then(d=>EST=d).catch(()=>({secoes:[]}));
+function fmt(t){
+  // Formatação simples: **negrito**, ==destaque==, linhas com "- " viram lista.
+  const inl=x=>linkCodes(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<mark>$1</mark>');
+  const out=[];let ul=[];
+  const flush=()=>{if(ul.length){out.push('<ul>'+ul.map(l=>'<li>'+inl(l)+'</li>').join('')+'</ul>');ul=[]}};
+  String(t||'').split('\n').forEach(l=>{const m=l.match(/^\s*[-•]\s+(.*)$/);if(m)ul.push(m[1]);else{flush();if(l.trim())out.push('<p>'+inl(l)+'</p>')}});
+  flush();return out.join('');
+}
+const estItem=(it,sec,open)=>`<details class="box"${open?' open':''}><summary><span class="dot" style="background:var(--or)"></span>${esc(it.titulo)}</summary><div class="biz">${fmt(it.texto)}${sec?`<p class="from">${esc(sec)}</p>`:''}</div></details>`;
+function viewEst(){
+  app.innerHTML='<div id="load">Carregando…</div>';
+  loadEst().then(d=>{if(cur!=='estudos')return;
+    const secs=d.secoes||[],total=secs.reduce((n,s)=>n+(s.itens||[]).length,0);
+    app.innerHTML=`<section class="hero"><h1>Para meus <b>estudos</b></h1>
+      ${total?searchBox('Buscar no bizuário'):'<div class="hint" style="font-size:15px">Seu bizuário e suas anotações, separados por assunto.</div>'}</section>
+      <div id="eres"></div>
+      <div class="secs" id="esecs">${secs.map(s=>`<a class="sec-card" href="#e-${esc(s.id)}"><span><b>${esc(s.titulo)}</b>${s.descricao?`<small>${esc(s.descricao)}</small>`:''}</span><span class="n">${(s.itens||[]).length}</span></a>`).join('')}</div>
+      ${total?'':'<div class="empty"><b>Ainda sem conteúdo</b>Os bizus vão aparecer aqui conforme forem sendo adicionados.</div>'}${foot()}`;
+    const q=document.getElementById('q');if(!q)return;
+    const eres=document.getElementById('eres'),esecs=document.getElementById('esecs');
+    const draw=()=>{const nq=norm(q.value.trim());q.parentNode.classList.toggle('has',!!q.value);
+      if(!nq){eres.innerHTML='';esecs.style.display='';return}
+      const r=[];secs.forEach(s=>(s.itens||[]).forEach(it=>{if(norm(it.titulo+' '+it.texto).includes(nq))r.push([it,s.titulo])}));
+      esecs.style.display='none';
+      eres.innerHTML=`<div class="count">${r.length} ${r.length===1?'resultado':'resultados'}</div>`+(r.length?r.map(([it,t])=>estItem(it,t,true)).join(''):'<div class="empty"><b>Nada encontrado</b>Tente outra palavra.</div>')};
+    q.addEventListener('input',draw);
+    document.getElementById('clr').onclick=()=>{q.value='';draw();q.focus()};
+  });
+}
+function viewEstSec(id){
+  app.innerHTML='<div id="load">Carregando…</div>';
+  loadEst().then(d=>{if(cur!=='e-'+id)return;
+    const s=(d.secoes||[]).find(x=>x.id===id);
+    if(!s){app.innerHTML='<div class="empty"><b>Seção não encontrada</b><a href="#estudos">Voltar para Estudos</a></div>';return}
+    const it=s.itens||[];
+    app.innerHTML=`<section class="fhead"><h1>${esc(s.titulo)}</h1>${s.descricao?`<div class="art">${esc(s.descricao)}</div>`:''}</section>
+      ${it.length?it.map(x=>estItem(x,'',it.length<=3)).join(''):'<div class="empty"><b>Ainda sem bizus aqui</b>Esta seção vai ser preenchida aos poucos.</div>'}${foot()}`;
+  });
+}
+
 function go(h){location.hash=h}
 function route(){
   const h=location.hash.slice(1)||'inicio';
@@ -290,6 +347,8 @@ function route(){
   else if(h==='parte-geral')viewPG();
   else if(h==='medidas'){viewPG('8.');tab='parte-geral'}
   else if(h==='favoritos')viewFav();
+  else if(h==='estudos')viewEst();
+  else if(h.startsWith('e-')){viewEstSec(h.slice(2));tab='estudos'}
   else {viewHome();tab='inicio'}
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
   back.classList.toggle('on',h!=='inicio');
@@ -303,7 +362,7 @@ addEventListener('scroll',()=>{pos[cur]=window.scrollY},{passive:true});
 back.onclick=()=>{
   const h=cur;let to=stack.pop();
   while(to===h)to=stack.pop();
-  if(!to)to=h.startsWith('f-')?'fichas':'inicio';
+  if(!to)to=h.startsWith('f-')?'fichas':h.startsWith('e-')?'estudos':'inicio';
   goingBack=true;skip=true;location.hash=to;
 };
 let skip=false;

@@ -32,3 +32,9 @@ Ou, se usar Cloudflare Pages:
 
 Depois de mudar `fichas.json`, `parte-geral.json` ou `index.html`, aumente `VERSION` em `public/sw.js`
 (por exemplo de `v1` para `v2`) para os celulares baixarem a versão nova.
+
+## Para meus estudos (bizuário)
+
+O conteúdo da aba **Estudos** fica em `public/estudos.json`: uma lista de `secoes`, cada uma com `id`, `titulo`,
+`descricao` e `itens` (`titulo` + `texto`). No texto: `**negrito**`, `==destaque==`, linhas começando com `- ` viram lista,
+e códigos de ficha (ex.: 518-51) viram links.
