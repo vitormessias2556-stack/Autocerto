@@ -192,6 +192,36 @@ details.ans summary{cursor:pointer;font-weight:700;color:var(--ok);padding:9px 0
 .nsave button,.nsave .cancel{flex:1;height:52px;border-radius:14px;font-weight:800;font-size:17px;display:grid;place-items:center;text-decoration:none}
 .nsave button{background:var(--or);color:#101f36;border:0}
 .nsave .cancel{border:1px solid var(--line);background:var(--card)}
+.desk{display:none!important}
+@media (min-width:900px){
+  body{padding-bottom:0;padding-left:272px;transition:padding-left .2s}
+  body.mini{padding-left:108px}
+  header{margin:12px 12px 0 0;border-radius:18px;padding:10px 16px}
+  header>img,header .grow{display:none}
+  header:not(:has(#back.on)){display:none}
+  main{padding-top:14px}
+  .hero,.fhead{margin:0;border-radius:18px}
+  nav.tabs{top:12px;left:12px;bottom:12px;right:auto;width:248px;display:flex;flex-direction:column;gap:4px;padding:14px 12px;border:1px solid #23395e;border-radius:20px;box-shadow:0 12px 32px rgba(5,12,25,.35);overflow:hidden;transition:width .2s}
+  nav.tabs .desk{display:flex!important}
+  nav.tabs a,nav.tabs .sidetg{flex-direction:row;justify-content:flex-start;gap:14px;min-height:48px;padding:0 14px;border-radius:12px;font-size:16px;white-space:nowrap;position:relative}
+  nav.tabs a:hover,nav.tabs .sidetg:hover{background:var(--navy2);color:#fff}
+  nav.tabs a.on{background:color-mix(in srgb,var(--or) 16%,transparent);color:var(--or)}
+  nav.tabs a.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--or)}
+  nav.tabs a.sbrand{min-height:64px;padding:0 6px;margin-bottom:10px;border-bottom:1px solid #23395e;border-radius:0;background:none!important;color:#fff}
+  nav.tabs a.sbrand::before{display:none}
+  .sbrand img{width:40px;height:44px;flex:none}
+  .sbrand .lb{display:flex;flex-direction:column}
+  .sbrand .brand{font-size:22px}
+  nav.tabs .sidetg{margin-top:auto;border:0;background:none;color:#aab6cb;font-weight:600}
+  nav.tabs .sidetg svg{transition:rotate .2s}
+  body.mini nav.tabs{width:84px}
+  body.mini nav.tabs .lb{display:none}
+  body.mini nav.tabs a,body.mini nav.tabs .sidetg{justify-content:center;padding:0}
+  body.mini .sidetg svg{rotate:180deg}
+  #toast{bottom:24px}
+  .nsave{bottom:0}
+}
+@media (min-width:900px) and (prefers-reduced-motion:reduce){body,nav.tabs{transition:none}}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));translate:-50% 0;background:#0f1b2e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -205,11 +235,14 @@ details.ans summary{cursor:pointer;font-weight:700;color:var(--ok);padding:9px 0
 </header>
 <main id="app"><div id="load">Carregando o manual…</div></main>
 <nav class="tabs" aria-label="Menu">
-  <a href="#inicio" data-t="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
-  <a href="#fichas" data-t="fichas"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Fichas</a>
-  <a href="#parte-geral" data-t="parte-geral"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Parte geral</a>
-  <a href="#favoritos" data-t="favoritos"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Favoritos</a>
-  <a href="#estudos" data-t="estudos"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Estudos</a>
+  <a class="sbrand desk" href="#inicio" title="AutoCerto"><img src="mark.png" alt=""><span class="lb"><span class="brand">Auto<b>Certo</b></span><span class="tag">FISCALIZAÇÃO DE TRÂNSITO</span></span></a>
+  <a href="#inicio" data-t="inicio" title="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="lb">Início</span></a>
+  <a href="#fichas" data-t="fichas" title="Fichas"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="lb">Fichas</span></a>
+  <a href="#parte-geral" data-t="parte-geral" title="Parte geral"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><span class="lb">Parte geral</span></a>
+  <a href="#favoritos" data-t="favoritos" title="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span class="lb">Favoritos</span></a>
+  <a href="#estudos" data-t="estudos" data-alt="notas" title="Estudos"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="lb">Estudos</span></a>
+  <a class="desk" href="#notas" data-t="notas" title="Minhas anotações"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span class="lb">Minhas anotações</span></a>
+  <button class="desk sidetg" id="sidetg" type="button" aria-label="Recolher menu" title="Recolher menu"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span class="lb">Recolher menu</span></button>
 </nav>
 <div id="toast" role="status"></div>
 <script>
@@ -520,6 +553,8 @@ async function restoreNotas(f){
   }catch(e){say('Arquivo de backup inválido')}
 }
 
+{const tg=document.getElementById('sidetg'),set=m=>{document.body.classList.toggle('mini',m);const t=m?'Abrir menu':'Recolher menu';tg.title=t;tg.setAttribute('aria-label',t);tg.querySelector('.lb').textContent=t};
+set(store.get('mini',false));tg.onclick=()=>{const m=!document.body.classList.contains('mini');set(m);store.set('mini',m)}}
 function go(h){location.hash=h}
 function route(){
   const h=location.hash.slice(1)||'inicio';
@@ -530,13 +565,13 @@ function route(){
   else if(h==='medidas'){viewPG('8.');tab='parte-geral'}
   else if(h==='favoritos')viewFav();
   else if(h==='estudos')viewEst();
-  else if(h==='notas'){viewNotas();tab='estudos'}
-  else if(h==='nota-nova'){editNota(null);tab='estudos'}
-  else if(h.startsWith('nota-edit-')){editNota(h.slice(10));tab='estudos'}
-  else if(h.startsWith('nota-')){viewNota(h.slice(5));tab='estudos'}
+  else if(h==='notas')viewNotas();
+  else if(h==='nota-nova'){editNota(null);tab='notas'}
+  else if(h.startsWith('nota-edit-')){editNota(h.slice(10));tab='notas'}
+  else if(h.startsWith('nota-')){viewNota(h.slice(5));tab='notas'}
   else if(h.startsWith('e-')){viewEstSec(h.slice(2));tab='estudos'}
   else {viewHome();tab='inicio'}
-  document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
+  document.querySelectorAll('nav.tabs a[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===tab||(a.dataset.alt===tab&&!matchMedia('(min-width:900px)').matches)));
   back.classList.toggle('on',h!=='inicio');
   const y=pos[h];
   if(h!=='medidas')window.scrollTo(0,goingBack&&y?y:0);
