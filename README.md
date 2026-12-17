@@ -38,3 +38,9 @@ Depois de mudar `fichas.json`, `parte-geral.json` ou `index.html`, aumente `VERS
 O conteúdo da aba **Estudos** fica em `public/estudos.json`: uma lista de `secoes`, cada uma com `id`, `titulo`,
 `descricao` e `itens` (`titulo` + `texto`). No texto: `**negrito**`, `==destaque==`, linhas começando com `- ` viram lista,
 e códigos de ficha (ex.: 518-51) viram links.
+
+## Minhas anotações
+
+Tela `#notas`. As anotações (nome, assunto, observações, fotos e detalhes) ficam só no aparelho, em IndexedDB
+(`autocerto-notas`), e não vão para o GitHub nem para o Cloudflare. Fotos são reduzidas para 1600 px.
+Há backup e restauração em arquivo `.json` na própria tela.

@@ -1,7 +1,7 @@
 // Service worker do AutoCerto: deixa o app funcionando sem internet.
 // Ao mudar fichas.json, parte-geral.json ou index.html, aumente VERSION
 // para os celulares baixarem a versão nova.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'autocerto-' + VERSION;
 const FONTS = 'autocerto-fonts';
 const CORE = [

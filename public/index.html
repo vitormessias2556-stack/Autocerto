@@ -154,6 +154,44 @@ footer a{color:inherit}
 details.ans{border:1px dashed var(--ok);border-radius:10px;margin:8px 0;padding:0 10px}
 details.ans summary::after{display:none}
 details.ans summary{cursor:pointer;font-weight:700;color:var(--ok);padding:9px 0;min-height:40px}
+.sec-card.mine{border-left-color:var(--navy);background:linear-gradient(90deg,color-mix(in srgb,var(--or) 12%,var(--card)),var(--card))}
+.newnote{display:flex;align-items:center;justify-content:center;height:52px;margin:14px 0 4px;border-radius:14px;background:var(--or);color:#101f36;font-weight:800;font-size:17px;text-decoration:none}
+.ncard{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;min-height:72px}
+.ncard img,.ncard .nph{flex:none;width:60px;height:60px;border-radius:10px;object-fit:cover;background:var(--bg);display:grid;place-items:center;font-size:24px}
+.ncard .nt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ncard b{font-size:16px;line-height:1.25}
+.ncard small{color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ncard em{font-style:normal;font-size:12px;color:var(--mut)}
+.nfoot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:18px 0 4px;font-size:14px;color:var(--mut)}
+.nfoot p{margin:0 0 10px}
+.nbk{display:flex;gap:8px;flex-wrap:wrap}
+.nbk button,.btnlike{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.nblock{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:12px 0 2px}
+.nblock>.k{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding:0 14px 6px}
+.ngal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 14px 12px}
+.ngal button{padding:0;border:0;background:none;aspect-ratio:1;border-radius:10px;overflow:hidden}
+.ngal img{width:100%;height:100%;object-fit:cover;display:block}
+.ngal.edit{padding:0;margin-bottom:8px}
+.ngal .ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden}
+.ngal .ph button{position:absolute;top:4px;right:4px;width:30px;height:30px;aspect-ratio:auto;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:20px;line-height:1}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:12px}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain}
+.zoom button{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#101f36;font-size:26px}
+.nform{display:grid;gap:14px;margin-bottom:20px}
+.nform label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.nform .flabel{font-weight:700;font-size:15px;margin-bottom:-8px}
+.nform small{font-weight:400;color:var(--mut)}
+.nform input:not([type=file]),.nform textarea{font:inherit;font-size:16px;font-weight:400;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.nform textarea{resize:vertical;min-height:110px;line-height:1.45}
+.nform input:focus,.nform textarea:focus{outline:none;border-color:var(--or)}
+.chips.sm{padding:0;margin-top:-6px}
+.chips.sm button{height:34px;font-size:14px;padding:0 12px}
+.addph{justify-self:start}
+.fhint{font-size:13px;color:var(--mut);margin:-6px 0 0}
+.nsave{display:flex;gap:10px;position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));background:var(--bg);padding:10px 0}
+.nsave button,.nsave .cancel{flex:1;height:52px;border-radius:14px;font-weight:800;font-size:17px;display:grid;place-items:center;text-decoration:none}
+.nsave button{background:var(--or);color:#101f36;border:0}
+.nsave .cancel{border:1px solid var(--line);background:var(--card)}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));translate:-50% 0;background:#0f1b2e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -230,6 +268,7 @@ function viewHome(){
     <a class="qbtn" href="#medidas"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Medidas administrativas<small>Retenção, remoção…</small></span></a>
     <a class="qbtn" href="#favoritos"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><span>Favoritos<small>${favs.length} salvas</small></span></a>
     <a class="qbtn wide" href="#estudos"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span>Para meus estudos<small>Bizuário e anotações</small></span></a>
+    <a class="qbtn wide" href="#notas"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span>Minhas anotações<small>Suas notas, fotos e detalhes por assunto</small></span></a>
   </div>
   <h2 class="sec">Por gravidade</h2>
   <div class="quick">${G.slice(1).map(g=>`<a class="qbtn" href="#fichas" data-g="${g}" style="border-left:6px solid ${gcol(g)}"><span>${g}<small>${F.filter(f=>f.gravidade===g).length} fichas</small></span></a>`).join('')}</div>
@@ -336,8 +375,9 @@ function viewEst(){
     app.innerHTML=`<section class="hero"><h1>Para meus <b>estudos</b></h1>
       ${total?searchBox('Buscar no bizuário'):'<div class="hint" style="font-size:15px">Seu bizuário e suas anotações, separados por assunto.</div>'}</section>
       <div id="eres"></div>
-      <div class="secs" id="esecs">${secs.map(s=>`<a class="sec-card" href="#e-${esc(s.id)}"><span><b>${esc(s.titulo)}</b>${s.descricao?`<small>${esc(s.descricao)}</small>`:''}</span><span class="n">${(s.itens||[]).length}</span></a>`).join('')}</div>
+      <div class="secs" id="esecs"><a class="sec-card mine" href="#notas"><span><b>✏️ Minhas anotações</b><small>Suas notas, com fotos, separadas por assunto</small></span><span class="n" id="ncount">…</span></a>${secs.map(s=>`<a class="sec-card" href="#e-${esc(s.id)}"><span><b>${esc(s.titulo)}</b>${s.descricao?`<small>${esc(s.descricao)}</small>`:''}</span><span class="n">${(s.itens||[]).length}</span></a>`).join('')}</div>
       ${total?'':'<div class="empty"><b>Ainda sem conteúdo</b>Os bizus vão aparecer aqui conforme forem sendo adicionados.</div>'}${foot()}`;
+    NT.all().then(l=>{const c=document.getElementById('ncount');if(c)c.textContent=l.length}).catch(()=>{});
     const q=document.getElementById('q');if(!q)return;
     const eres=document.getElementById('eres'),esecs=document.getElementById('esecs');
     const draw=()=>{const nq=norm(q.value.trim());q.parentNode.classList.toggle('has',!!q.value);
@@ -360,6 +400,126 @@ function viewEstSec(id){
   });
 }
 
+// ---- Minhas anotações (guardadas só no aparelho, IndexedDB) ----
+const NT={
+  db:null,
+  open(){return this.db?Promise.resolve(this.db):new Promise((ok,no)=>{const r=indexedDB.open('autocerto-notas',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('notas',{keyPath:'id'});
+    r.onsuccess=()=>{this.db=r.result;ok(r.result)};r.onerror=()=>no(r.error)})},
+  tx(mode,fn){return this.open().then(db=>new Promise((ok,no)=>{const t=db.transaction('notas',mode),st=t.objectStore('notas');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}))},
+  all(){return this.tx('readonly',st=>st.getAll()).then(l=>(l||[]).sort((a,b)=>b.atualizado-a.atualizado))},
+  get(id){return this.tx('readonly',st=>st.get(id))},
+  put(n){return this.tx('readwrite',st=>st.put(n))},
+  del(id){return this.tx('readwrite',st=>st.delete(id))}
+};
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+let notaFiltro='Todos',fotoURLs=[];
+const freeURLs=()=>{fotoURLs.forEach(u=>URL.revokeObjectURL(u));fotoURLs=[]};
+const furl=b=>{const u=URL.createObjectURL(b);fotoURLs.push(u);return u};
+const fdate=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+function shrink(file){ // reduz a foto para no máximo 1600 px, para caber bastante no celular
+  return new Promise(ok=>{const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>ok(b||file),'image/jpeg',0.82)};
+    img.onerror=()=>{URL.revokeObjectURL(u);ok(file)};img.src=u});
+}
+function viewNotas(){
+  freeURLs();app.innerHTML='<div id="load">Carregando…</div>';
+  NT.all().then(l=>{if(cur!=='notas')return;
+    const ass=[...new Set(l.map(n=>n.assunto||'Sem assunto'))].sort((a,b)=>a.localeCompare(b));
+    if(notaFiltro!=='Todos'&&!ass.includes(notaFiltro))notaFiltro='Todos';
+    app.innerHTML=`<section class="hero"><h1>Minhas <b>anotações</b></h1>
+      ${l.length?searchBox('Buscar nas anotações'):'<div class="hint" style="font-size:15px">Guarde o que aprendeu: nome, observações, fotos e detalhes, separados por assunto.</div>'}</section>
+      <a class="newnote" href="#nota-nova">＋ Nova anotação</a>
+      ${ass.length>1?`<div class="chips" role="group" aria-label="Assunto">${['Todos',...ass].map(a=>`<button data-a="${esc(a)}" class="${notaFiltro===a?'on':''}">${esc(a)}</button>`).join('')}</div>`:''}
+      <div id="nres"></div>
+      ${l.length?'':'<div class="empty"><b>Nenhuma anotação ainda</b>Toque em “＋ Nova anotação” para criar a primeira.</div>'}
+      <div class="nfoot"><p>🔒 Suas anotações ficam <b>só neste celular</b>. Ninguém mais vê. Se apagar os dados do navegador ou trocar de aparelho, elas se perdem, então faça backup de vez em quando.</p>
+      <div class="nbk"><button id="bk">⬇ Fazer backup</button><label class="btnlike">⬆ Restaurar backup<input type="file" id="rs" accept=".json,application/json" hidden></label></div></div>${foot()}`;
+    const q=document.getElementById('q'),res=document.getElementById('nres');
+    const draw=()=>{const nq=q?norm(q.value.trim()):'';if(q)q.parentNode.classList.toggle('has',!!q.value);
+      const r=l.filter(n=>(notaFiltro==='Todos'||(n.assunto||'Sem assunto')===notaFiltro)&&(!nq||norm([n.titulo,n.assunto,n.obs,n.detalhes].join(' ')).includes(nq)));
+      let last='',h='';
+      const grp=notaFiltro==='Todos'&&!nq;
+      (grp?[...r].sort((a,b)=>(a.assunto||'Sem assunto').localeCompare(b.assunto||'Sem assunto')||b.atualizado-a.atualizado):r).forEach(n=>{const a=n.assunto||'Sem assunto';
+        if(grp&&a!==last){h+=`<h2 class="sec">${esc(a)}</h2>`;last=a}
+        const f=(n.fotos||[])[0];
+        h+=`<a class="ncard" href="#nota-${n.id}">${f?`<img src="${furl(f)}" alt="">`:'<span class="nph">✏️</span>'}<span class="nt"><b>${esc(n.titulo||'Sem nome')}</b><small>${esc((n.obs||n.detalhes||'').replace(/\*\*|==/g,'').replace(/\n-?\s*/g,' · ').slice(0,90))}</small><em>${grp?'':esc(a)+' · '}${fdate(n.atualizado)}${(n.fotos||[]).length?` · 📷 ${n.fotos.length}`:''}</em></span></a>`});
+      res.innerHTML=l.length&&!r.length?'<div class="empty"><b>Nada encontrado</b>Tente outra palavra ou outro assunto.</div>':`<div class="list">${h}</div>`};
+    if(q){q.addEventListener('input',draw);document.getElementById('clr').onclick=()=>{q.value='';draw();q.focus()}}
+    app.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{notaFiltro=b.dataset.a;app.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+    draw();
+    document.getElementById('bk').onclick=()=>backupNotas(l);
+    document.getElementById('rs').onchange=e=>{const f=e.target.files[0];if(f)restoreNotas(f)};
+  }).catch(()=>{app.innerHTML='<div class="empty"><b>Não foi possível abrir as anotações</b>Este navegador pode estar em modo anônimo, que não guarda dados.</div>'});
+}
+function viewNota(id){
+  freeURLs();
+  NT.get(id).then(n=>{if(cur!=='nota-'+id)return;
+    if(!n){app.innerHTML='<div class="empty"><b>Anotação não encontrada</b><a href="#notas">Ver minhas anotações</a></div>';return}
+    const fs=n.fotos||[];
+    app.innerHTML=`<section class="fhead"><div class="art">${esc(n.assunto||'Sem assunto')}</div><h1>${esc(n.titulo||'Sem nome')}</h1><div class="art">Atualizada em ${fdate(n.atualizado)}</div>
+      <div class="acts"><a href="#nota-edit-${n.id}">✏️ Editar</a><button id="ndel">🗑 Apagar</button></div></section>
+      ${n.obs?`<div class="nblock"><div class="k">Observações</div><div class="biz">${fmt(n.obs)}</div></div>`:''}
+      ${fs.length?`<div class="nblock"><div class="k">Fotos (${fs.length})</div><div class="ngal">${fs.map((f,i)=>`<button data-i="${i}"><img src="${furl(f)}" alt="Foto ${i+1}"></button>`).join('')}</div></div>`:''}
+      ${n.detalhes?`<div class="nblock"><div class="k">Detalhes</div><div class="biz">${fmt(n.detalhes)}</div></div>`:''}
+      ${!n.obs&&!fs.length&&!n.detalhes?'<div class="empty">Esta anotação ainda está vazia. Toque em Editar.</div>':''}${foot()}`;
+    document.getElementById('ndel').onclick=()=>{if(confirm('Apagar esta anotação? Não dá para desfazer.'))NT.del(n.id).then(()=>{say('Anotação apagada');history.replaceState(null,'','#notas');cur='notas';viewNotas()})};
+    app.querySelectorAll('.ngal button').forEach(b=>b.onclick=()=>zoom(b.querySelector('img').src));
+  });
+}
+function zoom(src){const d=document.createElement('div');d.className='zoom';d.innerHTML=`<img src="${src}" alt=""><button aria-label="Fechar">×</button>`;d.onclick=()=>d.remove();document.body.appendChild(d)}
+function editNota(id){
+  freeURLs();
+  (id?NT.get(id):Promise.resolve(null)).then(n=>NT.all().then(l=>[n,l])).then(([n,l])=>{const h=id?'nota-edit-'+id:'nota-nova';if(cur!==h)return;
+    if(id&&!n){app.innerHTML='<div class="empty"><b>Anotação não encontrada</b><a href="#notas">Ver minhas anotações</a></div>';return}
+    n=n||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),titulo:'',assunto:notaFiltro!=='Todos'?notaFiltro:'',obs:'',detalhes:'',fotos:[],criado:Date.now()};
+    let fotos=[...(n.fotos||[])];
+    const ass=[...new Set(l.map(x=>x.assunto).filter(Boolean))].sort();
+    app.innerHTML=`<h2 class="sec" style="margin-top:18px">${id?'Editar anotação':'Nova anotação'}</h2>
+      <form class="nform" id="nf">
+        <label>Nome da anotação<input id="ft" required maxlength="120" value="${esc(n.titulo)}" placeholder="Ex.: Viseira à noite"></label>
+        <label>Assunto<input id="fa" list="fal" maxlength="60" value="${esc(n.assunto)}" placeholder="Ex.: Motocicleta, Peso, CTB"><datalist id="fal">${ass.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label>
+        ${ass.length?`<div class="chips sm">${ass.map(a=>`<button type="button" data-a="${esc(a)}">${esc(a)}</button>`).join('')}</div>`:''}
+        <label>Observações<textarea id="fo" rows="5" placeholder="O principal que você quer lembrar">${esc(n.obs)}</textarea></label>
+        <div class="flabel">Fotos <small>(opcional)</small></div>
+        <div class="ngal edit" id="fg"></div>
+        <label class="btnlike addph">📷 Adicionar fotos<input type="file" id="ff" accept="image/*" multiple hidden></label>
+        <label>Detalhes<textarea id="fd" rows="6" placeholder="Explicações, artigos, exemplos, códigos (ex.: 518-51)…">${esc(n.detalhes)}</textarea></label>
+        <p class="fhint">Dica: **texto** fica em negrito, ==texto== fica destacado e linhas começando com “- ” viram lista.</p>
+        <div class="nsave"><a href="${id?'#nota-'+id:'#notas'}" class="cancel">Cancelar</a><button type="submit">Salvar</button></div>
+      </form>`;
+    const fg=document.getElementById('fg');
+    const drawF=()=>{freeURLs();fg.innerHTML=fotos.map((f,i)=>`<div class="ph"><img src="${furl(f)}" alt=""><button type="button" data-i="${i}" aria-label="Remover foto">×</button></div>`).join('');
+      fg.querySelectorAll('button').forEach(b=>b.onclick=()=>{fotos.splice(+b.dataset.i,1);drawF()})};
+    drawF();
+    app.querySelectorAll('.chips.sm button').forEach(b=>b.onclick=()=>{document.getElementById('fa').value=b.dataset.a});
+    document.getElementById('ff').onchange=async e=>{const fl=[...e.target.files];e.target.value='';if(!fl.length)return;say('Preparando fotos…');
+      for(const f of fl)fotos.push(await shrink(f));drawF()};
+    document.getElementById('nf').onsubmit=e=>{e.preventDefault();
+      const v=x=>document.getElementById(x).value.trim();
+      Object.assign(n,{titulo:v('ft'),assunto:v('fa'),obs:v('fo'),detalhes:v('fd'),fotos,atualizado:Date.now()});
+      NT.put(n).then(()=>{say('Anotação salva');history.replaceState(null,'','#nota-'+n.id);cur='nota-'+n.id;viewNota(n.id)})
+        .catch(()=>say('Não foi possível salvar. O celular pode estar sem espaço.'))};
+  });
+}
+const b64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+async function backupNotas(l){
+  if(!l.length){say('Ainda não há anotações');return}
+  say('Gerando backup…');
+  const out=[];for(const n of l)out.push({...n,fotos:await Promise.all((n.fotos||[]).map(b64))});
+  const blob=new Blob([JSON.stringify({app:'AutoCerto',tipo:'anotacoes',versao:1,data:Date.now(),notas:out})],{type:'application/json'});
+  const name='autocerto-anotacoes-'+new Date().toISOString().slice(0,10)+'.json',file=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Backup AutoCerto'});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+async function restoreNotas(f){
+  try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.notas))throw 0;
+    let k=0;for(const n of d.notas){if(!n.id)continue;n.fotos=await Promise.all((n.fotos||[]).map(u=>fetch(u).then(r=>r.blob())));await NT.put(n);k++}
+    say(k+(k===1?' anotação restaurada':' anotações restauradas'));viewNotas();
+  }catch(e){say('Arquivo de backup inválido')}
+}
+
 function go(h){location.hash=h}
 function route(){
   const h=location.hash.slice(1)||'inicio';
@@ -370,6 +530,10 @@ function route(){
   else if(h==='medidas'){viewPG('8.');tab='parte-geral'}
   else if(h==='favoritos')viewFav();
   else if(h==='estudos')viewEst();
+  else if(h==='notas'){viewNotas();tab='estudos'}
+  else if(h==='nota-nova'){editNota(null);tab='estudos'}
+  else if(h.startsWith('nota-edit-')){editNota(h.slice(10));tab='estudos'}
+  else if(h.startsWith('nota-')){viewNota(h.slice(5));tab='estudos'}
   else if(h.startsWith('e-')){viewEstSec(h.slice(2));tab='estudos'}
   else {viewHome();tab='inicio'}
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
@@ -384,7 +548,7 @@ addEventListener('scroll',()=>{pos[cur]=window.scrollY},{passive:true});
 back.onclick=()=>{
   const h=cur;let to=stack.pop();
   while(to===h)to=stack.pop();
-  if(!to)to=h.startsWith('f-')?'fichas':h.startsWith('e-')?'estudos':'inicio';
+  if(!to)to=h.startsWith('f-')?'fichas':h.startsWith('e-')?'estudos':h.startsWith('nota-')?'notas':h==='notas'?'estudos':'inicio';
   goingBack=true;skip=true;location.hash=to;
 };
 let skip=false;
