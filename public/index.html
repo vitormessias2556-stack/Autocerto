@@ -5,7 +5,7 @@
 <title>AutoCerto</title>
 <meta name="description" content="Consulta rápida do Manual Brasileiro de Fiscalização de Trânsito (MBFT): fichas e Parte Geral.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101f36">
+<meta name="theme-color" content="#0a1526">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AutoCerto">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --navy:#101f36;--navy2:#182b4a;--or:#f19f0b;--or2:#c97f00;
 --bg:light-dark(#eef1f6,#0b1628);--card:light-dark(#ffffff,#13233d);--ink:light-dark(#0f1b2e,#e8edf5);--mut:light-dark(#56627a,#9aa8c0);--line:light-dark(#dbe1ea,#233757);
 --leve:#2f80ed;--media:#e2b007;--grave:#f07d0b;--gravissima:#e0342b;--ok:#1f9d55}
@@ -131,7 +131,7 @@ footer{font-size:13px;color:var(--mut);padding:18px 2px 10px;line-height:1.45}
 footer a{color:inherit}
 #load{padding:40px 10px;text-align:center;color:var(--mut)}
 .biz-ic{background:var(--or)!important;color:var(--navy)!important}
-.qbtn.wide{grid-column:1/-1}
+.qbtn.wide{grid-column:auto}
 .secs{display:grid;gap:10px;margin:14px 0 18px}
 .sec-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--or);border-radius:14px;padding:14px;text-decoration:none;min-height:64px}
 .sec-card b{display:block;font-size:17px}
@@ -222,6 +222,41 @@ details.ans summary{cursor:pointer;font-weight:700;color:var(--ok);padding:9px 0
   .nsave{bottom:0}
 }
 @media (min-width:900px) and (prefers-reduced-motion:reduce){body,nav.tabs{transition:none}}
+/* ---- Visual de vidro (escuro) ---- */
+:root{--bg:#0a1526;--card:rgba(26,46,78,.52);--card2:rgba(20,37,64,.72);--line:rgba(150,180,230,.14);--ink:#eef2f8;--mut:#9aa8c0;--glass:blur(14px) saturate(140%)}
+html{background:#0a1526}
+body{background:radial-gradient(900px 600px at 85% 95%,rgba(241,159,11,.13),transparent 60%),radial-gradient(800px 500px at 10% 0%,rgba(47,110,220,.16),transparent 60%),#0a1526;background-attachment:fixed}
+header{background:rgba(12,24,44,.78);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border-bottom:1px solid var(--line)}
+nav.tabs{background:rgba(12,24,44,.86);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border-top:1px solid var(--line)}
+.hero,.fhead{margin:14px 0 0;border-radius:22px;background:linear-gradient(160deg,rgba(34,58,98,.62),rgba(16,31,54,.62));border:1px solid var(--line);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero{padding:22px 18px 18px}
+.hero h1{color:#fff}
+.search input{background:rgba(8,18,34,.55);color:var(--ink);border:1.5px solid rgba(241,159,11,.55);box-shadow:0 0 22px rgba(241,159,11,.14),inset 0 1px 0 rgba(255,255,255,.04)}
+.search input::placeholder{color:#8292ad}
+.search input:focus{border-color:var(--or);box-shadow:0 0 26px rgba(241,159,11,.28)}
+.search svg{stroke:#9aa8c0}
+.search .clr{color:#9aa8c0}
+.hint{color:var(--mut)}
+.hint .ex{border:0;background:none;padding:0;color:var(--or);font-size:inherit;font-weight:600}
+.qbtn,.item,details.box,.cell,.tip,.sec-card,.ncard,.install,.nfoot,.nblock,.more,.chips button,.toc select,.nform input:not([type=file]),.nform textarea,.nsave .cancel{background:var(--card);border-color:var(--line)}
+.qbtn,.sec-card{-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);box-shadow:0 6px 18px rgba(0,0,0,.18);transition:border-color .15s,transform .15s}
+.qbtn:hover,.sec-card:hover,.item:hover,.ncard:hover{border-color:rgba(241,159,11,.45)}
+.qbtn span.ic,.biz-ic{background:rgba(241,159,11,.13)!important;border:1px solid rgba(241,159,11,.5);color:var(--or)!important}
+.chips button.on{background:var(--or)!important;color:#101f36!important;border-color:var(--or)!important}
+.acts button,.acts a{background:rgba(255,255,255,.06);border-color:var(--line)}
+.sec-card .n,.nbk button,.btnlike{background:rgba(255,255,255,.06);border-color:var(--line)}
+.toc{background:transparent;-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}
+.nsave{background:transparent}
+.sec-card.mine{background:linear-gradient(90deg,rgba(241,159,11,.12),var(--card))}
+a.ref{color:var(--or)}
+.biz th{background:rgba(16,31,54,.9)}
+@media (min-width:900px){
+  nav.tabs{border:1px solid var(--line);background:rgba(14,28,50,.72)}
+  nav.tabs a:hover,nav.tabs .sidetg:hover{background:rgba(255,255,255,.06)}
+  .hero{padding:30px 30px 26px}
+  .hero h1{font-size:36px}
+  main{max-width:920px}
+}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));translate:-50% 0;background:#0f1b2e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -294,7 +329,7 @@ function viewHome(){
   const rec=recent.map(c=>byCode[c]).filter(Boolean).slice(0,5);
   app.innerHTML=`<section class="hero"><h1>Qual infração você <b>procura?</b></h1>
     ${searchBox('Código, artigo ou palavra')}
-    <div class="hint">Ex.: 518-51 · art 230 · cinto · celular · estacionar</div></section>
+    <div class="hint">Ex.: ${["518-51","art 230","cinto","celular","estacionar"].map(x=>`<button class="ex" data-q="${x}">${x}</button>`).join(" · ")}</div></section>
   <div class="quick">
     <a class="qbtn" href="#fichas"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Fichas<small>${F.length} enquadramentos</small></span></a>
     <a class="qbtn" href="#parte-geral"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></span><span>Parte geral<small>Regras e conceitos</small></span></a>
@@ -312,6 +347,7 @@ function viewHome(){
   ${foot()}`;
   const q=document.getElementById('q');
   q.addEventListener('keydown',e=>{if(e.key==='Enter'){state.q=q.value;store.set('q',state.q);state.n=40;go('fichas')}});
+  app.querySelectorAll('.hint .ex').forEach(b=>b.onclick=()=>{state.q=b.dataset.q;state.g='Todas';store.set('q',state.q);store.set('g','Todas');state.n=40;go('fichas')});
   q.addEventListener('input',()=>q.parentNode.classList.toggle('has',!!q.value));
   document.getElementById('clr').onclick=()=>{q.value='';q.parentNode.classList.remove('has');q.focus()};
   app.querySelectorAll('[data-g]').forEach(a=>a.addEventListener('click',()=>{state.g=a.dataset.g;state.q='';store.set('g',state.g);store.set('q','')}));
