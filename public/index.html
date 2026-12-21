@@ -298,6 +298,43 @@ a.ref{color:var(--or)}
 .pbtn-row button.done{background:var(--ok);border-color:var(--ok);color:#fff}
 .pbtn-row a:hover,.pbtn-row button:hover{border-color:rgba(241,159,11,.5)}
 .perr{color:#ff8a84;font-size:14px;font-weight:600;margin:2px 0 0}
+.pfield .lbl-row,.pseg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pfield .lbl-row label{font-weight:700;font-size:14px}
+.pbizu-btns{display:inline-flex;gap:6px;flex-wrap:wrap}
+.pbizu-btn{height:26px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(241,159,11,.13);border:1px solid rgba(241,159,11,.42);color:var(--or);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.pbizu-btn:hover{background:rgba(241,159,11,.24);border-color:var(--or)}
+.pbizus{margin:20px 0 8px}
+.pbizus .phint{margin:-4px 0 12px}
+.pbizu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pbizu-card{display:flex;flex-direction:column;text-align:left;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);box-shadow:0 6px 18px rgba(0,0,0,.18);transition:border-color .15s,transform .15s}
+.pbizu-card:hover{border-color:rgba(241,159,11,.55);transform:translateY(-1px)}
+.pbizu-card .pthumb{position:relative;aspect-ratio:16/9;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
+.pbizu-card .pthumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.pbizu-card .pcap{padding:10px 11px;display:grid;gap:2px}
+.pbizu-card .pcap b{font-family:Archivo,system-ui,sans-serif;font-size:14px;line-height:1.25}
+.pbizu-card .pcap small{font-size:12px;color:var(--mut);line-height:1.3}
+.pbmodal{position:fixed;inset:0;z-index:45;background:rgba(5,12,24,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;padding:12px}
+.pbbox{width:min(760px,100%);max-height:92dvh;display:flex;flex-direction:column;background:#10213b;border:1px solid rgba(150,180,230,.24);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.pbhead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(12,24,44,.75)}
+.pbhead .pht{flex:1;min-width:0}
+.pbhead .phk{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--or)}
+.pbhead h3{margin:2px 0 0;font-size:17px;line-height:1.2}
+.pbhead .pbx{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center}
+.pbbody{overflow-y:auto;padding:14px;display:grid;gap:12px}
+.pbimg-btn{display:block;width:100%;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px;text-align:center}
+.pbimg-btn img{width:100%;height:auto;display:block;border-radius:9px}
+.pbimg-btn span{display:block;font-size:12px;font-weight:700;color:#4a5a75;padding:5px 2px 1px}
+.pbquick{background:rgba(241,159,11,.09);border:1px solid rgba(241,159,11,.35);border-radius:14px;padding:11px 12px;display:grid;gap:8px}
+.pbquick .pqk{font-size:13px;font-weight:700;color:var(--or)}
+.pbquick .pqlist{display:flex;flex-wrap:wrap;gap:7px}
+.pbquick button{height:36px;padding:0 11px;border-radius:10px;border:1px solid rgba(241,159,11,.5);background:rgba(16,31,54,.85);color:#fff;font-size:13px;font-weight:700}
+.pbquick button:hover{background:var(--or);color:#101f36;border-color:var(--or)}
+.pbtext{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px 14px 4px}
+.pbtext .ptk{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin-bottom:8px}
+.pbtext .biz{padding:0 0 6px;font-size:15px}
+.pbfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:rgba(12,24,44,.75)}
+.pbfoot button{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-weight:700;font-size:14px}
+.pbfoot span{font-size:13px;font-weight:700;color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));translate:-50% 0;background:#0f1b2e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -658,6 +695,44 @@ const SKILL_PESO_M006={
     return {limLegal,limTecnico,possuiAet,limAutorizado:possuiAet?limAutorizado:null,lrBase,aetAplicada,lr,origemLR,mr,mc,emExcesso,ev,margem};
   }
 };
+const PESO_BIZUS=[
+  {
+    id:'lr',
+    titulo:'Regra de Ouro: Limite Regulamentar (LR)',
+    curto:'Sempre prevalece o menor valor',
+    img:'peso/regra-lr.png',
+    texto:'- **Sem AET/AE:** compare ==Limite Legal (Res. 882/21 + Placas)== vs. ==Limite Técnico (Plaqueta)== → **vale o MENOR**.\n- **Com AET/AE:** compare ==Limite Autorizado (AET/AE)== vs. ==Limite Técnico (Plaqueta)== → **vale o MENOR**.\n> **Atenção:** AET vencida ou fora da rota? Volta ao limite legal (**máx. 57 t**).'
+  },
+  {
+    id:'eixos',
+    titulo:'Conta Fácil por Eixo (Res. 882/2021)',
+    curto:'Some os eixos para estimar o Limite Legal',
+    img:'peso/eixos-pesos.png',
+    texto:'- **Eixo Simples (2 pneus):** ==6 t== (7 t no dianteiro GNV/Elétrico)\n- **Eixo Simples (4 pneus):** ==10 t== (11 t ônibus rodoviário)\n- **Duplo Direcional (2+2 pneus):** ==12 t== (13 t ônibus rodoviário)\n- **Duplo em Tandem (4+4 pneus):** ==17 t== (18 t ônibus rodoviário)\n- **Duplo NÃO em Tandem:** ==15 t== (Truck de arrasto)\n- **Triplo em Tandem (carreta):** ==25,5 t== (Exclusivo de semirreboque)'
+  },
+  {
+    id:'comp',
+    titulo:'Composições (Port. Senatran 268/2022)',
+    curto:'Modelos mais comuns e as 3 travas',
+    img:'peso/composicoes-268.png',
+    presets:[
+      {label:'C2 · 16 t',kg:16000},
+      {label:'C3 · 23 t',kg:23000},
+      {label:'CTS4 · 41,5 t',kg:41500},
+      {label:'CTS10 · 48,5 t',kg:48500},
+      {label:'CTSS8 · 57 t',kg:57000},
+      {label:'CTSS12+ · 74 t',kg:74000}
+    ],
+    texto:'- **C2** (Toco — 2 eixos): 6 + 10 = ==16 t==\n- **C3** (Truck — 3 eixos): 6 + 17 = ==23 t==\n- **CTS4** (4x2 + Carreta 3 eixos): 6 + 10 + 25,5 = ==41,5 t==\n- **CTS10** (Trucado + Carreta 3 eixos): 6 + 17 + 25,5 = ==48,5 t== (≥ 16 m)\n- **CTSS8** (Bitrem 7 eixos): 6 + 17 + 17 + 17 = ==57 t== (≥ 17,5 m)\n- **CTSS12+** (Bitrem 9 eixos — c/ AET): 25 m a 30 m = ==74 t==\n> **3 travas que podem derrubar a soma:** 1) Comprimento curto trava em **45 t**; 2) **Plaqueta menor prevalece**; 3) **Fora da tabela / sem AET válida** volta ao limite legal (máx. 57 t).'
+  },
+  {
+    id:'tec',
+    titulo:'Onde olhar o Limite Técnico?',
+    curto:'Plaqueta × CRLV × AET (pegadinha!)',
+    img:'peso/limite-tecnico.png',
+    texto:'- **Onde consultar (VÁLIDO):**\n- 1. **Plaqueta ou Etiqueta** do fabricante (porta, coluna, assento ou painel)\n- 2. **Manual / Ficha Técnica / QFV**\n- Em **CVCs (+2 unidades):** vale a ==CMT==!\n> **Pegadinha de prova:** **NUNCA use o CRLV**! Entre **Plaqueta × AET** para o limite técnico, ==vale a PLAQUETA==!'
+  }
+];
 const fmtKg=v=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';
 const parseKg=s=>{const t=String(s??'').trim().replace(',','.');if(!t)return NaN;const n=Number(t);return Number.isFinite(n)&&n>=0?n:NaN};
 let pesoState={limLegal:'',limTecnico:'',possuiAet:false,limAutorizado:'',mr:'',res:null};
@@ -672,11 +747,17 @@ function viewPeso(){
       <div class="pcard">
         <div class="ptit"><span class="pstep">1</span>Definição do Limite Regulamentar (LR)</div>
         <div class="pfields two">
-          <label class="pfield">Limite Legal<span class="inw"><input id="p-leg" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 57000" value="${esc(s.limLegal)}"><span class="un">kg</span></span></label>
-          <label class="pfield">Limite Técnico do fabricante<span class="inw"><input id="p-tec" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 53000" value="${esc(s.limTecnico)}"><span class="un">kg</span></span></label>
+          <div class="pfield">
+            <div class="lbl-row"><label for="p-leg">Limite Legal</label><span class="pbizu-btns"><button type="button" class="pbizu-btn" data-bizu="eixos">💡 Eixos</button><button type="button" class="pbizu-btn" data-bizu="comp">🚛 Modelos</button></span></div>
+            <span class="inw"><input id="p-leg" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 57000" value="${esc(s.limLegal)}"><span class="un">kg</span></span>
+          </div>
+          <div class="pfield">
+            <div class="lbl-row"><label for="p-tec">Limite Técnico do fabricante</label><button type="button" class="pbizu-btn" data-bizu="tec">💡 Onde olhar?</button></div>
+            <span class="inw"><input id="p-tec" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 53000" value="${esc(s.limTecnico)}"><span class="un">kg</span></span>
+          </div>
         </div>
         <div class="pseg-wrap">
-          <div class="pseg-lbl">O veículo possui AET/AE válida?</div>
+          <div class="pseg-head"><div class="pseg-lbl">O veículo possui AET/AE válida?</div><button type="button" class="pbizu-btn" data-bizu="lr">💡 Regra LR</button></div>
           <div class="pseg" role="group" aria-label="Possui AET/AE válida">
             <button type="button" id="aet-n" class="${!s.possuiAet?'on':''}" aria-pressed="${!s.possuiAet}">Não</button>
             <button type="button" id="aet-s" class="${s.possuiAet?'on':''}" aria-pressed="${s.possuiAet}">Sim</button>
@@ -699,6 +780,11 @@ function viewPeso(){
       </div>
     </form>
     <div id="pres"></div>
+    <section class="pbizus" aria-label="Bizus visuais de campo">
+      <h2 class="sec">💡 Bizus visuais de campo</h2>
+      <p class="phint">Toque em qualquer imagem para ampliar, consultar o resumo rápido ou preencher limites.</p>
+      <div class="pbizu-grid">${PESO_BIZUS.map(b=>`<button type="button" class="pbizu-card" data-bizu="${b.id}"><span class="pthumb"><img src="${b.img}" alt="${esc(b.titulo)}" loading="lazy"></span><span class="pcap"><b>${esc(b.titulo)}</b><small>${esc(b.curto)}</small></span></button>`).join('')}</div>
+    </section>
     ${foot()}`;
 
   const fLeg=document.getElementById('p-leg'),fTec=document.getElementById('p-tec'),fAet=document.getElementById('p-aet'),fMr=document.getElementById('p-mr');
@@ -717,6 +803,47 @@ function viewPeso(){
   };
   bNo.onclick=()=>setAet(false,false);
   bSi.onclick=()=>setAet(true,true);
+
+  const openBizu=id=>{
+    let idx=PESO_BIZUS.findIndex(x=>x.id===id);if(idx<0)idx=0;
+    const modal=document.createElement('div');
+    modal.className='pbmodal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
+    const close=()=>{document.removeEventListener('keydown',onKey);modal.remove()};
+    const onKey=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowLeft'){idx=(idx-1+PESO_BIZUS.length)%PESO_BIZUS.length;draw()}else if(e.key==='ArrowRight'){idx=(idx+1)%PESO_BIZUS.length;draw()}};
+    const draw=()=>{
+      const b=PESO_BIZUS[idx];
+      modal.innerHTML=`<div class="pbbox">
+        <div class="pbhead">
+          <div class="pht"><div class="phk">BIZU ${idx+1} DE ${PESO_BIZUS.length}</div><h3>${esc(b.titulo)}</h3></div>
+          <button type="button" class="pbx" id="pbx" aria-label="Fechar">×</button>
+        </div>
+        <div class="pbbody">
+          <button type="button" class="pbimg-btn" id="pbimg"><img src="${b.img}" alt="${esc(b.titulo)}"><span>🔍 Toque na imagem para ampliar em tela cheia</span></button>
+          ${b.presets?`<div class="pbquick"><div class="pqk">⚡ Preencher Limite Legal direto na calculadora:</div><div class="pqlist">${b.presets.map(p=>`<button type="button" data-kg="${p.kg}">${esc(p.label)}</button>`).join('')}</div></div>`:''}
+          <div class="pbtext"><div class="ptk">Resumo rápido</div><div class="biz">${fmt(b.texto)}</div></div>
+        </div>
+        <div class="pbfoot">
+          <button type="button" id="pbprev">← Anterior</button>
+          <span>${idx+1} / ${PESO_BIZUS.length}</span>
+          <button type="button" id="pbnext">Próximo →</button>
+        </div>
+      </div>`;
+      modal.querySelector('#pbx').onclick=close;
+      modal.querySelector('#pbimg').onclick=()=>zoom(b.img);
+      modal.querySelector('#pbprev').onclick=()=>{idx=(idx-1+PESO_BIZUS.length)%PESO_BIZUS.length;draw()};
+      modal.querySelector('#pbnext').onclick=()=>{idx=(idx+1)%PESO_BIZUS.length;draw()};
+      modal.querySelectorAll('[data-kg]').forEach(btn=>btn.onclick=()=>{
+        const kg=Number(btn.dataset.kg);
+        fLeg.value=String(kg);sync();perr.hidden=true;close();
+        say('Limite Legal preenchido: '+kg.toLocaleString('pt-BR')+' kg');
+        if(!fTec.value)fTec.focus();
+      });
+    };
+    modal.onclick=e=>{if(e.target===modal)close()};
+    document.addEventListener('keydown',onKey);
+    draw();document.body.appendChild(modal);
+  };
+  app.querySelectorAll('[data-bizu]').forEach(el=>el.onclick=()=>openBizu(el.dataset.bizu));
 
   const renderRes=r=>{
     if(!r){pres.innerHTML='';return}

@@ -1,13 +1,14 @@
 // Service worker do AutoCerto: deixa o app funcionando sem internet.
 // Ao mudar fichas.json, parte-geral.json ou index.html, aumente VERSION
 // para os celulares baixarem a versão nova.
-const VERSION = 'v8';
+const VERSION = 'v9';
 const CACHE = 'autocerto-' + VERSION;
 const FONTS = 'autocerto-fonts';
 const CORE = [
   './', 'index.html', 'fichas.json', 'parte-geral.json',
   'estudos.json', 'icon.png', 'mark.png', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'peso/regra-lr.png', 'peso/eixos-pesos.png', 'peso/composicoes-268.png', 'peso/limite-tecnico.png'
 ];
 
 self.addEventListener('install', e => {
