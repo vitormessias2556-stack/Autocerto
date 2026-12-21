@@ -257,6 +257,47 @@ a.ref{color:var(--or)}
   .hero h1{font-size:36px}
   main{max-width:920px}
 }
+.qbtn.full{grid-column:1/-1}
+.pskill-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.05em;vertical-align:middle;background:rgba(241,159,11,.18);color:var(--or);border:1px solid rgba(241,159,11,.45)}
+.pform{display:grid;gap:12px;margin:14px 0 18px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}
+.pcard .ptit{display:flex;align-items:center;gap:8px;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:16px;margin:0 0 12px}
+.pcard .pstep{width:24px;height:24px;border-radius:8px;background:rgba(241,159,11,.16);border:1px solid rgba(241,159,11,.5);color:var(--or);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.pfields{display:grid;gap:12px}
+@media (min-width:600px){.pfields.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pfield{display:grid;gap:6px;font-weight:700;font-size:14px}
+.pfield .inw{position:relative;display:flex;align-items:center}
+.pfield input{width:100%;font:inherit;font-size:17px;font-weight:600;padding:12px 46px 12px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(8,18,34,.55);color:var(--ink);font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.pfield input::-webkit-outer-spin-button,.pfield input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pfield input::placeholder{color:#7788a3;font-weight:400}
+.pfield input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(241,159,11,.16)}
+.pfield .un{position:absolute;right:13px;color:var(--mut);font-size:14px;font-weight:700;pointer-events:none}
+.pfield small,.phint{font-weight:400;font-size:13px;color:var(--mut);margin:0}
+.pseg-wrap{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.pseg-lbl{font-weight:700;font-size:14px}
+.pseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pseg button{height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-weight:700;font-size:15px;transition:border-color .15s,background .15s,color .15s}
+.pseg button.on{background:var(--or);border-color:var(--or);color:#101f36}
+.paet{margin-top:12px;padding:12px;border-radius:12px;background:rgba(241,159,11,.08);border:1px solid rgba(241,159,11,.35)}
+.paet[hidden]{display:none}
+.pacts{display:flex;gap:10px}
+.pacts button{height:50px;border-radius:14px;font-weight:800;font-size:16px;padding:0 18px}
+.pacts .pgo{flex:1;background:var(--or);color:#101f36;border:0}
+.pacts .pclr{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.pstatus{border-radius:18px;padding:18px;border:1.5px solid var(--line);margin:14px 0 10px;-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}
+.pstatus.err{background:linear-gradient(160deg,rgba(224,52,43,.22),rgba(26,46,78,.62));border-color:rgba(224,52,43,.65)}
+.pstatus.ok{background:linear-gradient(160deg,rgba(31,157,85,.22),rgba(26,46,78,.62));border-color:rgba(31,157,85,.65)}
+.pstatus .ptag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#fff}
+.pstatus.err .ptag{background:var(--gravissima)}
+.pstatus.ok .ptag{background:var(--ok)}
+.pstatus .pval{font-family:Archivo,system-ui,sans-serif;font-size:32px;font-weight:800;line-height:1.12;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.pstatus .psub{color:#d3dceb;font-size:15px;margin:0}
+.pmeta{font-size:12px;font-weight:600;color:var(--mut);margin-top:3px}
+.pbtn-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pbtn-row button,.pbtn-row a{height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.pbtn-row button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.pbtn-row a:hover,.pbtn-row button:hover{border-color:rgba(241,159,11,.5)}
+.perr{color:#ff8a84;font-size:14px;font-weight:600;margin:2px 0 0}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));translate:-50% 0;background:#0f1b2e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -271,12 +312,13 @@ a.ref{color:var(--or)}
 <main id="app"><div id="load">Carregando o manual…</div></main>
 <nav class="tabs" aria-label="Menu">
   <a class="sbrand desk" href="#inicio" title="AutoCerto"><img src="mark.png" alt=""><span class="lb"><span class="brand">Auto<b>Certo</b></span><span class="tag">FISCALIZAÇÃO DE TRÂNSITO</span></span></a>
-  <a href="#inicio" data-t="inicio" title="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="lb">Início</span></a>
+  <a href="#inicio" data-t="inicio" data-alt="peso" title="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="lb">Início</span></a>
   <a href="#fichas" data-t="fichas" title="Fichas"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="lb">Fichas</span></a>
   <a href="#parte-geral" data-t="parte-geral" title="Parte geral"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><span class="lb">Parte geral</span></a>
   <a href="#favoritos" data-t="favoritos" title="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span class="lb">Favoritos</span></a>
   <a href="#estudos" data-t="estudos" data-alt="notas" title="Estudos"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="lb">Estudos</span></a>
   <a class="desk" href="#notas" data-t="notas" title="Minhas anotações"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span class="lb">Minhas anotações</span></a>
+  <a class="desk" href="#peso" data-t="peso" title="Fiscalização de peso (M 006)"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M6 7l-3 7h6zM18 7l-3 7h6zM8 21h8"/></svg><span class="lb">Excesso de peso</span></a>
   <button class="desk sidetg" id="sidetg" type="button" aria-label="Recolher menu" title="Recolher menu"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span class="lb">Recolher menu</span></button>
 </nav>
 <div id="toast" role="status"></div>
@@ -337,6 +379,7 @@ function viewHome(){
     <a class="qbtn" href="#favoritos"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><span>Favoritos<small>${favs.length} salvas</small></span></a>
     <a class="qbtn wide" href="#estudos"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span>Para meus estudos<small>Bizuário e anotações</small></span></a>
     <a class="qbtn wide" href="#notas"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span>Minhas anotações<small>Suas notas, fotos e detalhes por assunto</small></span></a>
+    <a class="qbtn full" href="#peso"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M6 7l-3 7h6zM18 7l-3 7h6zM8 21h8"/></svg></span><span>Fiscalização de peso<span class="pskill-badge">M 006</span><small>Verificar Limite Regulamentar (LR), MC e Excesso Verificado (EV)</small></span></a>
   </div>
   <h2 class="sec">Por gravidade</h2>
   <div class="quick">${G.slice(1).map(g=>`<a class="qbtn" href="#fichas" data-g="${g}" style="border-left:6px solid ${gcol(g)}"><span>${g}<small>${F.filter(f=>f.gravidade===g).length} fichas</small></span></a>`).join('')}</div>
@@ -401,7 +444,7 @@ function viewFicha(c){
   document.getElementById('cpf').onclick=()=>copy(`${f.codigo} – ${f.resumo} (${f.amparo} CTB) – ${f.gravidade}, ${f.pontuacao} pts`);
   app.querySelectorAll('.cp').forEach(b=>b.onclick=()=>copy(b.dataset.c,b));
 }
-function copy(t,b){navigator.clipboard.writeText(t).then(()=>{say('Copiado');if(b){b.classList.add('done');b.textContent='Copiado';setTimeout(()=>{b.classList.remove('done');b.textContent='Copiar'},1500)}}).catch(()=>say('Não foi possível copiar'))}
+function copy(t,b){navigator.clipboard.writeText(t).then(()=>{say('Copiado');if(b){const orig=b.textContent;b.classList.add('done');b.textContent='Copiado';setTimeout(()=>{b.classList.remove('done');b.textContent=orig},1500)}}).catch(()=>say('Não foi possível copiar'))}
 function viewPG(anchor){
   const heads=PG.map((b,i)=>[b,i]).filter(([b])=>b.type!=='p');
   app.innerHTML=`<div class="toc"><select id="toc" aria-label="Ir para a seção"><option value="">Ir para a seção…</option>${heads.map(([b,i])=>`<option value="pg${i}">${b.type==='h2'?'   ':''}${esc(b.text)}</option>`).join('')}</select></div>
@@ -589,6 +632,162 @@ async function restoreNotas(f){
   }catch(e){say('Arquivo de backup inválido')}
 }
 
+// ---- Skill: Fiscalização de Peso - Parte I (Manual M 006 - PRF) ----
+const SKILL_PESO_M006={
+  id:'fiscalizacao-peso-m006-parte1',
+  nome:'Verificação de Excesso de Peso (M 006)',
+  executar({limLegal,limTecnico,possuiAet,limAutorizado,mr}){
+    // 1. Definição do Limite Regulamentar (LR): menor entre Legal e Técnico
+    let lr,origemLR;
+    if(limLegal<limTecnico){lr=limLegal;origemLR='Limite Legal'}
+    else if(limTecnico<limLegal){lr=limTecnico;origemLR='Limite Técnico'}
+    else{lr=limTecnico;origemLR='Limite Legal e Técnico (iguais)'}
+    const lrBase=lr;
+    let aetAplicada=false;
+    if(possuiAet&&limAutorizado<lr){
+      lr=limAutorizado;
+      origemLR='Limite Autorizado (AET/AE)';
+      aetAplicada=true;
+    }
+    // 2. Definição da Medição Realizada (MR) e Considerada (MC)
+    const mc=mr;
+    // 3. Cálculo do Excesso Verificado (EV)
+    const emExcesso=mc>lr;
+    const ev=emExcesso?+(mc-lr).toFixed(2):0;
+    const margem=emExcesso?0:+(lr-mc).toFixed(2);
+    return {limLegal,limTecnico,possuiAet,limAutorizado:possuiAet?limAutorizado:null,lrBase,aetAplicada,lr,origemLR,mr,mc,emExcesso,ev,margem};
+  }
+};
+const fmtKg=v=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';
+const parseKg=s=>{const t=String(s??'').trim().replace(',','.');if(!t)return NaN;const n=Number(t);return Number.isFinite(n)&&n>=0?n:NaN};
+let pesoState={limLegal:'',limTecnico:'',possuiAet:false,limAutorizado:'',mr:'',res:null};
+function viewPeso(){
+  const s=pesoState;
+  app.innerHTML=`<section class="fhead">
+      <div class="top"><span class="pskill-badge" style="margin-left:0">SKILL · MANUAL M 006 (PRF) · PARTE I</span></div>
+      <h1>Verificação de Excesso de Peso</h1>
+      <div class="art">Definição do Limite Regulamentar (LR), Medição Considerada (MC) e Excesso Verificado (EV).</div>
+    </section>
+    <form class="pform" id="pform" novalidate>
+      <div class="pcard">
+        <div class="ptit"><span class="pstep">1</span>Definição do Limite Regulamentar (LR)</div>
+        <div class="pfields two">
+          <label class="pfield">Limite Legal<span class="inw"><input id="p-leg" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 57000" value="${esc(s.limLegal)}"><span class="un">kg</span></span></label>
+          <label class="pfield">Limite Técnico do fabricante<span class="inw"><input id="p-tec" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 53000" value="${esc(s.limTecnico)}"><span class="un">kg</span></span></label>
+        </div>
+        <div class="pseg-wrap">
+          <div class="pseg-lbl">O veículo possui AET/AE válida?</div>
+          <div class="pseg" role="group" aria-label="Possui AET/AE válida">
+            <button type="button" id="aet-n" class="${!s.possuiAet?'on':''}" aria-pressed="${!s.possuiAet}">Não</button>
+            <button type="button" id="aet-s" class="${s.possuiAet?'on':''}" aria-pressed="${s.possuiAet}">Sim</button>
+          </div>
+        </div>
+        <div class="paet" id="aet-box" ${s.possuiAet?'':'hidden'}>
+          <label class="pfield">Limite Autorizado na AET/AE<span class="inw"><input id="p-aet" type="number" step="any" min="0" inputmode="decimal" ${s.possuiAet?'required':''} placeholder="Ex.: 55000" value="${esc(s.limAutorizado)}"><span class="un">kg</span></span><small>Se for menor que o menor entre Legal e Técnico, passa a ser o LR.</small></label>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="ptit"><span class="pstep">2</span>Medição Realizada (MR) e Considerada (MC)</div>
+        <div class="pfields">
+          <label class="pfield">Medição Realizada — MR<span class="inw"><input id="p-mr" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 58200" value="${esc(s.mr)}"><span class="un">kg</span></span><small>Na Parte I do Manual M 006, a Medição Considerada (MC) é igual à Medição Realizada (MR).</small></label>
+        </div>
+      </div>
+      <div class="perr" id="perr" role="alert" hidden></div>
+      <div class="pacts">
+        <button type="submit" class="pgo">Calcular verificação</button>
+        <button type="button" class="pclr" id="pclr">Limpar</button>
+      </div>
+    </form>
+    <div id="pres"></div>
+    ${foot()}`;
+
+  const fLeg=document.getElementById('p-leg'),fTec=document.getElementById('p-tec'),fAet=document.getElementById('p-aet'),fMr=document.getElementById('p-mr');
+  const bNo=document.getElementById('aet-n'),bSi=document.getElementById('aet-s'),aetBox=document.getElementById('aet-box');
+  const perr=document.getElementById('perr'),pres=document.getElementById('pres');
+
+  const sync=()=>{pesoState.limLegal=fLeg.value;pesoState.limTecnico=fTec.value;pesoState.limAutorizado=fAet.value;pesoState.mr=fMr.value};
+  [fLeg,fTec,fAet,fMr].forEach(el=>el.addEventListener('input',()=>{sync();perr.hidden=true}));
+
+  const setAet=(on,focus)=>{
+    pesoState.possuiAet=on;
+    bNo.classList.toggle('on',!on);bNo.setAttribute('aria-pressed',String(!on));
+    bSi.classList.toggle('on',on);bSi.setAttribute('aria-pressed',String(on));
+    aetBox.hidden=!on;fAet.required=on;perr.hidden=true;
+    if(on&&focus&&!fAet.value)fAet.focus();
+  };
+  bNo.onclick=()=>setAet(false,false);
+  bSi.onclick=()=>setAet(true,true);
+
+  const renderRes=r=>{
+    if(!r){pres.innerHTML='';return}
+    const fichas=['683-11','683-12','683-13','684-01'].filter(c=>byCode[c]);
+    const resumoTxt=[
+      'Verificação de Excesso de Peso (M 006 · Parte I)',
+      `Limite Legal: ${fmtKg(r.limLegal)} | Limite Técnico: ${fmtKg(r.limTecnico)} | AET/AE: ${r.possuiAet?'Sim ('+fmtKg(r.limAutorizado)+')':'Não'}`,
+      `Limite Regulamentar (LR): ${fmtKg(r.lr)} (${r.origemLR})`,
+      `Medição Considerada (MC): ${fmtKg(r.mc)}`,
+      r.emExcesso?`RESULTADO: Excesso Verificado (EV) de ${fmtKg(r.ev)}`:'RESULTADO: Veículo dentro do limite regulamentar.'
+    ].join('\n');
+    const passos=[
+      `Menor entre Limite Legal (${fmtKg(r.limLegal)}) e Limite Técnico (${fmtKg(r.limTecnico)}) → LR inicial = ${fmtKg(r.lrBase)}.`,
+      r.possuiAet
+        ?(r.aetAplicada
+          ?`Possui AET/AE válida com Limite Autorizado (${fmtKg(r.limAutorizado)}) menor que ${fmtKg(r.lrBase)} → LR atualizado para ${fmtKg(r.lr)}.`
+          :`Possui AET/AE válida com Limite Autorizado (${fmtKg(r.limAutorizado)}), que não é menor que ${fmtKg(r.lrBase)} → mantido LR = ${fmtKg(r.lr)}.`)
+        :`Não possui AET/AE válida → mantido LR = ${fmtKg(r.lr)}.`,
+      `Medição Realizada (MR) = ${fmtKg(r.mr)} → Medição Considerada (MC) = ${fmtKg(r.mc)}.`,
+      r.emExcesso
+        ?`MC (${fmtKg(r.mc)}) > LR (${fmtKg(r.lr)}) → Excesso Verificado (EV) = MC − LR = ${fmtKg(r.ev)}.`
+        :`MC (${fmtKg(r.mc)}) ≤ LR (${fmtKg(r.lr)}) → Veículo dentro do limite regulamentar (margem de ${fmtKg(r.margem)}).`
+    ];
+    pres.innerHTML=`<section class="pstatus ${r.emExcesso?'err':'ok'}" aria-live="polite">
+        <span class="ptag">${r.emExcesso?'EXCESSO VERIFICADO (EV)':'DENTRO DO LIMITE'}</span>
+        <div class="pval">${r.emExcesso?fmtKg(r.ev):'Sem excesso de peso'}</div>
+        <p class="psub">${r.emExcesso?`Excesso Verificado (EV) de <b>${fmtKg(r.ev)}</b> acima do Limite Regulamentar (LR).`:`Veículo dentro do limite regulamentar (${fmtKg(r.margem)} abaixo do LR).`}</p>
+      </section>
+      <div class="grid">
+        <div class="cell"><div class="k">Limite Regulamentar (LR)</div><div class="v">${fmtKg(r.lr)}</div><div class="pmeta">${esc(r.origemLR)}</div></div>
+        <div class="cell"><div class="k">Medição Considerada (MC)</div><div class="v">${fmtKg(r.mc)}</div><div class="pmeta">MC = MR</div></div>
+        <div class="cell w"><div class="k">Excesso Verificado (EV)</div><div class="v" style="color:${r.emExcesso?'#ff8a84':'#5ee292'}">${r.emExcesso?fmtKg(r.ev):'0,00 kg · Regular'}</div></div>
+      </div>
+      <div class="pbtn-row">
+        <button type="button" id="pcp">📋 Copiar resultado</button>
+        <a href="#e-peso-dimensoes">📘 Estudo: Peso e dimensões</a>
+        ${fichas.map(c=>`<a href="#${slug(c)}">Ficha ${c}</a>`).join('')}
+      </div>
+      <details class="box">
+        <summary><span class="dot" style="background:var(--or)"></span>Memória de cálculo (M 006)<span class="n">${passos.length} etapas</span></summary>
+        <ol class="it">${passos.map((p,i)=>`<li><span class="num">${i+1}.</span><span class="tx">${esc(p)}</span></li>`).join('')}</ol>
+      </details>`;
+    document.getElementById('pcp').onclick=e=>copy(resumoTxt,e.currentTarget);
+  };
+
+  if(s.res)renderRes(s.res);
+
+  document.getElementById('pform').onsubmit=e=>{
+    e.preventDefault();sync();
+    const limLegal=parseKg(fLeg.value),limTecnico=parseKg(fTec.value),mr=parseKg(fMr.value);
+    const possuiAet=pesoState.possuiAet;
+    const limAutorizado=possuiAet?parseKg(fAet.value):null;
+    const fail=(msg,el)=>{perr.textContent=msg;perr.hidden=false;el.focus()};
+    if(Number.isNaN(limLegal))return fail('Informe um Limite Legal válido (em kg, maior ou igual a zero).',fLeg);
+    if(Number.isNaN(limTecnico))return fail('Informe um Limite Técnico do fabricante válido (em kg).',fTec);
+    if(possuiAet&&Number.isNaN(limAutorizado))return fail('Informe o Limite Autorizado na AET/AE (em kg).',fAet);
+    if(Number.isNaN(mr))return fail('Informe a Medição Realizada (MR) em kg.',fMr);
+    perr.hidden=true;
+    pesoState.res=SKILL_PESO_M006.executar({limLegal,limTecnico,possuiAet,limAutorizado,mr});
+    renderRes(pesoState.res);
+    pres.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+
+  document.getElementById('pclr').onclick=()=>{
+    pesoState={limLegal:'',limTecnico:'',possuiAet:false,limAutorizado:'',mr:'',res:null};
+    fLeg.value='';fTec.value='';fAet.value='';fMr.value='';
+    setAet(false,false);perr.hidden=true;renderRes(null);fLeg.focus();
+    say('Campos limpos');
+  };
+}
+
 {const tg=document.getElementById('sidetg'),set=m=>{document.body.classList.toggle('mini',m);const t=m?'Abrir menu':'Recolher menu';tg.title=t;tg.setAttribute('aria-label',t);tg.querySelector('.lb').textContent=t};
 set(store.get('mini',false));tg.onclick=()=>{const m=!document.body.classList.contains('mini');set(m);store.set('mini',m)}}
 function go(h){location.hash=h}
@@ -606,6 +805,7 @@ function route(){
   else if(h.startsWith('nota-edit-')){editNota(h.slice(10));tab='notas'}
   else if(h.startsWith('nota-')){viewNota(h.slice(5));tab='notas'}
   else if(h.startsWith('e-')){viewEstSec(h.slice(2));tab='estudos'}
+  else if(h==='peso'){viewPeso();tab='peso'}
   else {viewHome();tab='inicio'}
   document.querySelectorAll('nav.tabs a[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===tab||(a.dataset.alt===tab&&!matchMedia('(min-width:900px)').matches)));
   back.classList.toggle('on',h!=='inicio');
