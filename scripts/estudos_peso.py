@@ -56,18 +56,20 @@ dict(grupo="2. Eixos e dimensões", titulo="Dimensões autorizadas e exceções"
 dict(grupo="3. Aferição de peso", titulo="Balança x documento fiscal", texto=
 """| | Balança rodoviária | Documento fiscal |
 | Quando usar | ==É a regra== (pública ou particular) | Exceção |
-| Tolerância | ==5% no PBT/PBTC== | ==Sem tolerância== |
-| CMT | sem tolerância | sem tolerância |
+| Tolerância PBT/PBTC | ==5%== *(7,5% biodiesel B-100)* | ==Sem tolerância (0%)== |
+| Tolerância por eixo (PTE) | ==12,5%== *(≤ 50 t só se PBT/PBTC exceder)* | Não se aplica |
+| CMT | sem tolerância (0%) | sem tolerância (0%) |
 | Peso usado | peso aferido | peso da carga declarado (DANFE, DACTE ou DAMDFE) + tara |
-Exceções de tolerância: ==Res. 734/18== (cargas líquidas ou gasosas autorizadas) e ==7,5% para biodiesel B-100== (Res. 882/21).
-> Documento fiscal sem o peso da carga: o veículo pode ser levado à balança ou deve apresentar documento substituto com o peso (Res. 882/21)."""),
+Exceções de tolerância no documento fiscal: ==7,5% para biodiesel B-100== e ==5% para tanque (líquido/gasoso) licenciado 2000–2007 com AE== (Res. 882/21; nunca na CMT).
+> Documento fiscal sem o peso da carga: infração **696-30** (art. 237) ou **684-01** (AET DNIT 11/22), podendo encaminhar à balança ou reter para documento substituto. Veículo sem nota fiscal não é infração de trânsito, mas pode ir à balança.
+> **GNV/Elétrico/Híbrido/Hidrogênio (Res. 1.105/24):** +1 t no PBT/PBTC e 7 t no eixo dianteiro simples."""),
 dict(grupo="3. Aferição de peso", titulo="MR, MC, LR e EV no auto", imagem=IMG+"medicoes.svg",
  legenda="Exemplo: combinação com limite de 57 t pesada em balança.", texto=
 """- **MR (medição realizada):** peso da balança, ou peso do documento fiscal + tara.
 - **MC (medição considerada):** no excesso de peso, ==sempre igual à MR==.
 - **LR (limite regulamentar):** limite + tolerância (quando houver).
 - **EV (excesso verificado):** ==EV = MC − LR==.
-**No campo Equipamento:** balança → descrição \"Balança rodoviária\", marca, modelo e número de série. Documento fiscal → \"Documento fiscal\" na descrição e na marca, tipo (DANFE/DACTE/DAMDFE) no modelo e o número do documento."""),
+**No campo Equipamento:** balança → descrição \"Balança rodoviária\", marca, modelo e número de série. Documento fiscal → selecione \"DOC. FISCAL\" em Tipo de Comprovação e informe tipo/nº do documento nas observações."""),
 dict(grupo="3. Aferição de peso", titulo="Quem é o infrator no excesso de peso", texto=
 """- **Embarcador:** quando é o ==único remetente== e a balança mostra peso ==maior que o declarado==.
 - **Transportador:** quando a carga vem de ==mais de um embarcador==, ou sem documento fiscal, ou sem peso declarado. ==Transportador é sempre o proprietário da unidade tratora.==
@@ -79,13 +81,13 @@ dict(grupo="3. Aferição de peso", titulo="Quem é o infrator no excesso de pes
 | Único remetente, declarou acima do limite | Embarcador + transportador |
 | Vários remetentes | Transportador |
 Códigos: **683-11** (PBT/PBTC), **683-12** (por eixo), **683-13** (PBT/PBTC e eixo), art. 231, V.
-> **Solidária = um auto só.** Transportador no campo \"Nome do transportador\" e o embarcador (CNPJ do emissor) nas observações. Base: Res. Contran 547/15."""),
+> **Solidária = um auto só.** Escreva \"Responsabilidade solidária\" logo no início das observações. Base: Res. Contran 547/15."""),
 dict(grupo="3. Aferição de peso", titulo="O que escrever nas observações", texto=
 """Quatro blocos:
+- **Responsabilidade (primeiro item!):** \"Responsabilidade solidária\", \"exclusiva do embarcador\" ou \"exclusiva do transportador\".
 - **Veículo:** configuração (Port. Senatran 268/22), placas dos outros veículos, PBT/PBTC ou CMT e a tolerância aplicada, taras e comprimento total (se o PBTC depender dele).
-- **Carga:** descrição curta, peso declarado, tipo, número, data e CNPJ do emissor do documento fiscal.
-- **Dados complementares:** certificação da balança, número da AET (se houver), medida administrativa adotada e, se for o caso, \"responsabilidade solidária\".
-- **Amparo legal:** resoluções e portarias aplicáveis e o art. 100 do CTB (CMT e limite técnico).
+- **Carga:** peso declarado, tipo, número/série e CNPJ do emissor do documento fiscal.
+- **Dados complementares e amparo:** certificação Inmetro da balança, número da AET (ou registro de ausência/vencida), medida administrativa adotada e legislação aplicável (art. 100 do CTB p/ CMT e limite técnico).
 > **Não cite normas internas** (manuais, notas técnicas) no auto.
 Informações que o MBFT exige: no excesso de PBT/PBTC, o número dos documentos fiscais; no desacordo com a AET, as dimensões medidas e as da AET; na AET vencida, a data de validade."""),
 # ---------------- Enquadramentos
@@ -98,20 +100,23 @@ dict(grupo="4. Principais enquadramentos", titulo="Tabela rápida de enquadramen
 | Excede CMT de 601 a 1.000 kg | 689-00 | 231, X |
 | Excede CMT acima de 1.000 kg | 690-40 | 231, X |
 | Sem inscrição de tara e demais | 675-00 | 230, XXI |
-| Inscrição/identificação em desacordo | 696-30 | 237 |
+| Inscrição/identificação em desacordo ou NF sem peso | 696-30 | 237 |
 | Não entrar na balança | 606-82 | 209 |
+| Eixo indevidamente suspenso (carregado) | 606-83 | 209 |
+| Recusar ir à balança (ordem do PRF) | 583-50 | 195 |
 | Local/horário proibido (ex.: restrição de feriado) | 574-61 | 187, I |
 | Dimensão acima do limite sem AET | 682-31 | 231, IV |
 | Carga nas partes externas | 694-73 | 235 |
 | Em desacordo com a AET | 684-01 | 231, VI |
 | AET vencida | 684-02 | 231, VI |
-| Condutor sem curso (CETCI) | 774-91 | 162, VII |
+| Condutor sem curso (CETCI no RENACH) | 774-91 | 162, VII |
 | Entregar a condutor sem curso | 778-11 | 164 |
-| Sem documento de porte obrigatório | 691-20 | 232 |
+| Sem documento de porte obrigatório (AET válida) | 691-20 | 232 |
+| Recusar entregar AET ou NF (carga indivisível) | 697-10 | 238 |
 > Fiscalizar excesso de peso é ==atividade obrigatória== do agente."""),
 dict(grupo="4. Principais enquadramentos", titulo="Comprimento: art. 235 ou 231, IV?", imagem=IMG+"comprimento.svg",
- legenda="Carga que ultrapassa o comprimento do veículo.", texto=
-"""Se a carga sobra para fora e o conjunto fica com ==até 18,60 m==, é **694-73** (art. 235). Passou de ==18,60 m== sem AET, é **682-31** (art. 231, IV)."""),
+ legenda="Carga que ultrapassa o comprimento do veículo (carreta: 19,30 m — Res. 1.005/2024).", texto=
+"""Se a carga sobra para fora e a carreta (trator + semirreboque) fica com ==até 19,30 m== (Res. Contran 1.005/2024), é **694-73** (art. 235). Passou de ==19,30 m== sem AET, é **682-31** (art. 231, IV)."""),
 dict(grupo="4. Principais enquadramentos", titulo="Desacordo com a AET: casos comuns", texto=
 """Todos são **684-01** (art. 231, VI):
 - trecho ou percurso não autorizado

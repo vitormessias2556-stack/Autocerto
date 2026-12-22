@@ -335,7 +335,68 @@ a.ref{color:var(--or)}
 .pbfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:rgba(12,24,44,.75)}
 .pbfoot button{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-weight:700;font-size:14px}
 .pbfoot span{font-size:13px;font-weight:700;color:var(--mut)}
-#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));translate:-50% 0;background:#0f1b2e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 12px;padding:5px;border-radius:16px;background:rgba(8,18,34,.55);border:1px solid var(--line)}
+.ptabs button{min-height:44px;padding:6px 8px;border:0;border-radius:12px;background:transparent;color:var(--mut);font-weight:700;font-size:13px;line-height:1.2;transition:background .15s,color .15s}
+.ptabs button.on{background:var(--or);color:#101f36}
+.pbanner{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:11px 14px;margin:0 0 12px;border-radius:14px;border:1px solid rgba(241,159,11,.4);background:rgba(241,159,11,.1);color:var(--ink);font-size:14px;font-weight:600}
+.pbanner b{color:var(--or)}
+.pbanner:hover{background:rgba(241,159,11,.18);border-color:var(--or)}
+.pseg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pseg.three button{height:auto;min-height:54px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;line-height:1.2}
+.pseg.three button small{font-size:11px;font-weight:600;opacity:.8}
+.pseg.three button.on small{color:#101f36;opacity:.85}
+.pchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pchips button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:13px;font-weight:700;transition:background .15s,border-color .15s,color .15s}
+.pchips button.on{background:var(--or);border-color:var(--or);color:#101f36}
+.pcalc-sum{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(241,159,11,.09);border:1px solid rgba(241,159,11,.32);font-size:14px}
+.pcalc-sum b{color:var(--or);font-variant-numeric:tabular-nums}
+.plink-btn{border:0;background:none;padding:2px 0;color:var(--or);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.palert{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid rgba(241,159,11,.5);background:rgba(241,159,11,.12);font-size:14px;line-height:1.45}
+.palert.danger{border-color:rgba(224,52,43,.65);background:rgba(224,52,43,.16)}
+.palert.ok{border-color:rgba(31,157,85,.55);background:rgba(31,157,85,.14)}
+.palert b{display:block;font-family:Archivo,system-ui,sans-serif;font-size:15px;margin-bottom:3px}
+.pobs{background:var(--card);border:1px solid rgba(241,159,11,.38);border-radius:16px;padding:14px;margin:12px 0;-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);display:grid;gap:12px}
+.pobs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pobs-head h3{margin:0;font-size:16px}
+.pobs-sub{font-size:13px;color:var(--mut);margin:-6px 0 0}
+.pobs textarea,.pmodal-form textarea,.pmodal-form input{width:100%;font:inherit;font-size:15px;line-height:1.45;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(8,18,34,.62);color:var(--ink)}
+.pobs textarea:focus,.pmodal-form textarea:focus,.pmodal-form input:focus{outline:none;border-color:var(--or)}
+.pobs textarea{min-height:132px;resize:vertical}
+.pobs-det{border:1px solid var(--line);border-radius:12px;background:rgba(8,18,34,.35);overflow:hidden}
+.pobs-det summary{list-style:none;padding:11px 12px;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--or)}
+.pobs-det summary::-webkit-details-marker{display:none}
+.pobs-det summary::after{content:"+";font-size:18px;font-weight:800;line-height:1}
+.pobs-det[open] summary::after{content:"−"}
+.pobs-det .pdet-body{padding:0 12px 12px;display:grid;gap:10px}
+.pobs-det .pfield input,.pobs-det select{font-size:15px;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(8,18,34,.6);color:var(--ink);width:100%;font-family:inherit}
+.pbtn-row .pprim{background:var(--or);border-color:var(--or);color:#101f36;font-weight:800}
+.pbtn-row .pprim:hover{filter:brightness(1.06)}
+.pguide{display:grid;gap:10px;margin:10px 0 18px}
+.pgstep{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}
+.pgstep-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pgnum{width:30px;height:30px;border-radius:10px;background:var(--or);color:#101f36;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:16px;display:grid;place-items:center;flex:none}
+.pgstep-h h3{margin:0;font-size:16px;line-height:1.25}
+.pgstep .biz{padding:0;font-size:15px}
+.pnotes{margin:20px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}
+.pnotes-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pnotes-head h2{margin:0;font-size:17px}
+.padd-btn{height:40px;padding:0 14px;border-radius:12px;border:0;background:var(--or);color:#101f36;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.pnlist{display:grid;gap:8px}
+.pnitem{background:rgba(8,18,34,.45);border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:grid;gap:6px}
+.pnitem-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pnitem-top b{font-family:Archivo,system-ui,sans-serif;font-size:15px;line-height:1.25}
+.pnitem-txt{font-size:14px;color:#d3dceb;white-space:pre-wrap;line-height:1.4;margin:0}
+.pnitem-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pnitem-acts button,.pnitem-acts a{height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.pnitem-acts .pncp{background:rgba(241,159,11,.15);border-color:rgba(241,159,11,.45);color:var(--or)}
+.pnitem-acts .pncp.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.pmodal-form{display:grid;gap:12px}
+.pmodal-form label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.pmodal-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.pmodal-acts button{height:44px;padding:0 16px;border-radius:12px;font-weight:800;font-size:15px}
+.pmodal-acts .psave{background:var(--or);color:#101f36;border:0}
+.pmodal-acts .pcanc{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));translate:-50% 0;background:#0f1b2e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:55}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -416,7 +477,7 @@ function viewHome(){
     <a class="qbtn" href="#favoritos"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><span>Favoritos<small>${favs.length} salvas</small></span></a>
     <a class="qbtn wide" href="#estudos"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span>Para meus estudos<small>Bizuário e anotações</small></span></a>
     <a class="qbtn wide" href="#notas"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span>Minhas anotações<small>Suas notas, fotos e detalhes por assunto</small></span></a>
-    <a class="qbtn full" href="#peso"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M6 7l-3 7h6zM18 7l-3 7h6zM8 21h8"/></svg></span><span>Fiscalização de peso<span class="pskill-badge">M 006</span><small>Verificar Limite Regulamentar (LR), MC e Excesso Verificado (EV)</small></span></a>
+    <a class="qbtn full" href="#peso"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M6 7l-3 7h6zM18 7l-3 7h6zM8 21h8"/></svg></span><span>Fiscalização de peso<span class="pskill-badge">M 006 · 2025</span><small>Guia simples para iniciantes, cálculo, exceções, anotações e obs. p/ Auto</small></span></a>
   </div>
   <h2 class="sec">Por gravidade</h2>
   <div class="quick">${G.slice(1).map(g=>`<a class="qbtn" href="#fichas" data-g="${g}" style="border-left:6px solid ${gcol(g)}"><span>${g}<small>${F.filter(f=>f.gravidade===g).length} fichas</small></span></a>`).join('')}</div>
@@ -481,7 +542,12 @@ function viewFicha(c){
   document.getElementById('cpf').onclick=()=>copy(`${f.codigo} – ${f.resumo} (${f.amparo} CTB) – ${f.gravidade}, ${f.pontuacao} pts`);
   app.querySelectorAll('.cp').forEach(b=>b.onclick=()=>copy(b.dataset.c,b));
 }
-function copy(t,b){navigator.clipboard.writeText(t).then(()=>{say('Copiado');if(b){const orig=b.textContent;b.classList.add('done');b.textContent='Copiado';setTimeout(()=>{b.classList.remove('done');b.textContent=orig},1500)}}).catch(()=>say('Não foi possível copiar'))}
+function copy(t,b){
+  const done=()=>{say('Copiado');if(b){const orig=b.textContent;b.classList.add('done');b.textContent='✓ Copiado';setTimeout(()=>{b.classList.remove('done');b.textContent=orig},1500)}};
+  const fb=()=>{try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-9999px;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(ok)done();else say('Não foi possível copiar')}catch(e){say('Não foi possível copiar')}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(fb);
+  else fb();
+}
 function viewPG(anchor){
   const heads=PG.map((b,i)=>[b,i]).filter(([b])=>b.type!=='p');
   app.innerHTML=`<div class="toc"><select id="toc" aria-label="Ir para a seção"><option value="">Ir para a seção…</option>${heads.map(([b,i])=>`<option value="pg${i}">${b.type==='h2'?'   ':''}${esc(b.text)}</option>`).join('')}</select></div>
@@ -669,46 +735,77 @@ async function restoreNotas(f){
   }catch(e){say('Arquivo de backup inválido')}
 }
 
-// ---- Skill: Fiscalização de Peso - Parte I (Manual M 006 - PRF) ----
+// ---- Skill: Fiscalização de Peso (Manual MPO-006 v2 · Maio/2025 - PRF) ----
 const SKILL_PESO_M006={
-  id:'fiscalizacao-peso-m006-parte1',
-  nome:'Verificação de Excesso de Peso (M 006)',
-  executar({limLegal,limTecnico,possuiAet,limAutorizado,mr}){
-    // 1. Definição do Limite Regulamentar (LR): menor entre Legal e Técnico
-    let lr,origemLR;
-    if(limLegal<limTecnico){lr=limLegal;origemLR='Limite Legal'}
-    else if(limTecnico<limLegal){lr=limTecnico;origemLR='Limite Técnico'}
-    else{lr=limTecnico;origemLR='Limite Legal e Técnico (iguais)'}
-    const lrBase=lr;
-    let aetAplicada=false;
-    if(possuiAet&&limAutorizado<lr){
-      lr=limAutorizado;
-      origemLR='Limite Autorizado (AET/AE)';
-      aetAplicada=true;
+  id:'fiscalizacao-peso-m006-v2',
+  nome:'Verificação de Excesso de Peso (M 006 · 2025)',
+  executar({modo,tolTipo,eixoMais50,possuiAet,limLegal,limAutorizado,limTecnico,mr,tara,carga,cmt}){
+    // 1. Limite Base (antes da tolerância) — MPO-006 § 48 e § 214:
+    // Sem AET/AE: menor entre Limite Legal e Técnico. Com AET/AE válida: menor entre Autorizado e Técnico.
+    const refLim=possuiAet?limAutorizado:limLegal;
+    const refNome=possuiAet?'Limite Autorizado (AET/AE)':'Limite Legal';
+    let lrBase,origemLR,usouTecnico=false;
+    if(refLim<limTecnico){lrBase=refLim;origemLR=refNome}
+    else if(limTecnico<refLim){lrBase=limTecnico;origemLR='Limite Técnico (Plaqueta)';usouTecnico=true}
+    else{lrBase=limTecnico;origemLR=refNome+' e Técnico (iguais)'}
+
+    // 2. Tolerância aplicada no subcampo LR — MPO-006 § 228, § 229, § 233, § 234, § 241, § 731
+    let tolPct=0,tolDesc='sem tolerância';
+    if(modo==='doc'){
+      if(tolTipo==='b100'){tolPct=7.5;tolDesc='tolerância de 7,5% (Biodiesel B-100)'}
+      else if(tolTipo==='tanque'){tolPct=5;tolDesc='tolerância de 5% (Tanque 2000–2007 c/ AE)'}
+    }else if(modo==='bal_total'){
+      if(tolTipo==='b100'){tolPct=7.5;tolDesc='tolerância de 7,5% (balança · Biodiesel B-100)'}
+      else{tolPct=5;tolDesc='tolerância de 5% (balança rodoviária)'}
+    }else if(modo==='bal_eixo'){
+      tolPct=12.5;tolDesc='tolerância de 12,5% (balança por eixo · PTE)';
     }
-    // 2. Definição da Medição Realizada (MR) e Considerada (MC)
-    const mc=mr;
-    // 3. Cálculo do Excesso Verificado (EV)
+    const tolKg=+(lrBase*(tolPct/100)).toFixed(2);
+    const lr=+(lrBase+tolKg).toFixed(2);
+
+    // 3. Medições: MC = MR e EV = MC - LR
+    const mc=+mr.toFixed(2);
     const emExcesso=mc>lr;
     const ev=emExcesso?+(mc-lr).toFixed(2):0;
     const margem=emExcesso?0:+(lr-mc).toFixed(2);
-    return {limLegal,limTecnico,possuiAet,limAutorizado:possuiAet?limAutorizado:null,lrBase,aetAplicada,lr,origemLR,mr,mc,emExcesso,ev,margem};
+    const codigo=modo==='bal_eixo'?(eixoMais50?'683-12':'683-13'):'683-11';
+
+    // 4. Verificação simultânea da CMT (SEMPRE 0% de tolerância — MPO-006 § 246-249)
+    let cmtRes=null;
+    if(modo!=='bal_eixo'&&cmt!==null&&!Number.isNaN(cmt)){
+      const cmtExcesso=mc>cmt;
+      const cmtEv=cmtExcesso?+(mc-cmt).toFixed(2):0;
+      const cmtMargem=cmtExcesso?0:+(cmt-mc).toFixed(2);
+      const cmtCod=cmtExcesso?(cmtEv<=600?'688-20':cmtEv<=1000?'689-00':'690-40'):null;
+      const cmtGrav=cmtExcesso?(cmtEv<=600?'Média (até 600 kg)':cmtEv<=1000?'Grave (601 a 1.000 kg)':'Gravíssima (acima de 1.000 kg)'):'Regular';
+      cmtRes={cmt,excesso:cmtExcesso,ev:cmtEv,margem:cmtMargem,codigo:cmtCod,gravidade:cmtGrav};
+    }
+    return {modo,tolTipo,tolPct,tolKg,tolDesc,eixoMais50,possuiAet,limLegal:possuiAet?null:limLegal,limAutorizado:possuiAet?limAutorizado:null,limTecnico,refLim,refNome,lrBase,origemLR,usouTecnico,lr,mr:mc,mc,tara,carga,emExcesso,ev,margem,codigo,cmtRes};
   }
 };
+
 const PESO_BIZUS=[
   {
     id:'lr',
     titulo:'Regra de Ouro: Limite Regulamentar (LR)',
     curto:'Sempre prevalece o menor valor',
     img:'peso/regra-lr.png',
-    texto:'- **Sem AET/AE:** compare ==Limite Legal (Res. 882/21 + Placas)== vs. ==Limite Técnico (Plaqueta)== → **vale o MENOR**.\n- **Com AET/AE:** compare ==Limite Autorizado (AET/AE)== vs. ==Limite Técnico (Plaqueta)== → **vale o MENOR**.\n> **Atenção:** AET vencida ou fora da rota? Volta ao limite legal (**máx. 57 t**).'
+    texto:'- **Sem AET/AE:** compare ==Limite Legal (Res. 882/21 + Placas)== × ==Limite Técnico (Plaqueta)== → **vale o MENOR**.\n- **Com AET/AE válida:** compare ==Limite Autorizado (AET/AE)== × ==Limite Técnico (Plaqueta)== → **vale o MENOR**.\n- Depois de achar o menor, **some a tolerância** (quando houver) no campo **LR**.\n> **Atenção:** sem AET, AET vencida, fora da rota ou falsa? Volta ao limite legal (**máx. 57 t**).'
   },
   {
     id:'eixos',
     titulo:'Conta Fácil por Eixo (Res. 882/2021)',
-    curto:'Some os eixos para estimar o Limite Legal',
+    curto:'Some os eixos ou preencha PTE direto',
     img:'peso/eixos-pesos.png',
-    texto:'- **Eixo Simples (2 pneus):** ==6 t== (7 t no dianteiro GNV/Elétrico)\n- **Eixo Simples (4 pneus):** ==10 t== (11 t ônibus rodoviário)\n- **Duplo Direcional (2+2 pneus):** ==12 t== (13 t ônibus rodoviário)\n- **Duplo em Tandem (4+4 pneus):** ==17 t== (18 t ônibus rodoviário)\n- **Duplo NÃO em Tandem:** ==15 t== (Truck de arrasto)\n- **Triplo em Tandem (carreta):** ==25,5 t== (Exclusivo de semirreboque)'
+    presets:[
+      {label:'Simples 2p · 6 t',kg:6000,eixo:true},
+      {label:'Simples 4p · 10 t',kg:10000,eixo:true},
+      {label:'Duplo dir. · 12 t',kg:12000,eixo:true},
+      {label:'Duplo ñ tandem · 15 t',kg:15000,eixo:true},
+      {label:'Duplo tandem · 17 t',kg:17000,eixo:true},
+      {label:'Triplo tandem · 25,5 t',kg:25500,eixo:true}
+    ],
+    texto:'- **Eixo Simples (2 pneus):** ==6 t== *(7 t dianteiro GNV/Elétrico/Híbrido/Hidrogênio ou ônibus rodoviário)*\n- **Eixo Simples (4 pneus):** ==10 t== *(11 t ônibus rodoviário)*\n- **Duplo Direcional (2+2 pneus):** ==12 t== *(13 t ônibus rodoviário)*\n- **Duplo em Tandem (4+4 pneus):** ==17 t== *(18 t ônibus rodoviário)*\n- **Duplo NÃO em Tandem:** ==15 t== *(Truck de arrasto)*\n- **Duplo Susp. Especial (4+2p):** ==13,5 t== *(9 t se entre-eixos ≤ 1,20 m; 14,5 t ônibus)*\n- **Triplo em Tandem (carreta):** ==25,5 t== *(Exclusivo de semirreboque)*\n> **Bizu:** eixo suspenso com carga ou eixo sem nenhum pneu **não entra na soma**!'
   },
   {
     id:'comp',
@@ -716,94 +813,366 @@ const PESO_BIZUS=[
     curto:'Modelos mais comuns e as 3 travas',
     img:'peso/composicoes-268.png',
     presets:[
-      {label:'C2 · 16 t',kg:16000},
-      {label:'C3 · 23 t',kg:23000},
-      {label:'CTS4 · 41,5 t',kg:41500},
-      {label:'CTS10 · 48,5 t',kg:48500},
-      {label:'CTSS8 · 57 t',kg:57000},
-      {label:'CTSS12+ · 74 t',kg:74000}
+      {label:'C2 · 16 t',kg:16000,cfg:'C2'},
+      {label:'C3 · 23 t',kg:23000,cfg:'C3'},
+      {label:'C4 · 29 t',kg:29000,cfg:'C4'},
+      {label:'CTS4 · 41,5 t',kg:41500,cfg:'CTS4'},
+      {label:'CTS10 · 48,5 t',kg:48500,cfg:'CTS10'},
+      {label:'Wanderléa · 53 t',kg:53000,cfg:'CTS (Wanderléa)'},
+      {label:'CTS11 · 58,5 t',kg:58500,cfg:'CTS11'},
+      {label:'CTSS8 · 57 t',kg:57000,cfg:'CTSS8'},
+      {label:'Bitrem 8e c/ AET · 65,5 t',kg:65500,cfg:'CTSS10+',aet:true},
+      {label:'Bitrem/Rodo 9e c/ AET · 74 t',kg:74000,cfg:'CTSS12+',aet:true},
+      {label:'Canavieiro 11e c/ AET · 91 t',kg:91000,cfg:'CVC 91t (Res. 872/21)',aet:true}
     ],
-    texto:'- **C2** (Toco — 2 eixos): 6 + 10 = ==16 t==\n- **C3** (Truck — 3 eixos): 6 + 17 = ==23 t==\n- **CTS4** (4x2 + Carreta 3 eixos): 6 + 10 + 25,5 = ==41,5 t==\n- **CTS10** (Trucado + Carreta 3 eixos): 6 + 17 + 25,5 = ==48,5 t== (≥ 16 m)\n- **CTSS8** (Bitrem 7 eixos): 6 + 17 + 17 + 17 = ==57 t== (≥ 17,5 m)\n- **CTSS12+** (Bitrem 9 eixos — c/ AET): 25 m a 30 m = ==74 t==\n> **3 travas que podem derrubar a soma:** 1) Comprimento curto trava em **45 t**; 2) **Plaqueta menor prevalece**; 3) **Fora da tabela / sem AET válida** volta ao limite legal (máx. 57 t).'
+    texto:'- **C2** (Toco — 2 eixos): 6 + 10 = ==16 t== | **C3** (Truck): ==23 t== | **C4** (Bitruck): ==29 t==\n- **CTS4** (4x2 + Carreta 3e): ==41,5 t== | **CTS10** (Trucado + Carreta 3e ≥ 16 m): ==48,5 t==\n- **Wanderléa** (Trucado + 3 distanciados ≥ 16 m): ==53 t==\n- **CTS11** (Trucado + 4º eixo ≥ 17,5 m + ABS + CSV ≥ abr/22): ==58,5 t== *(faltou requisito → cai p/ 48,5 t!)*\n- **CTSS8** (Bitrem 7e ≥ 17,5 m): ==57 t==\n- **CTSS10+** (Bitrem 8e c/ AET, 25–30 m): ==65,5 t== | **CTSS12+ / CTSR6+** (9e c/ AET, 25–30 m): ==74 t==\n- **Canavieiro 11e** (c/ AET, 28–30 m, só cana): ==91 t==\n> **3 travas que derrubam a soma:** 1) Comprimento curto trava em **45 t** (< 16 m carreta ou < 17,5 m CVC); 2) **Plaqueta menor prevalece**; 3) **Sem AET válida** volta ao limite legal (máx. 57 t).'
   },
   {
     id:'tec',
     titulo:'Onde olhar o Limite Técnico?',
     curto:'Plaqueta × CRLV × AET (pegadinha!)',
     img:'peso/limite-tecnico.png',
-    texto:'- **Onde consultar (VÁLIDO):**\n- 1. **Plaqueta ou Etiqueta** do fabricante (porta, coluna, assento ou painel)\n- 2. **Manual / Ficha Técnica / QFV**\n- Em **CVCs (+2 unidades):** vale a ==CMT==!\n> **Pegadinha de prova:** **NUNCA use o CRLV**! Entre **Plaqueta × AET** para o limite técnico, ==vale a PLAQUETA==!'
+    texto:'- **Onde olhar (VÁLIDO):**\n- 1. **Plaqueta ou Etiqueta** do fabricante (cavalo: porta, coluna, assento ou painel; reboque/implemento: lateral dianteira externa)\n- 2. **Manual / Ficha Técnica / QFV (DNIT)**\n- Em **combinações (CVC):** na unidade tratora vale a ==CMT== (o PBTC da plaqueta da tratora não limita!).\n> **Pegadinha clássica:** **NUNCA use o CRLV**! Entre **Plaqueta × AET**, ==vale a PLAQUETA== (e se divergir, autue também **684-01**).'
   }
 ];
-const fmtKg=v=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';
+
+const PESO_PASSOS=[
+  {
+    n:1,
+    titulo:'Peça os documentos e olhe a plaqueta (NUNCA o CRLV)',
+    texto:`- Peça a nota fiscal (**DANFE, DACTE, DAMDFE**) ou documento de transporte (tíquete, romaneio).
+- **Não tem nota fiscal?** ==Não é multa de trânsito==, mas você pode encaminhar o caminhão para a balança.
+- **Tem nota fiscal, mas SEM o peso da carga?** Aí é infração (**696-30**, art. 237 — ou **684-01** se tiver AET da Res. DNIT 11/22), e encaminha à balança ou retém até apresentar documento com peso.
+- **Onde ver o limite do fabricante?** Na **plaqueta/etiqueta** (porta, coluna, assento ou painel do cavalo; lateral dianteira externa do reboque) ou no **QFV**. ==NUNCA use o peso do CRLV!==
+> **Atenção:** em combinações (CVC), o limite técnico da unidade tratora é a **CMT** (o PBTC da plaqueta do cavalo não limita).`
+  },
+  {
+    n:2,
+    titulo:'Descubra o Limite que vale (Regra do Menor + SIAET)',
+    texto:`- **Sem AET/AE:** compare **Limite Legal** (soma dos eixos / Port. 268/22 + placa da via) × **Limite Técnico** (plaqueta) → ==vale o MENOR==.
+- **Com AET/AE:** confira sempre no **SIAET** (siaet.dnit.gov.br/fiscalizacao). Se estiver **LIBERADA e dentro da rota/prazo**, compare **Autorizado na AET** × **Técnico (plaqueta)** → ==vale o MENOR==.
+- **Travas que derrubam o limite na hora:**
+  - Sem AET, AET vencida, suspensa, fora da rota ou falsa → cai para o limite legal (máx. ==57 t==).
+  - Comprimento curto (< 16 m carreta ou < 17,5 m bitrem/reboque) → trava em ==45 t==.
+  - **Eixo suspenso** com carga **não entra na conta** do limite (e gera infração do art. 209 — 606-83).`
+  },
+  {
+    n:3,
+    titulo:'Confira o peso (Nota ou Balança) e aplique a Tolerância',
+    texto:`- **Por Nota Fiscal (sem balança):** some **Tara total** (veículos + implementos/contêiner) + **Peso bruto da carga** = **MR** (= **MC**).
+  - Tolerância padrão: ==0% (nenhuma)==.
+  - **Únicas 2 exceções na nota:** **Biodiesel B-100 (+7,5%)** e **Tanque 2000–2007 com AE (+5%)**.
+- **Por Balança Rodoviária** (aferida pelo Inmetro, sem custo, com o PRF acompanhando):
+  - Total (PBT/PBTC): ==+5%== *(ou +7,5% se Biodiesel B-100)*.
+  - Por eixo (PTE): ==+12,5%==. **Regra dos 50 t:** se o limite total do veículo for **≤ 50 t**, só autua eixo se **também** houver excesso no PBT/PBTC!
+- **CMT (sempre confira junto!):** ==NUNCA tem tolerância (0%)==. Se exceder, lavre **auto separado** (**688-20**, **689-00** ou **690-40**).
+> **Proibido:** nunca autue por cubagem/densidade e nunca aceite **Carta de Correção** da NF para cancelar excesso de peso.`
+  },
+  {
+    n:4,
+    titulo:'Veja QUEM leva a multa e QUAL código lançar',
+    texto:`- O auto de peso é lavrado **sempre na placa da unidade tratora** (cavalo/caminhão).
+- **Código do excesso (art. 231, V — escolha apenas UM):** **683-11** (só total), **683-12** (só eixo) ou **683-13** (total + eixo).
+- **Quem é o infrator? (Res. Contran 547/15):**
+  - **Transportador** (dono do cavalo): sem nota, nota sem peso ou carga de **mais de 1 remetente**.
+  - **Embarcador** (emissor da nota): **1 único remetente** e a balança marcou **mais** do que está na nota.
+  - **Responsabilidade Solidária** (os dois, num auto só!): **1 único remetente** e o peso **já declarado na nota** passa do limite.
+> **Obrigatório no AutoPRF:** escreva a responsabilidade (ex.: *"Responsabilidade solidária"*) logo no **início do campo Observação**.`
+  },
+  {
+    n:5,
+    titulo:'Aplique a Medida Administrativa e cole a Observação',
+    texto:`- **Excesso no PBT/PBTC:** ==transbordo== do excesso (art. 275 CTB). **Só no eixo:** ==remanejamento== da carga. Não resolveu no local? Vai ao depósito (remoção).
+- **Pegadinha do CRLV:** em excesso de peso (art. 275), ==NÃO recolha o CRLV (RRD)== para liberar o veículo com excesso!
+- **Exceção de liberação (art. 270, § 5º):** havendo segurança, o PRF **pode** dispensar transbordo/remanejamento para **perecível, carga viva, produto perigoso ou passageiros**.
+- **Outras saídas legais no local:** baixar eixo suspenso, abrir chassi *slider*, trocar o cavalo por outro com CMT maior, desmembrar CVC simultaneamente ou emitir nova AET.
+- **No AutoPRF:** use a aba **Calcular e Auto** para gerar e copiar o texto da Observação (==nunca cite "Manual MPO-006" ou normas internas== no auto).`
+  }
+];
+
+const PESO_EXCECOES=[
+  {
+    titulo:'Tolerâncias especiais (onde quase todo mundo erra)',
+    texto:`- **Nota fiscal (regra geral):** ==0%== (sem tolerância).
+- **Biodiesel B-100:** ==+7,5%== no PBT/PBTC — vale **tanto na nota fiscal quanto na balança**! *(Nunca na CMT.)*
+- **Caminhão-tanque (líquido/gasoso) licenciado entre 2000 e 2007 com AE:** ==+5%== no PBT/PBTC **na nota fiscal** (não acumula com os 5% da balança; nunca na CMT). Se tiver AE válida no SIAET mas não portar impressa: concede os 5% e autua só **691-20** (art. 232)!
+- **Balança rodoviária (PBT/PBTC):** ==+5%== *(+7,5% se B-100)*.
+- **Balança por eixo (PTE):** ==+12,5%==. **Atenção:** veículo com PBT/PBTC regulamentar **≤ 50 t** só é autuado por eixo se **também** exceder o PBT/PBTC!
+- **CMT:** ==SEMPRE 0%== — sem exceção nenhuma.
+- **Balança dinâmica (em movimento):** **suspensa** para caminhão-tanque com líquido a granel (Ofício Inmetro nº 20/2013).`
+  },
+  {
+    titulo:'Novidades 2024/2025: GNV/Elétrico (+1 t) e Carreta (19,30 m)',
+    texto:`- **GNV, GNL, biometano, elétrico, híbrido ou hidrogênio** (Res. Contran nº 1.105/2024): ganha ==+1 tonelada== no PBT/PBTC e ==7 t== no eixo dianteiro isolado de 2 pneus (em vez de 6 t)!
+- **Carreta (caminhão-trator + semirreboque)** (Res. Contran nº 1.005/2024): comprimento máximo sem AET subiu de 18,60 m para ==19,30 m==!
+- **Ônibus rodoviário:** ganha +1 t por eixo (==7 t== simples 2p · ==11 t== simples 4p · ==13 t== duplo direcional · ==18 t== tandem duplo · ==14,5 t== susp. especial).`
+  },
+  {
+    titulo:'Quem é DISPENSADO de AET mesmo passando do limite (não autue à toa!)',
+    texto:`- **Porta-contêiner (VPC — Res. 812/20):** dispensado de AET até ==4,60 m== de altura e ==21 m== de comprimento *(> 19,80 m só roda à noite em pista dupla com separador físico!)*.
+- **Cegonha (CTV/CTVP — Res. 735/18):** dispensada de AET até ==4,95 m== altura, ==3,00 m== largura e ==23 m== comprimento (entre-eixos extremos ≤ 18 m). *Pegadinha:* rodar à noite em pista simples com carga no andar de cima **perde a dispensa** e cai na regra geral (4,40 m / 19,30 m → **682-31**)!
+- **Algodão (Res. 794/20):** dispensado de AET até ==4,70 m== de altura quando carregado.
+- **Animais vivos — VTAV 2 pisos (Res. 791/20):** dispensado de AET até ==4,70 m== de altura *(exige carroceria registrada como VTAV!)*.
+- **Veículos de uso bélico:** dispensados de AET da Res. 882/21.`
+  },
+  {
+    titulo:'Transporte Internacional (Mercosul — limites diferentes!)',
+    texto:`Veículo estrangeiro (sempre internacional) ou brasileiro com **CRT** (Carta de Porte) segue a Res. GMC 65/08:
+- **PBT máximo:** ==45 t== *(**Exceção Paraguai:** acordo bilateral permite **48,5 t** para trucado + semirreboque!)*.
+- **Eixos Mercosul:** simples 4p = ==10,5 t== · duplo 8p = ==18 t== · triplo 12p = ==25,5 t==.
+- **Dimensões Mercosul:** altura caminhão ==4,30 m== (ônibus 4,10 m); trator + semirreboque ==18,60 m==; caminhão + reboque ==20 m==.`
+  },
+  {
+    titulo:'4º eixo (CTS11), Pneu extralargo, Plaqueta e Veículos antigos',
+    texto:`- **Carreta 4º eixo (CTS11 — 58,5 t):** só vale se tiver ≥ 17,5 m, cavalo 3 eixos, freio ABS, CSV emitido a partir de 01/04/2022 e 4º eixo > 2,40 m do triplo. Faltou requisito → cai para ==48,5 t== (ou **45 t** se < 16 m)!
+- **Pneu extralargo (super single — Res. 913/22):** substituindo 4 pneus **exige suspensão pneumática** (sem ela → art. 230, X). No eixo dianteiro simples não precisa.
+- **Peso por eixo na plaqueta:** só obrigatório para veículos fabricados a partir de ==01/07/2022==.
+- **Pintura amarela sobre fundo preto:** aceita apenas para veículos registrados até ==31/12/2008==. (E veículos até 2008 sem CMT ou travada em 45 t → consulte QFV/manual!)
+- **Bitrem/rodotrem 74 t com menos de 25 m:** só pode ter AET se os rebocados foram registrados até ==03/02/2006==.
+- **Registrados até 13/11/1996:** podem ter **AE definitiva** até sucateamento.`
+  },
+  {
+    titulo:'Cargas especiais: Rochas, Roll-on, Rebocados, Canavieiro 91 t',
+    texto:`- **Rochas ornamentais (Res. 935/22):** proibido CVC > ==58,5 t== *(salvo chapas serradas em contêiner até 74 t)*; proibido CTS11 levando bloco único (**696-30**); condutor **exige curso CETCI** (**774-91**, conferir no RENACH!).
+- **Roll-on Roll-off:** caçamba/prancha é tratada como **carga** (soma na MR; sobra traseira dentro do limite legal = **694-73**; fora do limite = AET viagem única).
+- **Veículo automotor rebocado (cambão/asa-delta):** PBTC = soma dos PBTs; **não** autue art. 237 por configuração não homologada!
+- **Canavieiro 91 t (Res. 872/21):** só cana, 28–30 m, 6x4, máx. 60 km/h, percurso até 80 km, proibido ultrapassar/comboio, condutor exige **CETCI**.`
+  },
+  {
+    titulo:'Quando vira CRIME (Cap. 18 — atenção na abordagem!)',
+    texto:`- **Motorista esconde nota fiscal** para ocultar excesso de peso → **Omissão de documento** (art. 305 CP).
+- **Dados falsos no SIAET** para obter vantagem (mentir comprimento ≥ 25 m, tração 6x4, ano < 2006 ou entre-eixos) → **Falsidade ideológica** (art. 299 CP) + derruba PBTC para **57 t** + **682-31**!
+- **AET/AE adulterada** → **Falsificação / Uso de documento falso** (arts. 297 / 304 CP).`
+  }
+];
+
+const PESO_CODIGOS=[
+  ['Excesso de PBT/PBTC','683-11','Art. 231, V'],
+  ['Excesso por eixo (PTE)','683-12','Art. 231, V'],
+  ['Excesso PBT/PBTC e eixo juntos','683-13','Art. 231, V'],
+  ['Excesso de CMT até 600 kg','688-20','Art. 231, X'],
+  ['Excesso de CMT 601 a 1.000 kg','689-00','Art. 231, X'],
+  ['Excesso de CMT acima de 1.000 kg','690-40','Art. 231, X'],
+  ['Deixar de entrar na balança','606-82','Art. 209'],
+  ['Eixo indevidamente suspenso (carregado)','606-83','Art. 209'],
+  ['Recusar ordem de ir à balança','583-50','Art. 195'],
+  ['Dimensão excedente sem AET','682-31','Art. 231, IV'],
+  ['Dimensão acima da placa da via','682-32','Art. 231, IV'],
+  ['Em desacordo com a AET/AE','684-01','Art. 231, VI'],
+  ['AET/AE vencida','684-02','Art. 231, VI'],
+  ['Sem portar AET/AE válida existente','691-20','Art. 232'],
+  ['Carga externa dentro do limite legal','694-73','Art. 235'],
+  ['Veículo de carga sem plaqueta/tara','675-00','Art. 230, XXI'],
+  ['NF sem peso / config. não homolog. / plaqueta irregular','696-30','Art. 237'],
+  ['Recusar entregar AET ou NF (carga indivisível)','697-10','Art. 238'],
+  ['Condutor sem curso CETCI no RENACH','774-91','Art. 162, VII']
+];
+
+const fmtKg=v=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:2})+' kg';
 const parseKg=s=>{const t=String(s??'').trim().replace(',','.');if(!t)return NaN;const n=Number(t);return Number.isFinite(n)&&n>=0?n:NaN};
-let pesoState={limLegal:'',limTecnico:'',possuiAet:false,limAutorizado:'',mr:'',res:null};
+const isPesoNota=n=>{const a=norm(n.assunto||'');return a==='fiscalizacao de peso'||a==='peso'||a==='excesso de peso'};
+
+const pesoInitObs=()=>({resp:'transportador',med:'transbordo',cfg:'',placas:'',comp:'',docTipo:'DANFE',docNum:'',docCnpj:'',balDesc:'',balCert:'',aetSit:'nao',aetNum:'',extra:'',custom:false,text:''});
+let pesoState={aba:'calc',modo:'doc',tolTipo:'padrao',eixoMais50:true,possuiAet:false,limLegal:'',limAutorizado:'',limTecnico:'',cmt:'',docDireto:false,tara:'',carga:'',mr:'',res:null,obs:pesoInitObs()};
+
+function buildObsAuto(r,o){
+  const parts=[];
+  // (a) Responsabilidade logo no início (MPO-006 § 739)
+  const respMap={
+    solidaria:'Responsabilidade solidária (embarcador e transportador).',
+    embarcador:'Responsabilidade exclusiva do embarcador.',
+    transportador:'Responsabilidade exclusiva do transportador.'
+  };
+  parts.push(respMap[o.resp]||respMap.transportador);
+
+  // (b)(c)(d) Veículo
+  const veic=[];
+  if(o.cfg.trim())veic.push(`Veículo configuração ${o.cfg.trim()} (Port. Senatran nº 268/2022)`);
+  if(o.placas.trim())veic.push(`demais placas da combinação: ${o.placas.trim().toUpperCase()}`);
+  if(o.comp.trim())veic.push(`comprimento total de ${o.comp.trim()}`);
+  if(veic.length)parts.push(veic.join(', ')+'.');
+
+  // (e)(f)(g)(j) Aferição
+  if(r.modo==='doc'){
+    let doc='Aferição por documento fiscal';
+    const dt=(o.docTipo||'').trim(),dn=(o.docNum||'').trim(),dc=(o.docCnpj||'').trim();
+    if(dt||dn)doc+=` (${[dt,dn?'nº '+dn:''].filter(Boolean).join(' ')})`;
+    if(dc)doc+=`, emitente CNPJ ${dc}`;
+    if(r.tara!==null&&r.carga!==null)doc+=`, com tara total de ${fmtKg(r.tara)} e carga declarada de ${fmtKg(r.carga)}, totalizando MR/MC de ${fmtKg(r.mc)}`;
+    else doc+=`, com peso total apurado (MR/MC) de ${fmtKg(r.mc)}`;
+    parts.push(doc+'.');
+  }else{
+    let bal='Aferição por balança rodoviária';
+    if(o.balDesc.trim())bal+=` (${o.balDesc.trim()})`;
+    if(o.balCert.trim())bal+=`, certificação Inmetro ${o.balCert.trim()}`;
+    bal+=`, com MR/MC de ${fmtKg(r.mc)}`;
+    parts.push(bal+'.');
+  }
+
+  // (h)(i) Limite, tolerância, redução e AET/AE
+  const tipoLim=r.modo==='bal_eixo'?'PTE':'PBT/PBTC';
+  let lim=`Limite regulamentar (LR) de ${tipoLim} considerado: ${fmtKg(r.lr)} (${r.origemLR}, base ${fmtKg(r.lrBase)}${r.tolPct?' + '+r.tolDesc:', sem tolerância'})`;
+  if(r.usouTecnico)lim+=', prevalecendo o limite técnico do fabricante (art. 100 do CTB)';
+  parts.push(lim+'.');
+
+  const an=(o.aetNum||'').trim();
+  if(o.aetSit==='com'&&an)parts.push(`Amparado pela AET/AE nº ${an}.`);
+  else if(o.aetSit==='sem')parts.push('Circulando sem a AET/AE exigida, com PBTC reduzido ao teto legal da Res. Contran nº 882/2021 (máx. 57 t).');
+  else if(o.aetSit==='vencida')parts.push(`Circulando com AET/AE${an?' nº '+an:''} vencida, com PBTC reduzido ao teto legal da Res. Contran nº 882/2021 (máx. 57 t).`);
+  else if(o.aetSit==='rota')parts.push(`Circulando fora do percurso autorizado na AET/AE${an?' nº '+an:''}, com PBTC reduzido ao teto legal da Res. Contran nº 882/2021 (máx. 57 t).`);
+
+  if(r.emExcesso)parts.push(`Excesso verificado (EV) de ${fmtKg(r.ev)}.`);
+
+  // (k) Medida administrativa
+  const medMap={
+    transbordo:'Medida administrativa: retenção para transbordo do excesso de carga (art. 275 do CTB).',
+    remanejamento:'Medida administrativa: retenção para remanejamento da carga entre eixos.',
+    retencao:'Medida administrativa: retenção do veículo para regularização.',
+    remocao:'Medida administrativa: remoção do veículo ao depósito por impossibilidade de regularização no local (art. 275, parágrafo único, do CTB).',
+    liberacao:'Liberação dispensando transbordo/remanejamento nos termos do art. 270, § 5º, do CTB e art. 54, § 1º, da Res. Contran nº 882/2021, garantidas as condições de segurança.',
+    eixo:'Regularização no local mediante descida de eixo indevidamente suspenso.'
+  };
+  if(medMap[o.med])parts.push(medMap[o.med]);
+
+  if(o.extra.trim())parts.push(o.extra.trim().replace(/\.?$/,'.'));
+
+  // (l) Amparo legal (sem citar normas internas)
+  const leis=['art. 231, V'+(r.usouTecnico?' e art. 100':'')+' do CTB','Res. Contran nº 882/2021 e nº 547/2015'];
+  if(o.cfg.trim())leis.push('Port. Senatran nº 268/2022');
+  parts.push('Amparo legal: '+leis.join('; ')+'.');
+  return parts.join(' ');
+}
+
 function viewPeso(){
   const s=pesoState;
-  app.innerHTML=`<section class="fhead">
-      <div class="top"><span class="pskill-badge" style="margin-left:0">SKILL · MANUAL M 006 (PRF) · PARTE I</span></div>
-      <h1>Verificação de Excesso de Peso</h1>
-      <div class="art">Definição do Limite Regulamentar (LR), Medição Considerada (MC) e Excesso Verificado (EV).</div>
-    </section>
+  const o=s.obs;
+
+  const renderHeader=`<section class="fhead">
+    <div class="top"><span class="pskill-badge" style="margin-left:0">GUIA PRÁTICO · MANUAL M 006 (2025)</span></div>
+    <h1>Fiscalização de Peso</h1>
+    <div class="art">Guia simples para iniciantes, cálculo rápido e texto pronto para copiar no AutoPRF.</div>
+    <div class="acts">
+      <button type="button" id="p-add-top" style="background:var(--or);color:#101f36;border-color:var(--or);font-weight:800">＋ Adicionar anotação</button>
+      <button type="button" id="p-go-notes">📒 Minhas notas <span id="p-ncnt"></span></button>
+    </div>
+  </section>
+  <div class="ptabs" role="tablist" aria-label="Seções de fiscalização de peso">
+    <button type="button" role="tab" data-tab="calc" class="${s.aba==='calc'?'on':''}" aria-selected="${s.aba==='calc'}">🧮 Calcular e Auto</button>
+    <button type="button" role="tab" data-tab="guia" class="${s.aba==='guia'?'on':''}" aria-selected="${s.aba==='guia'}">🚦 Comece aqui</button>
+    <button type="button" role="tab" data-tab="excecoes" class="${s.aba==='excecoes'?'on':''}" aria-selected="${s.aba==='excecoes'}">⚠️ Exceções e Bizus</button>
+  </div>`;
+
+  const tolChips=()=>{
+    if(s.modo==='doc'){
+      const opts=[['padrao','Padrão · 0%'],['b100','Biodiesel B-100 · +7,5%'],['tanque','Tanque 2000–07 c/ AE · +5%']];
+      return `<div class="pseg-wrap"><div class="pseg-lbl">Tolerância na Nota Fiscal <small style="font-weight:400;color:var(--mut)">(regra: 0%)</small></div>
+        <div class="pchips" role="group" aria-label="Tolerância">${opts.map(([k,lb])=>`<button type="button" data-tol="${k}" class="${s.tolTipo===k?'on':''}">${lb}</button>`).join('')}</div></div>`;
+    }
+    if(s.modo==='bal_total'){
+      const opts=[['padrao','Padrão · +5%'],['b100','Biodiesel B-100 · +7,5%']];
+      return `<div class="pseg-wrap"><div class="pseg-lbl">Tolerância na Balança Total <small style="font-weight:400;color:var(--mut)">(regra: +5%)</small></div>
+        <div class="pchips" role="group" aria-label="Tolerância">${opts.map(([k,lb])=>`<button type="button" data-tol="${k}" class="${s.tolTipo===k?'on':''}">${lb}</button>`).join('')}</div></div>`;
+    }
+    return `<div class="pseg-wrap">
+      <div class="pseg-lbl">Tolerância por Eixo: <span style="color:var(--or)">+12,5%</span> · Regra dos 50 t</div>
+      <div class="pseg" role="group" aria-label="PBT/PBTC regulamentar">
+        <button type="button" data-e50="1" class="${s.eixoMais50?'on':''}">PBT/PBTC &gt; 50 t</button>
+        <button type="button" data-e50="0" class="${!s.eixoMais50?'on':''}">PBT/PBTC ≤ 50 t</button>
+      </div>
+      <p class="phint">${s.eixoMais50?'Acima de 50 t: autua o eixo isolado (683-12) mesmo sem excesso no total.':'Até 50 t: só autua eixo se TAMBÉM houver excesso no PBT/PBTC (use 683-13).'}</p>
+    </div>`;
+  };
+
+  const tabCalc=`<button type="button" class="pbanner" id="p-go-guia"><span>🆕 <b>Nunca fiscalizou peso?</b> Veja por onde começar em 5 passos simples</span><span>→</span></button>
     <form class="pform" id="pform" novalidate>
       <div class="pcard">
-        <div class="ptit"><span class="pstep">1</span>Definição do Limite Regulamentar (LR)</div>
-        <div class="pfields two">
-          <div class="pfield">
-            <div class="lbl-row"><label for="p-leg">Limite Legal</label><span class="pbizu-btns"><button type="button" class="pbizu-btn" data-bizu="eixos">💡 Eixos</button><button type="button" class="pbizu-btn" data-bizu="comp">🚛 Modelos</button></span></div>
-            <span class="inw"><input id="p-leg" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 57000" value="${esc(s.limLegal)}"><span class="un">kg</span></span>
-          </div>
-          <div class="pfield">
-            <div class="lbl-row"><label for="p-tec">Limite Técnico do fabricante</label><button type="button" class="pbizu-btn" data-bizu="tec">💡 Onde olhar?</button></div>
-            <span class="inw"><input id="p-tec" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 53000" value="${esc(s.limTecnico)}"><span class="un">kg</span></span>
-          </div>
+        <div class="ptit"><span class="pstep">1</span>Como você está pesando?</div>
+        <div class="pseg three" role="group" aria-label="Modo de fiscalização">
+          <button type="button" data-modo="doc" class="${s.modo==='doc'?'on':''}">📄 Nota Fiscal<small>sem balança</small></button>
+          <button type="button" data-modo="bal_total" class="${s.modo==='bal_total'?'on':''}">⚖️ Balança Total<small>PBT / PBTC</small></button>
+          <button type="button" data-modo="bal_eixo" class="${s.modo==='bal_eixo'?'on':''}">🛞 Balança Eixo<small>PTE (+12,5%)</small></button>
         </div>
-        <div class="pseg-wrap">
-          <div class="pseg-head"><div class="pseg-lbl">O veículo possui AET/AE válida?</div><button type="button" class="pbizu-btn" data-bizu="lr">💡 Regra LR</button></div>
-          <div class="pseg" role="group" aria-label="Possui AET/AE válida">
-            <button type="button" id="aet-n" class="${!s.possuiAet?'on':''}" aria-pressed="${!s.possuiAet}">Não</button>
-            <button type="button" id="aet-s" class="${s.possuiAet?'on':''}" aria-pressed="${s.possuiAet}">Sim</button>
-          </div>
-        </div>
-        <div class="paet" id="aet-box" ${s.possuiAet?'':'hidden'}>
-          <label class="pfield">Limite Autorizado na AET/AE<span class="inw"><input id="p-aet" type="number" step="any" min="0" inputmode="decimal" ${s.possuiAet?'required':''} placeholder="Ex.: 55000" value="${esc(s.limAutorizado)}"><span class="un">kg</span></span><small>Se for menor que o menor entre Legal e Técnico, passa a ser o LR.</small></label>
-        </div>
+        ${tolChips()}
       </div>
+
       <div class="pcard">
-        <div class="ptit"><span class="pstep">2</span>Medição Realizada (MR) e Considerada (MC)</div>
-        <div class="pfields">
-          <label class="pfield">Medição Realizada — MR<span class="inw"><input id="p-mr" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 58200" value="${esc(s.mr)}"><span class="un">kg</span></span><small>Na Parte I do Manual M 006, a Medição Considerada (MC) é igual à Medição Realizada (MR).</small></label>
+        <div class="ptit"><span class="pstep">2</span>Qual o limite do veículo? (LR)</div>
+        <div class="pseg-head"><div class="pseg-lbl">Tem AET ou AE válida no SIAET?</div><button type="button" class="pbizu-btn" data-bizu="lr">💡 Regra LR</button></div>
+        <div class="pseg" style="margin-top:8px" role="group" aria-label="Possui AET/AE válida">
+          <button type="button" id="aet-n" class="${!s.possuiAet?'on':''}" aria-pressed="${!s.possuiAet}">Não</button>
+          <button type="button" id="aet-s" class="${s.possuiAet?'on':''}" aria-pressed="${s.possuiAet}">Sim (válida)</button>
         </div>
+        <div class="pfields two" style="margin-top:12px">
+          ${!s.possuiAet?`<div class="pfield">
+            <div class="lbl-row"><label for="p-leg">${s.modo==='bal_eixo'?'Limite Legal do Eixo':'Limite Legal'}</label><span class="pbizu-btns"><button type="button" class="pbizu-btn" data-bizu="eixos">💡 Eixos</button>${s.modo!=='bal_eixo'?'<button type="button" class="pbizu-btn" data-bizu="comp">🚛 Modelos</button>':''}</span></div>
+            <span class="inw"><input id="p-leg" type="number" step="any" min="0" inputmode="decimal" required placeholder="${s.modo==='bal_eixo'?'Ex.: 17000':'Ex.: 48500'}" value="${esc(s.limLegal)}"><span class="un">kg</span></span>
+          </div>`:`<div class="pfield">
+            <div class="lbl-row"><label for="p-aet">Limite Autorizado (AET/AE)</label><button type="button" class="pbizu-btn" data-bizu="comp">🚛 Modelos</button></div>
+            <span class="inw"><input id="p-aet" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 74000" value="${esc(s.limAutorizado)}"><span class="un">kg</span></span>
+          </div>`}
+          <div class="pfield">
+            <div class="lbl-row"><label for="p-tec">Limite Técnico (Plaqueta)</label><button type="button" class="pbizu-btn" data-bizu="tec">💡 Onde olhar?</button></div>
+            <span class="inw"><input id="p-tec" type="number" step="any" min="0" inputmode="decimal" required placeholder="${s.modo==='bal_eixo'?'Ex.: 17000':'Ex.: 53000'}" value="${esc(s.limTecnico)}"><span class="un">kg</span></span>
+          </div>
+        </div>
+        <p class="phint" style="margin-top:8px">${s.possuiAet?'Com AET/AE válida: vale o <b>menor</b> entre Autorizado e Plaqueta. AET vencida ou fora da rota? Marque "Não" (teto máx. 57 t).':'Sem AET/AE: vale o <b>menor</b> entre Legal e Plaqueta. <b>Nunca use o CRLV!</b>'}</p>
+        ${s.modo!=='bal_eixo'?`<div class="pseg-wrap"><label class="pfield">CMT do caminhão-trator <small style="display:inline;font-weight:400">(opcional · sempre 0% tolerância)</small><span class="inw"><input id="p-cmt" type="number" step="any" min="0" inputmode="decimal" placeholder="Ex.: 45000 (checa art. 231, X junto)" value="${esc(s.cmt)}"><span class="un">kg</span></span></label></div>`:''}
       </div>
+
+      <div class="pcard">
+        <div class="ptit"><span class="pstep">3</span>Qual o peso encontrado? (MR)</div>
+        ${s.modo==='doc'&&!s.docDireto?`<div class="pfields two">
+          <label class="pfield">Tara total (plaquetas + implementos)<span class="inw"><input id="p-tara" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 18000" value="${esc(s.tara)}"><span class="un">kg</span></span></label>
+          <label class="pfield">Peso bruto da carga (Nota Fiscal)<span class="inw"><input id="p-carga" type="number" step="any" min="0" inputmode="decimal" required placeholder="Ex.: 35000" value="${esc(s.carga)}"><span class="un">kg</span></span></label>
+        </div>
+        <div class="pcalc-sum"><span>Soma automática (MR = MC): <b id="p-sum-val">—</b></span><button type="button" class="plink-btn" id="p-tgl-dir">Digitar MR direto</button></div>`:`
+        <div class="pfields">
+          <label class="pfield">${s.modo==='doc'?'Peso total já somado (Tara + Carga) — MR':'Peso marcado na balança — MR'}<span class="inw"><input id="p-mr" type="number" step="any" min="0" inputmode="decimal" required placeholder="${s.modo==='bal_eixo'?'Ex.: 20500':'Ex.: 53000'}" value="${esc(s.mr)}"><span class="un">kg</span></span><small>No AutoPRF, a Medição Considerada (MC) é sempre igual à Medição Realizada (MR).</small></label>
+        </div>
+        ${s.modo==='doc'?'<div style="margin-top:8px"><button type="button" class="plink-btn" id="p-tgl-dir">← Somar Tara + Carga separado</button></div>':''}`}
+      </div>
+
       <div class="perr" id="perr" role="alert" hidden></div>
       <div class="pacts">
         <button type="submit" class="pgo">Calcular verificação</button>
         <button type="button" class="pclr" id="pclr">Limpar</button>
       </div>
     </form>
-    <div id="pres"></div>
-    <section class="pbizus" aria-label="Bizus visuais de campo">
-      <h2 class="sec">💡 Bizus visuais de campo</h2>
-      <p class="phint">Toque em qualquer imagem para ampliar, consultar o resumo rápido ou preencher limites.</p>
+    <div id="pres"></div>`;
+
+  const tabGuia=`<p class="phint" style="margin:4px 2px 10px">Nunca fiscalizou peso? Siga estes 5 passos na ordem — linguagem direta de pista (Manual MPO-006 · 2025):</p>
+    <div class="pguide">${PESO_PASSOS.map(p=>`<section class="pgstep">
+      <div class="pgstep-h"><span class="pgnum">${p.n}</span><h3>${esc(p.titulo)}</h3></div>
+      <div class="biz">${fmt(p.texto)}</div>
+    </section>`).join('')}</div>
+    <div class="pacts" style="margin-bottom:14px">
+      <button type="button" class="pgo" id="p-guia-calc">🧮 Ir para a Calculadora e Gerar Auto →</button>
+    </div>`;
+
+  const tabExc=`<section class="pbizus" style="margin-top:4px" aria-label="Bizus visuais de campo">
+      <h2 class="sec" style="margin-top:4px">💡 Bizus visuais rápidos</h2>
+      <p class="phint">Toque em qualquer card para ampliar a imagem ou preencher limites direto na calculadora.</p>
       <div class="pbizu-grid">${PESO_BIZUS.map(b=>`<button type="button" class="pbizu-card" data-bizu="${b.id}"><span class="pthumb"><img src="${b.img}" alt="${esc(b.titulo)}" loading="lazy"></span><span class="pcap"><b>${esc(b.titulo)}</b><small>${esc(b.curto)}</small></span></button>`).join('')}</div>
     </section>
-    ${foot()}`;
+    <h2 class="sec">⚠️ Principais Exceções e Pegadinhas (M 006 · 2025)</h2>
+    <p class="phint" style="margin:-4px 0 10px">Toque para abrir só o que precisar na hora da abordagem:</p>
+    ${PESO_EXCECOES.map((e,i)=>`<details class="box"${i===0?' open':''}><summary><span class="dot" style="background:var(--or)"></span><span style="flex:1">${esc(e.titulo)}</span></summary><div class="biz">${fmt(e.texto)}</div></details>`).join('')}
+    <details class="box">
+      <summary><span class="dot" style="background:var(--leve)"></span><span style="flex:1">Tabela rápida de códigos (toque no código p/ abrir a ficha)</span><span class="n">${PESO_CODIGOS.length}</span></summary>
+      <div class="biz"><div class="tbl"><table><thead><tr><th>Situação</th><th>Código</th><th>Artigo</th></tr></thead><tbody>${PESO_CODIGOS.map(([sit,cod,art])=>`<tr><td>${esc(sit)}</td><td>${linkCodes(cod)}</td><td>${esc(art)}</td></tr>`).join('')}</tbody></table></div></div>
+    </details>`;
 
-  const fLeg=document.getElementById('p-leg'),fTec=document.getElementById('p-tec'),fAet=document.getElementById('p-aet'),fMr=document.getElementById('p-mr');
-  const bNo=document.getElementById('aet-n'),bSi=document.getElementById('aet-s'),aetBox=document.getElementById('aet-box');
-  const perr=document.getElementById('perr'),pres=document.getElementById('pres');
+  const notesBlock=`<section class="pnotes" id="p-notes-sec" aria-label="Minhas anotações de peso">
+      <div class="pnotes-head">
+        <h2>✏️ Minhas anotações de peso</h2>
+        <button type="button" class="padd-btn" id="p-add-note">＋ Nova anotação</button>
+      </div>
+      <div id="p-nlist"><p class="phint">Carregando anotações…</p></div>
+    </section>`;
 
-  const sync=()=>{pesoState.limLegal=fLeg.value;pesoState.limTecnico=fTec.value;pesoState.limAutorizado=fAet.value;pesoState.mr=fMr.value};
-  [fLeg,fTec,fAet,fMr].forEach(el=>el.addEventListener('input',()=>{sync();perr.hidden=true}));
+  app.innerHTML=renderHeader+(s.aba==='calc'?tabCalc:s.aba==='guia'?tabGuia:tabExc)+notesBlock+foot();
 
-  const setAet=(on,focus)=>{
-    pesoState.possuiAet=on;
-    bNo.classList.toggle('on',!on);bNo.setAttribute('aria-pressed',String(!on));
-    bSi.classList.toggle('on',on);bSi.setAttribute('aria-pressed',String(on));
-    aetBox.hidden=!on;fAet.required=on;perr.hidden=true;
-    if(on&&focus&&!fAet.value)fAet.focus();
-  };
-  bNo.onclick=()=>setAet(false,false);
-  bSi.onclick=()=>setAet(true,true);
-
+  // ---- Modais: Bizus visuais + Adicionar/Editar anotação rápida ----
   const openBizu=id=>{
     let idx=PESO_BIZUS.findIndex(x=>x.id===id);if(idx<0)idx=0;
     const modal=document.createElement('div');
@@ -819,7 +1188,7 @@ function viewPeso(){
         </div>
         <div class="pbbody">
           <button type="button" class="pbimg-btn" id="pbimg"><img src="${b.img}" alt="${esc(b.titulo)}"><span>🔍 Toque na imagem para ampliar em tela cheia</span></button>
-          ${b.presets?`<div class="pbquick"><div class="pqk">⚡ Preencher Limite Legal direto na calculadora:</div><div class="pqlist">${b.presets.map(p=>`<button type="button" data-kg="${p.kg}">${esc(p.label)}</button>`).join('')}</div></div>`:''}
+          ${b.presets?`<div class="pbquick"><div class="pqk">⚡ Preencher limite direto na calculadora:</div><div class="pqlist">${b.presets.map((p,pi)=>`<button type="button" data-pi="${pi}">${esc(p.label)}</button>`).join('')}</div></div>`:''}
           <div class="pbtext"><div class="ptk">Resumo rápido</div><div class="biz">${fmt(b.texto)}</div></div>
         </div>
         <div class="pbfoot">
@@ -832,86 +1201,336 @@ function viewPeso(){
       modal.querySelector('#pbimg').onclick=()=>zoom(b.img);
       modal.querySelector('#pbprev').onclick=()=>{idx=(idx-1+PESO_BIZUS.length)%PESO_BIZUS.length;draw()};
       modal.querySelector('#pbnext').onclick=()=>{idx=(idx+1)%PESO_BIZUS.length;draw()};
-      modal.querySelectorAll('[data-kg]').forEach(btn=>btn.onclick=()=>{
-        const kg=Number(btn.dataset.kg);
-        fLeg.value=String(kg);sync();perr.hidden=true;close();
-        say('Limite Legal preenchido: '+kg.toLocaleString('pt-BR')+' kg');
-        if(!fTec.value)fTec.focus();
+      modal.querySelectorAll('[data-pi]').forEach(btn=>btn.onclick=()=>{
+        const p=b.presets[+btn.dataset.pi];
+        if(p.eixo){
+          pesoState.modo='bal_eixo';pesoState.possuiAet=false;pesoState.limLegal=String(p.kg);
+        }else if(p.aet){
+          if(pesoState.modo==='bal_eixo')pesoState.modo='doc';
+          pesoState.possuiAet=true;pesoState.limAutorizado=String(p.kg);pesoState.obs.aetSit='com';
+          if(p.cfg)pesoState.obs.cfg=p.cfg;
+        }else{
+          if(pesoState.modo==='bal_eixo')pesoState.modo='doc';
+          pesoState.possuiAet=false;pesoState.limLegal=String(p.kg);
+          if(p.cfg)pesoState.obs.cfg=p.cfg;
+        }
+        pesoState.aba='calc';close();viewPeso();
+        say('Preenchido: '+p.label);
       });
     };
     modal.onclick=e=>{if(e.target===modal)close()};
     document.addEventListener('keydown',onKey);
     draw();document.body.appendChild(modal);
   };
+
+  const openNotaModal=(nota,prefill)=>{
+    const ed=nota||null;
+    const initTit=ed?ed.titulo:(prefill&&prefill.titulo)||'';
+    const initObs=ed?(ed.obs||ed.detalhes||''):(prefill&&prefill.obs)||'';
+    const modal=document.createElement('div');
+    modal.className='pbmodal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
+    const close=()=>{document.removeEventListener('keydown',onKey);modal.remove()};
+    const onKey=e=>{if(e.key==='Escape')close()};
+    modal.innerHTML=`<div class="pbbox" style="width:min(560px,100%)">
+      <div class="pbhead">
+        <div class="pht"><div class="phk">SALVO NO APARELHO · ASSUNTO: FISCALIZAÇÃO DE PESO</div><h3>${ed?'Editar anotação':'Nova anotação de peso'}</h3></div>
+        <button type="button" class="pbx" id="pnx" aria-label="Fechar">×</button>
+      </div>
+      <div class="pbbody">
+        <form class="pmodal-form" id="pnform">
+          <label>Título da anotação<input id="pntit" required maxlength="120" placeholder="Ex.: Balança KM 210 / Modelo Obs. Bitrem" value="${esc(initTit)}"></label>
+          <label>Anotação / Observação (para consultar ou copiar no Auto)<textarea id="pnobs" rows="6" required placeholder="Escreva seu bizu pessoal, dados da balança do posto ou texto pronto para colar no AutoPRF…">${esc(initObs)}</textarea></label>
+          <p class="phint">Fica salvo só neste aparelho e aparece também em <b>Minhas anotações</b> (com backup).</p>
+          <div class="pmodal-acts">
+            <button type="button" class="pcanc" id="pncanc">Cancelar</button>
+            <button type="submit" class="psave">Salvar anotação</button>
+          </div>
+        </form>
+      </div>
+    </div>`;
+    modal.onclick=e=>{if(e.target===modal)close()};
+    modal.querySelector('#pnx').onclick=close;
+    modal.querySelector('#pncanc').onclick=close;
+    modal.querySelector('#pnform').onsubmit=e=>{
+      e.preventDefault();
+      const titulo=modal.querySelector('#pntit').value.trim();
+      const obs=modal.querySelector('#pnobs').value.trim();
+      if(!titulo||!obs)return;
+      const item=ed
+        ?{...ed,titulo,obs,assunto:ed.assunto||'Fiscalização de Peso',atualizado:Date.now()}
+        :{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),titulo,assunto:'Fiscalização de Peso',obs,detalhes:'',fotos:[],criado:Date.now(),atualizado:Date.now()};
+      NT.put(item).then(()=>{say('Anotação salva');close();loadPesoNotas()}).catch(()=>say('Não foi possível salvar no aparelho'));
+    };
+    document.addEventListener('keydown',onKey);
+    document.body.appendChild(modal);
+    setTimeout(()=>modal.querySelector(initTit?'#pnobs':'#pntit').focus(),30);
+  };
+
+  const loadPesoNotas=()=>{
+    const box=document.getElementById('p-nlist'),cnt=document.getElementById('p-ncnt');
+    if(!box)return;
+    NT.all().then(all=>{
+      if(cur!=='peso')return;
+      const l=all.filter(isPesoNota);
+      if(cnt)cnt.textContent=l.length?`(${l.length})`:'';
+      if(!l.length){
+        box.innerHTML='<p class="phint">Guarde aqui seus bizus, certificação da balança do seu posto ou textos prontos para copiar no AutoPRF com 1 toque.</p>';
+        return;
+      }
+      box.innerHTML=`<div class="pnlist">${l.map(n=>{
+        const txt=(n.obs||n.detalhes||'').trim();
+        return `<div class="pnitem">
+          <div class="pnitem-top"><b>${esc(n.titulo||'Sem título')}</b><small style="color:var(--mut);font-size:12px;flex:none">${fdate(n.atualizado)}</small></div>
+          ${txt?`<p class="pnitem-txt">${esc(txt.length>260?txt.slice(0,260)+'…':txt)}</p>`:''}
+          <div class="pnitem-acts">
+            <button type="button" class="pncp" data-cpid="${n.id}">📋 Copiar p/ Auto</button>
+            <button type="button" data-edid="${n.id}">✏️ Editar</button>
+            <a href="#nota-${n.id}">📷 Abrir</a>
+            <button type="button" data-delid="${n.id}" aria-label="Apagar">🗑</button>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+      const byId=Object.fromEntries(l.map(x=>[x.id,x]));
+      box.querySelectorAll('[data-cpid]').forEach(b=>b.onclick=()=>{const n=byId[b.dataset.cpid];copy((n.obs||n.detalhes||n.titulo||'').trim(),b)});
+      box.querySelectorAll('[data-edid]').forEach(b=>b.onclick=()=>openNotaModal(byId[b.dataset.edid]));
+      box.querySelectorAll('[data-delid]').forEach(b=>b.onclick=()=>{
+        if(confirm('Apagar esta anotação?'))NT.del(b.dataset.delid).then(()=>{say('Anotação apagada');loadPesoNotas()});
+      });
+    }).catch(()=>{if(box)box.innerHTML='<p class="phint">Anotações indisponíveis neste navegador (modo anônimo).</p>'});
+  };
+  loadPesoNotas();
+
+  // ---- Eventos globais da tela #peso ----
+  document.getElementById('p-add-top').onclick=()=>openNotaModal(null);
+  document.getElementById('p-add-note').onclick=()=>openNotaModal(null);
+  document.getElementById('p-go-notes').onclick=()=>{const el=document.getElementById('p-notes-sec');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};
+  app.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{if(s.aba!==b.dataset.tab){s.aba=b.dataset.tab;viewPeso()}});
   app.querySelectorAll('[data-bizu]').forEach(el=>el.onclick=()=>openBizu(el.dataset.bizu));
+
+  if(s.aba==='guia'){
+    document.getElementById('p-guia-calc').onclick=()=>{s.aba='calc';viewPeso();window.scrollTo(0,0)};
+    return;
+  }
+  if(s.aba==='excecoes')return;
+
+  // ---- Eventos da aba Calculadora & Auto ----
+  document.getElementById('p-go-guia').onclick=()=>{s.aba='guia';viewPeso();window.scrollTo(0,0)};
+  const fLeg=document.getElementById('p-leg'),fAet=document.getElementById('p-aet'),fTec=document.getElementById('p-tec'),fCmt=document.getElementById('p-cmt');
+  const fTara=document.getElementById('p-tara'),fCarga=document.getElementById('p-carga'),fMr=document.getElementById('p-mr');
+  const perr=document.getElementById('perr'),pres=document.getElementById('pres');
+
+  const updateSum=()=>{
+    const sv=document.getElementById('p-sum-val');if(!sv)return;
+    const t=parseKg(fTara.value),c=parseKg(fCarga.value);
+    if(!Number.isNaN(t)&&!Number.isNaN(c))sv.textContent=fmtKg(t+c);
+    else sv.textContent='—';
+  };
+  const sync=()=>{
+    if(fLeg)s.limLegal=fLeg.value;
+    if(fAet)s.limAutorizado=fAet.value;
+    if(fTec)s.limTecnico=fTec.value;
+    if(fCmt)s.cmt=fCmt.value;
+    if(fTara)s.tara=fTara.value;
+    if(fCarga)s.carga=fCarga.value;
+    if(fMr)s.mr=fMr.value;
+    updateSum();
+  };
+  [fLeg,fAet,fTec,fCmt,fTara,fCarga,fMr].filter(Boolean).forEach(el=>el.addEventListener('input',()=>{sync();perr.hidden=true}));
+  updateSum();
+
+  app.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{
+    sync();const m=b.dataset.modo;if(s.modo===m)return;
+    s.modo=m;
+    if(m==='bal_total'&&s.tolTipo==='tanque')s.tolTipo='padrao';
+    if(m==='bal_eixo'){s.obs.med='remanejamento'}else if(s.obs.med==='remanejamento'){s.obs.med='transbordo'}
+    s.res=null;viewPeso();
+  });
+  app.querySelectorAll('[data-tol]').forEach(b=>b.onclick=()=>{sync();s.tolTipo=b.dataset.tol;s.res=null;viewPeso()});
+  app.querySelectorAll('[data-e50]').forEach(b=>b.onclick=()=>{sync();s.eixoMais50=b.dataset.e50==='1';s.res=null;viewPeso()});
+  document.getElementById('aet-n').onclick=()=>{if(!s.possuiAet)return;sync();s.possuiAet=false;if(s.obs.aetSit==='com')s.obs.aetSit='nao';s.res=null;viewPeso()};
+  document.getElementById('aet-s').onclick=()=>{if(s.possuiAet)return;sync();s.possuiAet=true;s.obs.aetSit='com';s.res=null;viewPeso()};
+  const tglDir=document.getElementById('p-tgl-dir');
+  if(tglDir)tglDir.onclick=()=>{
+    sync();
+    if(!s.docDireto){const t=parseKg(s.tara),c=parseKg(s.carga);if(!Number.isNaN(t)&&!Number.isNaN(c))s.mr=String(+(t+c).toFixed(2))}
+    s.docDireto=!s.docDireto;viewPeso();
+  };
 
   const renderRes=r=>{
     if(!r){pres.innerHTML='';return}
-    const fichas=['683-11','683-12','683-13','684-01'].filter(c=>byCode[c]);
+    if(!o.custom||!o.text)o.text=buildObsAuto(r,o);
     const resumoTxt=[
-      'Verificação de Excesso de Peso (M 006 · Parte I)',
-      `Limite Legal: ${fmtKg(r.limLegal)} | Limite Técnico: ${fmtKg(r.limTecnico)} | AET/AE: ${r.possuiAet?'Sim ('+fmtKg(r.limAutorizado)+')':'Não'}`,
-      `Limite Regulamentar (LR): ${fmtKg(r.lr)} (${r.origemLR})`,
-      `Medição Considerada (MC): ${fmtKg(r.mc)}`,
-      r.emExcesso?`RESULTADO: Excesso Verificado (EV) de ${fmtKg(r.ev)}`:'RESULTADO: Veículo dentro do limite regulamentar.'
-    ].join('\n');
+      `Verificação de Excesso de Peso (${r.modo==='doc'?'Documento Fiscal':r.modo==='bal_eixo'?'Balança por Eixo (PTE)':'Balança Rodoviária (PBT/PBTC)'})`,
+      `MR: ${fmtKg(r.mr)} | MC: ${fmtKg(r.mc)} | LR: ${fmtKg(r.lr)} (${r.origemLR}${r.tolPct?' + '+r.tolPct+'%':' · sem tolerância'})`,
+      r.emExcesso?`EXCESSO VERIFICADO (EV): ${fmtKg(r.ev)} (Código ${r.codigo})`:`REGULAR: dentro do limite (folga de ${fmtKg(r.margem)})`,
+      r.cmtRes?(r.cmtRes.excesso?`CMT EXCEDIDA: ${fmtKg(r.cmtRes.ev)} acima de ${fmtKg(r.cmtRes.cmt)} (Auto separado ${r.cmtRes.codigo})`:`CMT regular (${fmtKg(r.cmtRes.cmt)})`):''
+    ].filter(Boolean).join('\n');
+
     const passos=[
-      `Menor entre Limite Legal (${fmtKg(r.limLegal)}) e Limite Técnico (${fmtKg(r.limTecnico)}) → LR inicial = ${fmtKg(r.lrBase)}.`,
-      r.possuiAet
-        ?(r.aetAplicada
-          ?`Possui AET/AE válida com Limite Autorizado (${fmtKg(r.limAutorizado)}) menor que ${fmtKg(r.lrBase)} → LR atualizado para ${fmtKg(r.lr)}.`
-          :`Possui AET/AE válida com Limite Autorizado (${fmtKg(r.limAutorizado)}), que não é menor que ${fmtKg(r.lrBase)} → mantido LR = ${fmtKg(r.lr)}.`)
-        :`Não possui AET/AE válida → mantido LR = ${fmtKg(r.lr)}.`,
-      `Medição Realizada (MR) = ${fmtKg(r.mr)} → Medição Considerada (MC) = ${fmtKg(r.mc)}.`,
-      r.emExcesso
-        ?`MC (${fmtKg(r.mc)}) > LR (${fmtKg(r.lr)}) → Excesso Verificado (EV) = MC − LR = ${fmtKg(r.ev)}.`
-        :`MC (${fmtKg(r.mc)}) ≤ LR (${fmtKg(r.lr)}) → Veículo dentro do limite regulamentar (margem de ${fmtKg(r.margem)}).`
+      `Menor entre ${r.refNome} (${fmtKg(r.refLim)}) e Limite Técnico (${fmtKg(r.limTecnico)}) → base = ${fmtKg(r.lrBase)} (${r.origemLR}).`,
+      r.tolPct?`Aplicada ${r.tolDesc}: ${fmtKg(r.lrBase)} + ${fmtKg(r.tolKg)} → LR = ${fmtKg(r.lr)}.`:`Modalidade sem tolerância (0%) → LR = ${fmtKg(r.lr)}.`,
+      r.tara!==null&&r.carga!==null?`Tara (${fmtKg(r.tara)}) + Carga declarada (${fmtKg(r.carga)}) → MR = MC = ${fmtKg(r.mc)}.`:`Medição Realizada (MR) = ${fmtKg(r.mr)} → Medição Considerada (MC) = ${fmtKg(r.mc)}.`,
+      r.emExcesso?`MC (${fmtKg(r.mc)}) > LR (${fmtKg(r.lr)}) → Excesso Verificado (EV) = ${fmtKg(r.ev)} (código ${r.codigo}).`:`MC (${fmtKg(r.mc)}) ≤ LR (${fmtKg(r.lr)}) → Dentro do limite (margem de ${fmtKg(r.margem)}).`
     ];
+    if(r.cmtRes)passos.push(r.cmtRes.excesso?`CMT (${fmtKg(r.cmtRes.cmt)}, sem tolerância): MC (${fmtKg(r.mc)}) excede em ${fmtKg(r.cmtRes.ev)} → auto separado ${r.cmtRes.codigo}.`:`CMT (${fmtKg(r.cmtRes.cmt)}, sem tolerância): regular.`);
+
+    const respHints={
+      transportador:'Dono do cavalo/caminhão: sem nota, nota sem peso ou mais de 1 remetente.',
+      embarcador:'Emissor da nota: 1 único remetente e a balança marcou MAIS que o peso na nota.',
+      solidaria:'Os dois juntos (1 auto só!): 1 único remetente e o peso JÁ na nota passa do limite.'
+    };
+    const medOpts=[['transbordo','Transbordo'],['remanejamento','Remanejamento'],['retencao','Retenção'],['remocao','Remoção'],['liberacao','Liberação art. 270 §5º'],['eixo','Eixo baixado']];
+    const cmtObsTxt=r.cmtRes&&r.cmtRes.excesso?`Excesso na Capacidade Máxima de Tração (CMT). Limite técnico do fabricante (CMT): ${fmtKg(r.cmtRes.cmt)} (sem tolerância, art. 100 do CTB). Peso apurado (MR/MC): ${fmtKg(r.mc)}. Excesso verificado (EV): ${fmtKg(r.cmtRes.ev)}. Responsabilidade do proprietário do veículo. Amparo legal: art. 231, X e art. 100 do CTB; Res. Contran nº 882/2021.`:'';
+
     pres.innerHTML=`<section class="pstatus ${r.emExcesso?'err':'ok'}" aria-live="polite">
-        <span class="ptag">${r.emExcesso?'EXCESSO VERIFICADO (EV)':'DENTRO DO LIMITE'}</span>
+        <span class="ptag">${r.emExcesso?`EXCESSO VERIFICADO · ${r.codigo}`:'DENTRO DO LIMITE'}</span>
         <div class="pval">${r.emExcesso?fmtKg(r.ev):'Sem excesso de peso'}</div>
-        <p class="psub">${r.emExcesso?`Excesso Verificado (EV) de <b>${fmtKg(r.ev)}</b> acima do Limite Regulamentar (LR).`:`Veículo dentro do limite regulamentar (${fmtKg(r.margem)} abaixo do LR).`}</p>
+        <p class="psub">${r.emExcesso?`Excesso de <b>${fmtKg(r.ev)}</b> acima do Limite Regulamentar (${fmtKg(r.lr)}).`:`Regular — ${fmtKg(r.margem)} abaixo do Limite Regulamentar (${fmtKg(r.lr)}).`}</p>
       </section>
+      ${r.modo==='bal_eixo'&&!r.eixoMais50&&r.emExcesso?`<div class="palert"><b>⚠️ Atenção à Regra dos 50 t (MPO-006 § 242)</b>Veículo com PBT/PBTC regulamentar ≤ 50 t só pode ser autuado por eixo se <b>também</b> houver excesso no PBT/PBTC — nesse caso use o código ${linkCodes('683-13')}. Se o total estiver regular, <b>não autue o eixo</b>!</div>`:''}
+      ${r.cmtRes?(r.cmtRes.excesso?`<div class="palert danger"><b>🚨 Excesso de CMT detectado: ${fmtKg(r.cmtRes.ev)} (sem tolerância!)</b>Lavre <b>auto separado</b> no código ${linkCodes(r.cmtRes.codigo)} · ${esc(r.cmtRes.gravidade)} (responsável: Proprietário).<div class="pbtn-row" style="margin:8px 0 0"><button type="button" id="pcp-cmt">📋 Copiar obs. CMT</button><a href="#${slug(r.cmtRes.codigo)}">Ficha ${r.cmtRes.codigo}</a></div></div>`:`<div class="palert ok"><b>✓ CMT regular</b>Peso (${fmtKg(r.mc)}) dentro da CMT de ${fmtKg(r.cmtRes.cmt)} (folga de ${fmtKg(r.cmtRes.margem)}).</div>`):''}
       <div class="grid">
-        <div class="cell"><div class="k">Limite Regulamentar (LR)</div><div class="v">${fmtKg(r.lr)}</div><div class="pmeta">${esc(r.origemLR)}</div></div>
-        <div class="cell"><div class="k">Medição Considerada (MC)</div><div class="v">${fmtKg(r.mc)}</div><div class="pmeta">MC = MR</div></div>
-        <div class="cell w"><div class="k">Excesso Verificado (EV)</div><div class="v" style="color:${r.emExcesso?'#ff8a84':'#5ee292'}">${r.emExcesso?fmtKg(r.ev):'0,00 kg · Regular'}</div></div>
+        <div class="cell"><div class="k">Medição Realizada (MR)</div><div class="v">${fmtKg(r.mr)}</div><div class="pmeta">MC = ${fmtKg(r.mc)}</div></div>
+        <div class="cell"><div class="k">Limite Regulamentar (LR)</div><div class="v">${fmtKg(r.lr)}</div><div class="pmeta">${esc(r.origemLR)}${r.tolPct?' (+'+String(r.tolPct).replace('.',',')+'%)':' (0%)'}</div></div>
+        <div class="cell"><div class="k">Excesso Verificado (EV)</div><div class="v" style="color:${r.emExcesso?'#ff8a84':'#5ee292'}">${r.emExcesso?fmtKg(r.ev):'0 kg · Regular'}</div></div>
+        <div class="cell"><div class="k">Enquadramento (AutoPRF)</div><div class="v">${r.emExcesso?linkCodes(r.codigo):'Sem autuação'}</div><div class="pmeta">${r.emExcesso?'Placa da unidade tratora':'Dentro do limite'}</div></div>
       </div>
-      <div class="pbtn-row">
-        <button type="button" id="pcp">📋 Copiar resultado</button>
-        <a href="#e-peso-dimensoes">📘 Estudo: Peso e dimensões</a>
-        ${fichas.map(c=>`<a href="#${slug(c)}">Ficha ${c}</a>`).join('')}
-      </div>
+
+      ${r.emExcesso?`<section class="pobs" aria-label="Observação pronta para o Auto de Infração">
+        <div class="pobs-head">
+          <h3>📝 Observação pronta para o AutoPRF</h3>
+          <button type="button" class="plink-btn" id="pobs-reset" ${o.custom?'':'hidden'}>↺ Atualizar do cálculo</button>
+        </div>
+        <p class="pobs-sub">Pronta para colar no campo <b>Observação</b> do Auto de Infração (sem citar manuais internos).</p>
+
+        <div>
+          <div class="pseg-lbl">Quem é o infrator? (Res. 547/15)${r.modo==='doc'?' <small style="font-weight:600;color:var(--or)">· 1 remetente na NF = Solidária!</small>':''}</div>
+          <div class="pchips" id="presp-chips">${[['transportador','Transportador'],['embarcador','Embarcador'],['solidaria','Solidária (os dois)']].map(([k,lb])=>`<button type="button" data-resp="${k}" class="${o.resp===k?'on':''}">${lb}</button>`).join('')}</div>
+          <p class="phint" id="presp-hint" style="margin-top:6px">${esc(respHints[o.resp])}</p>
+        </div>
+
+        <div>
+          <div class="pseg-lbl">Medida administrativa adotada</div>
+          <div class="pchips" id="pmed-chips">${medOpts.map(([k,lb])=>`<button type="button" data-med="${k}" class="${o.med===k?'on':''}">${lb}</button>`).join('')}</div>
+        </div>
+
+        <details class="pobs-det">
+          <summary>＋ Completar dados do auto (opcional: placas, NF/balança, AET…)</summary>
+          <div class="pdet-body">
+            <div class="pfields two">
+              <label class="pfield">Configuração (Port. 268/22)<input id="po-cfg" placeholder="Ex.: CTS10, CTSS8" value="${esc(o.cfg)}"></label>
+              <label class="pfield">Placas dos rebocados<input id="po-placas" placeholder="Ex.: ABC1D23 / DEF4G56" value="${esc(o.placas)}"></label>
+            </div>
+            <div class="pfields two">
+              <label class="pfield">Comprimento total (se influenciar)<input id="po-comp" placeholder="Ex.: 18,60 m" value="${esc(o.comp)}"></label>
+              <label class="pfield">Situação da AET/AE
+                <select id="po-aetsit">
+                  <option value="nao"${o.aetSit==='nao'?' selected':''}>Não exigida</option>
+                  <option value="com"${o.aetSit==='com'?' selected':''}>Possui AET/AE válida</option>
+                  <option value="sem"${o.aetSit==='sem'?' selected':''}>Sem AET (cai p/ 57 t)</option>
+                  <option value="vencida"${o.aetSit==='vencida'?' selected':''}>AET vencida (cai p/ 57 t)</option>
+                  <option value="rota"${o.aetSit==='rota'?' selected':''}>Fora do percurso (cai p/ 57 t)</option>
+                </select>
+              </label>
+            </div>
+            ${o.aetSit!=='nao'&&o.aetSit!=='sem'?`<label class="pfield">Número da AET/AE<input id="po-aetnum" placeholder="Ex.: 2025/123456" value="${esc(o.aetNum)}"></label>`:''}
+            ${r.modo==='doc'?`<div class="pfields two">
+              <label class="pfield">Tipo do documento<select id="po-dtipo">${['DANFE','DAMDFE','DACTE','NF','Romaneio','Tíquete de balança'].map(x=>`<option${o.docTipo===x?' selected':''}>${x}</option>`).join('')}</select></label>
+              <label class="pfield">Número / série do doc.<input id="po-dnum" placeholder="Ex.: 000123456" value="${esc(o.docNum)}"></label>
+            </div>
+            <label class="pfield">CNPJ do emissor (opcional)<input id="po-dcnpj" placeholder="Ex.: 12.345.678/0001-99" value="${esc(o.docCnpj)}"></label>`:`<div class="pfields two">
+              <label class="pfield">Balança (marca/modelo/série)<input id="po-bdesc" placeholder="Ex.: Toledo 8530 nº 123456" value="${esc(o.balDesc)}"></label>
+              <label class="pfield">Certificação Inmetro<input id="po-bcert" placeholder="Ex.: Cert. 987654 val. 10/2026" value="${esc(o.balCert)}"></label>
+            </div>`}
+            <label class="pfield">Detalhe extra (opcional)<input id="po-extra" placeholder="Alguma observação específica da abordagem" value="${esc(o.extra)}"></label>
+          </div>
+        </details>
+
+        <textarea id="pobs-txt" aria-label="Texto da observação para o Auto de Infração">${esc(o.text)}</textarea>
+        <div class="pbtn-row" style="margin:0">
+          <button type="button" class="pprim" id="pcp-obs">📋 Copiar observação p/ Auto</button>
+          <button type="button" id="pcp-num">📋 Copiar números</button>
+          <button type="button" id="psave-obs">✏️ Salvar como anotação</button>
+        </div>
+      </section>`:`<div class="pbtn-row">
+        <button type="button" id="pcp-num">📋 Copiar resumo</button>
+        <button type="button" id="psave-res">✏️ Salvar como anotação</button>
+      </div>`}
+
       <details class="box">
-        <summary><span class="dot" style="background:var(--or)"></span>Memória de cálculo (M 006)<span class="n">${passos.length} etapas</span></summary>
+        <summary><span class="dot" style="background:var(--or)"></span>Memória de cálculo (passo a passo)<span class="n">${passos.length} etapas</span></summary>
         <ol class="it">${passos.map((p,i)=>`<li><span class="num">${i+1}.</span><span class="tx">${esc(p)}</span></li>`).join('')}</ol>
       </details>`;
-    document.getElementById('pcp').onclick=e=>copy(resumoTxt,e.currentTarget);
+
+    if(r.emExcesso){
+      const ta=document.getElementById('pobs-txt'),rst=document.getElementById('pobs-reset');
+      const regen=()=>{o.custom=false;o.text=buildObsAuto(r,o);ta.value=o.text;rst.hidden=true};
+      ta.addEventListener('input',()=>{o.text=ta.value;o.custom=true;rst.hidden=false});
+      rst.onclick=regen;
+
+      pres.querySelectorAll('[data-resp]').forEach(b=>b.onclick=()=>{
+        o.resp=b.dataset.resp;
+        pres.querySelectorAll('[data-resp]').forEach(x=>x.classList.toggle('on',x===b));
+        document.getElementById('presp-hint').textContent=respHints[o.resp];
+        regen();
+      });
+      pres.querySelectorAll('[data-med]').forEach(b=>b.onclick=()=>{
+        o.med=b.dataset.med;
+        pres.querySelectorAll('[data-med]').forEach(x=>x.classList.toggle('on',x===b));
+        regen();
+      });
+      const bind=(id,key,rerender)=>{const el=document.getElementById(id);if(!el)return;el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{o[key]=el.value;if(rerender){o.custom=false;renderRes(r);pres.querySelector('.pobs-det').open=true}else regen()})};
+      bind('po-cfg','cfg');bind('po-placas','placas');bind('po-comp','comp');bind('po-aetsit','aetSit',true);bind('po-aetnum','aetNum');
+      bind('po-dtipo','docTipo');bind('po-dnum','docNum');bind('po-dcnpj','docCnpj');bind('po-bdesc','balDesc');bind('po-bcert','balCert');bind('po-extra','extra');
+
+      document.getElementById('pcp-obs').onclick=e=>copy(ta.value.trim(),e.currentTarget);
+      document.getElementById('psave-obs').onclick=()=>openNotaModal(null,{
+        titulo:`Auto Peso${o.cfg?' · '+o.cfg:''} (EV ${fmtKg(r.ev)})`,
+        obs:ta.value.trim()
+      });
+    }else{
+      const psr=document.getElementById('psave-res');
+      if(psr)psr.onclick=()=>openNotaModal(null,{titulo:`Verificação Peso${o.cfg?' · '+o.cfg:''} (Regular)`,obs:resumoTxt});
+    }
+    document.getElementById('pcp-num').onclick=e=>copy(resumoTxt,e.currentTarget);
+    const bCmt=document.getElementById('pcp-cmt');if(bCmt)bCmt.onclick=e=>copy(cmtObsTxt,e.currentTarget);
   };
 
   if(s.res)renderRes(s.res);
 
   document.getElementById('pform').onsubmit=e=>{
     e.preventDefault();sync();
-    const limLegal=parseKg(fLeg.value),limTecnico=parseKg(fTec.value),mr=parseKg(fMr.value);
-    const possuiAet=pesoState.possuiAet;
-    const limAutorizado=possuiAet?parseKg(fAet.value):null;
-    const fail=(msg,el)=>{perr.textContent=msg;perr.hidden=false;el.focus()};
-    if(Number.isNaN(limLegal))return fail('Informe um Limite Legal válido (em kg, maior ou igual a zero).',fLeg);
-    if(Number.isNaN(limTecnico))return fail('Informe um Limite Técnico do fabricante válido (em kg).',fTec);
-    if(possuiAet&&Number.isNaN(limAutorizado))return fail('Informe o Limite Autorizado na AET/AE (em kg).',fAet);
-    if(Number.isNaN(mr))return fail('Informe a Medição Realizada (MR) em kg.',fMr);
+    const fail=(msg,el)=>{perr.textContent=msg;perr.hidden=false;if(el)el.focus()};
+    const limLegal=s.possuiAet?null:parseKg(s.limLegal);
+    const limAutorizado=s.possuiAet?parseKg(s.limAutorizado):null;
+    const limTecnico=parseKg(s.limTecnico);
+    const cmt=s.modo!=='bal_eixo'&&String(s.cmt).trim()?parseKg(s.cmt):null;
+
+    if(!s.possuiAet&&Number.isNaN(limLegal))return fail('Informe o Limite Legal em kg (use 💡 Eixos ou 🚛 Modelos se tiver dúvida).',fLeg);
+    if(s.possuiAet&&Number.isNaN(limAutorizado))return fail('Informe o Limite Autorizado na AET/AE em kg.',fAet);
+    if(Number.isNaN(limTecnico))return fail('Informe o Limite Técnico da plaqueta do fabricante em kg.',fTec);
+    if(cmt!==null&&Number.isNaN(cmt))return fail('Informe uma CMT válida em kg ou deixe o campo vazio.',fCmt);
+
+    let mr,tara=null,carga=null;
+    if(s.modo==='doc'&&!s.docDireto){
+      tara=parseKg(s.tara);carga=parseKg(s.carga);
+      if(Number.isNaN(tara))return fail('Informe a Tara total dos veículos/implementos em kg.',fTara);
+      if(Number.isNaN(carga))return fail('Informe o Peso bruto da carga na Nota Fiscal em kg.',fCarga);
+      mr=+(tara+carga).toFixed(2);
+    }else{
+      mr=parseKg(s.mr);
+      if(Number.isNaN(mr))return fail('Informe o peso encontrado (MR) em kg.',fMr);
+    }
     perr.hidden=true;
-    pesoState.res=SKILL_PESO_M006.executar({limLegal,limTecnico,possuiAet,limAutorizado,mr});
-    renderRes(pesoState.res);
+    s.obs.custom=false;
+    s.res=SKILL_PESO_M006.executar({modo:s.modo,tolTipo:s.tolTipo,eixoMais50:s.eixoMais50,possuiAet:s.possuiAet,limLegal,limAutorizado,limTecnico,mr,tara,carga,cmt});
+    renderRes(s.res);
     pres.scrollIntoView({behavior:'smooth',block:'nearest'});
   };
 
   document.getElementById('pclr').onclick=()=>{
-    pesoState={limLegal:'',limTecnico:'',possuiAet:false,limAutorizado:'',mr:'',res:null};
-    fLeg.value='';fTec.value='';fAet.value='';fMr.value='';
-    setAet(false,false);perr.hidden=true;renderRes(null);fLeg.focus();
-    say('Campos limpos');
+    pesoState={aba:'calc',modo:s.modo,tolTipo:'padrao',eixoMais50:true,possuiAet:false,limLegal:'',limAutorizado:'',limTecnico:'',cmt:'',docDireto:s.docDireto,tara:'',carga:'',mr:'',res:null,obs:pesoInitObs()};
+    viewPeso();say('Campos limpos');
   };
 }
 
