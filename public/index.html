@@ -410,13 +410,14 @@ a.ref{color:var(--or)}
 <main id="app"><div id="load">Carregando o manual…</div></main>
 <nav class="tabs" aria-label="Menu">
   <a class="sbrand desk" href="#inicio" title="AutoCerto"><img src="mark.png" alt=""><span class="lb"><span class="brand">Auto<b>Certo</b></span><span class="tag">FISCALIZAÇÃO DE TRÂNSITO</span></span></a>
-  <a href="#inicio" data-t="inicio" data-alt="peso" title="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="lb">Início</span></a>
+  <a href="#inicio" data-t="inicio" data-alt="peso velocidade" title="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="lb">Início</span></a>
   <a href="#fichas" data-t="fichas" title="Fichas"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="lb">Fichas</span></a>
   <a href="#parte-geral" data-t="parte-geral" title="Parte geral"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><span class="lb">Parte geral</span></a>
   <a href="#favoritos" data-t="favoritos" title="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span class="lb">Favoritos</span></a>
   <a href="#estudos" data-t="estudos" data-alt="notas" title="Estudos"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="lb">Estudos</span></a>
   <a class="desk" href="#notas" data-t="notas" title="Minhas anotações"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span class="lb">Minhas anotações</span></a>
   <a class="desk" href="#peso" data-t="peso" title="Fiscalização de peso (M 006)"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M6 7l-3 7h6zM18 7l-3 7h6zM8 21h8"/></svg><span class="lb">Excesso de peso</span></a>
+  <a class="desk" href="#velocidade" data-t="velocidade" title="Fiscalização de velocidade"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.5"/></svg><span class="lb">Velocidade</span></a>
   <button class="desk sidetg" id="sidetg" type="button" aria-label="Recolher menu" title="Recolher menu"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span class="lb">Recolher menu</span></button>
 </nav>
 <div id="toast" role="status"></div>
@@ -478,6 +479,7 @@ function viewHome(){
     <a class="qbtn wide" href="#estudos"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span>Para meus estudos<small>Bizuário e anotações</small></span></a>
     <a class="qbtn wide" href="#notas"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span>Minhas anotações<small>Suas notas, fotos e detalhes por assunto</small></span></a>
     <a class="qbtn full" href="#peso"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M6 7l-3 7h6zM18 7l-3 7h6zM8 21h8"/></svg></span><span>Fiscalização de peso<span class="pskill-badge">M 006 · 2025</span><small>Guia simples para iniciantes, cálculo, exceções, anotações e obs. p/ Auto</small></span></a>
+    <a class="qbtn full" href="#velocidade"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.5"/></svg></span><span>Fiscalização de velocidade<small>Cálculo do radar, enquadramento, passo a passo e regras</small></span></a>
   </div>
   <h2 class="sec">Por gravidade</h2>
   <div class="quick">${G.slice(1).map(g=>`<a class="qbtn" href="#fichas" data-g="${g}" style="border-left:6px solid ${gcol(g)}"><span>${g}<small>${F.filter(f=>f.gravidade===g).length} fichas</small></span></a>`).join('')}</div>
@@ -1534,6 +1536,168 @@ function viewPeso(){
   };
 }
 
+// ---- Fiscalização de velocidade (CTB arts. 61, 62, 218 e 219 · Res. Contran 798/2020, alterada pela 804/2020 · MBFT) ----
+// Velocidade considerada (VC), Anexo III da Res. 798/2020: até 100 km/h desconta 7 km/h; acima, 7% com arredondamento.
+const velConsiderada=vm=>vm<=100?vm-7:Math.floor((vm*93+50)/100);
+const VEL_ENQ={
+  '745-50':{inciso:'I',faixa:'até 20% acima do limite'},
+  '746-30':{inciso:'II',faixa:'mais de 20% até 50% acima do limite'},
+  '747-10':{inciso:'III',faixa:'mais de 50% acima do limite'}
+};
+function velEnquadrar(lim,vc){
+  if(vc<=lim)return null;
+  if(vc*100<=lim*120)return '745-50';
+  return vc*100<=lim*150?'746-30':'747-10';
+}
+const velFaixas=lim=>{const a=Math.floor(lim*1.2+1e-9),b=Math.floor(lim*1.5+1e-9);return [`${lim+1} a ${a}`,`${a+1} a ${b}`,`${b+1} ou mais`]};
+// Menor VM que já gera autuação no limite informado.
+const velMinima=lim=>{let v=lim+1;while(velConsiderada(v)<=lim)v++;return v};
+const VEL_VIAS={
+  urbana:{nome:'Urbana',det:'ou rural c/ característica urbana',min:60,dist:'500 m'},
+  rodovia:{nome:'Rodovia',det:'via rural pavimentada',min:80,dist:'2.000 m'},
+  estrada:{nome:'Estrada',det:'via rural não pavimentada',min:60,dist:'2.000 m'}
+};
+const VEL_PASSOS=[
+  ['Confira se o local pode ser fiscalizado',`- **Radar portátil** só pode ser usado com limite igual ou acima de:
+  - ==60 km/h== em via urbana, ou rural com característica urbana;
+  - ==80 km/h== em rodovia;
+  - ==60 km/h== em estrada.
+- O trecho precisa de **planejamento operacional prévio** e deve estar na **relação publicada no site** do órgão.
+- **Perto de radar fixo**, o portátil fica a no mínimo ==500 m== (urbana) ou ==2.000 m== (demais trechos rurais).`],
+  ['Confira o equipamento',`- Modelo **aprovado pelo Inmetro**, com verificação metrológica **inicial e periódica** em dia.
+- Precisa **registrar a imagem** do veículo. Sem medidor de velocidade, ==não existe autuação por excesso de velocidade==.`],
+  ['Fique visível',`- O portátil é operado por autoridade ou agente **uniformizado**, em viatura **caracterizada e estacionada**, tripé, suporte fixo ou na mão.
+- ==Nada pode esconder== o equipamento ou o operador: placa, árvore, poste, passarela, ponte, viaduto ou marquise.`],
+  ['Descubra o limite do local',`- Vale a **placa R-19**. Só serve placa **fixa**: placa móvel é proibida para fiscalizar excesso de velocidade.
+- Sem placa, vale o limite do **art. 61 do CTB** (veja em Regras).
+- Confira se o limite muda para **veículo pesado**.`],
+  ['Desconte o erro do radar e enquadre',`- **Velocidade medida até 100 km/h:** desconte ==7 km/h==.
+- **Acima de 100 km/h:** desconte ==7%== e arredonde.
+- O resultado é a **velocidade considerada (VC)**. É ela que define o enquadramento: 745-50, 746-30 ou 747-10.`]
+];
+const VEL_REGRAS=[
+  ['Limites quando não há placa (art. 61 do CTB)',`| Via | Limite |
+| Urbana: trânsito rápido | 80 km/h |
+| Urbana: arterial | 60 km/h |
+| Urbana: coletora | 40 km/h |
+| Urbana: local | 30 km/h |
+| Rodovia de pista dupla: automóvel, camioneta, caminhonete e motocicleta | 110 km/h |
+| Rodovia de pista simples: automóvel, camioneta, caminhonete e motocicleta | 100 km/h |
+| Rodovia: demais veículos | 90 km/h |
+| Estrada | 60 km/h |`],
+  ['Tipos de medidor',`- **Fixo controlador:** fiscaliza o limite da via ou de um ponto específico, com placa R-19.
+- **Fixo redutor:** fiscaliza uma redução pontual em trecho crítico. O ==display é obrigatório==.
+- **Portátil:** em viatura caracterizada estacionada, tripé, suporte fixo ou na mão, usado de forma ostensiva.
+> No radar fixo, o agente não precisa estar no local.`],
+  ['Distância entre a placa R-19 e o radar fixo',`| Limite | Urbana | Rural |
+| 80 km/h ou mais | 400 a 500 m | 1.000 a 2.000 m |
+| Menos de 80 km/h | 100 a 300 m | 300 a 1.000 m |
+
+- Via rural com **característica urbana** segue a coluna Urbana.
+- Precisa haver também uma placa R-19 **junto de cada radar fixo**.
+- Com duas ou mais faixas por sentido, a placa vai nos **dois lados** da pista ou suspensa.
+- Se houver acesso por outra via entre a placa e o radar, deve haver **mais uma placa** nesse trecho.`],
+  ['Veículo leve x pesado',`- **Leve:** ciclomotor, motoneta, motocicleta, triciclo, quadriciclo, automóvel, utilitário, caminhonete e camioneta, com PBT de até ==3.500 kg==.
+- **Pesado:** ônibus, micro-ônibus, caminhão, caminhão-trator, trator, motor-casa, reboque, semirreboque, combinação de veículos e qualquer outro com PBT acima de 3.500 kg.
+> **Pegadinha:** veículo leve **puxando outro veículo** conta como ==pesado==.`],
+  ['O que precisa constar no auto',`- Além dos dados exigidos pelo CTB, o auto e a notificação devem ter a ==imagem com a placa do veículo==.
+> **Mudança de regra:** a Res. 804/2020 reescreveu o art. 9º da Res. 798/2020 e retirou a lista antiga, que tinha nove itens.`],
+  ['Quando NÃO autuar',`- Velocidade considerada **igual ou abaixo** do limite.
+- Radar **fixo** que flagrou veículo do **art. 29, VII, do CTB** (socorro, polícia, fiscalização de trânsito, ambulância), se caracterizado por pintura ou plotagem.
+- Radar portátil em via com limite **abaixo do mínimo** permitido.`],
+  ['Devagar demais (art. 219)',`- **625-40:** andar abaixo da ==metade== da velocidade máxima, retardando ou obstruindo o trânsito.
+- **Não autue** se o veículo estiver na **faixa da direita** ou se o trânsito ou o tempo não permitirem ir mais rápido.
+- Também precisa ser comprovado por **medidor de velocidade**.`],
+  ['Deixar de reduzir a velocidade (art. 220)',`| Situação | Código |
+| Passeata, aglomeração, desfile | 626-20 |
+| Trânsito controlado pelo agente | 627-00 |
+| Guia da calçada | 628-91 |
+| Acostamento | 628-92 |
+| Interseção não sinalizada | 629-70 |
+| Via rural sem cerca na faixa de domínio | 630-00 |
+| Curva de pequeno raio | 631-90 |
+| Obras ou trabalhadores na pista | 632-70 |
+| Chuva, neblina, cerração, vento forte | 633-50 |
+| Má visibilidade | 634-30 |
+| Pavimento escorregadio ou com defeito | 635-10 |
+| Animais na pista | 636-00 |
+| Declive | 637-80 |
+| Ultrapassar ciclista | 638-60 |
+| Escolas | 639-41 |
+| Hospitais | 639-42 |
+| Embarque e desembarque de passageiros | 639-43 |
+| Intensa movimentação de pedestres | 639-44 |`]
+];
+let velState={aba:'calc',via:'rodovia',radar:'portatil',lim:'',vm:'',ok:false};
+function viewVelocidade(){
+  const s=velState;
+  const seg=(k,opts)=>opts.map(([v,t,d])=>`<button type="button" data-k="${k}" data-v="${v}" class="${s[k]===v?'on':''}" aria-pressed="${s[k]===v}">${t}${d?`<small>${d}</small>`:''}</button>`).join('');
+  const calc=()=>`<form class="pform" id="vform" novalidate>
+      <div class="pcard">
+        <div class="ptit"><span class="pstep">1</span>Onde e com qual radar?</div>
+        <div class="pseg three" role="group" aria-label="Tipo de via">${seg('via',Object.entries(VEL_VIAS).map(([k,v])=>[k,v.nome,v.det]))}</div>
+        <div class="pseg" style="margin-top:8px" role="group" aria-label="Tipo de radar">${seg('radar',[['portatil','Portátil'],['fixo','Fixo']])}</div>
+      </div>
+      <div class="pcard">
+        <div class="ptit"><span class="pstep">2</span>Velocidades</div>
+        <div class="pfields two">
+          <label class="pfield">Limite do local<span class="inw"><input id="v-lim" type="number" min="1" max="150" step="1" inputmode="numeric" placeholder="Ex.: 80" value="${esc(s.lim)}"><span class="un">km/h</span></span></label>
+          <label class="pfield">Velocidade medida pelo radar<span class="inw"><input id="v-vm" type="number" min="1" max="400" step="1" inputmode="numeric" placeholder="Ex.: 105" value="${esc(s.vm)}"><span class="un">km/h</span></span></label>
+        </div>
+        <div class="pseg-lbl" style="margin-top:12px">Preencher o limite do local</div><div class="pchips" role="group" aria-label="Limites comuns">${[40,60,80,90,100,110].map(v=>`<button type="button" data-lim="${v}">${v}</button>`).join('')}</div>
+      </div>
+      <div class="perr" id="verr" role="alert" hidden></div>
+      <div class="pacts"><button type="submit" class="pgo">Calcular enquadramento</button><button type="button" class="pclr" id="vclr">Limpar</button></div>
+    </form><div id="vres" aria-live="polite"></div>
+    <details class="box"><summary><span class="dot" style="background:var(--leve)"></span><span style="flex:1">Tabela de enquadramento (VC em km/h)</span></summary><div class="biz">${fmt('| Limite | Média 745-50 | Grave 746-30 | Gravíssima 747-10 |\n'+[20,30,40,50,60,70,80,90,100,110,120].map(l=>`| ${l} | ${velFaixas(l).join(' | ')} |`).join('\n'))}</div></details>`;
+  const guia=()=>`<div class="pguide">${VEL_PASSOS.map(([t,x],i)=>`<section class="pgstep"><div class="pgstep-h"><span class="pgnum">${i+1}</span><h3>${esc(t)}</h3></div><div class="biz">${fmt(x)}</div></section>`).join('')}</div>`;
+  const regras=()=>VEL_REGRAS.map(([t,x],i)=>`<details class="box"${i?'':' open'}><summary><span class="dot" style="background:var(--or)"></span><span style="flex:1">${esc(t)}</span></summary><div class="biz">${fmt(x)}</div></details>`).join('');
+  app.innerHTML=`<section class="fhead"><div class="top"><span class="pskill-badge" style="margin-left:0">CTB · RES. CONTRAN 798/2020</span></div>
+    <h1>Fiscalização de velocidade</h1><div class="art">Cálculo da velocidade considerada, enquadramento e regras do radar.</div></section>
+  <div class="ptabs" role="tablist" aria-label="Seções de velocidade">${[['calc','Calcular'],['guia','Passo a passo'],['regras','Regras']].map(([k,t])=>`<button type="button" role="tab" data-tab="${k}" class="${s.aba===k?'on':''}" aria-selected="${s.aba===k}">${t}</button>`).join('')}</div>
+  ${{calc,guia,regras}[s.aba]()}${foot()}`;
+  app.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{s.aba=b.dataset.tab;viewVelocidade()});
+  if(s.aba!=='calc')return;
+
+  const iLim=document.getElementById('v-lim'),iVm=document.getElementById('v-vm'),err=document.getElementById('verr'),out=document.getElementById('vres');
+  const clear=()=>{s.ok=false;out.innerHTML='';err.hidden=true};
+  const draw=()=>{
+    const lim=+s.lim,vm=+s.vm,vc=velConsiderada(vm),cod=velEnquadrar(lim,vc),f=cod&&byCode[cod],via=VEL_VIAS[s.via];
+    const proibido=s.radar==='portatil'&&lim<via.min;
+    const desc=vm<=100?'7 km/h':'7%';
+    const pct=((vc-lim)/lim*100).toLocaleString('pt-BR',{maximumFractionDigits:1});
+    const txt=cod?`Velocidade regulamentada: ${lim} km/h. Velocidade medida: ${vm} km/h. Velocidade considerada: ${vc} km/h. Enquadramento ${cod}, art. 218, ${VEL_ENQ[cod].inciso}, do CTB.`:'';
+    out.innerHTML=`${proibido?`<div class="palert danger"><b>Radar portátil não permitido aqui</b>Neste tipo de via, o portátil só pode ser usado com limite de ${via.min} km/h ou mais (art. 7º da Res. 798/2020). Não autue com este equipamento.</div>`:''}
+      <section class="pstatus ${cod?'err':'ok'}"><span class="ptag">${proibido?'NÃO AUTUAR':cod?`${esc(f.gravidade.toUpperCase())} · ${cod}`:'SEM INFRAÇÃO'}</span>
+        <div class="pval">${vc} km/h considerados</div>
+        <p class="psub">${proibido?'O cálculo é só para referência: o equipamento não pode ser usado neste local.':cod?`${pct}% acima do limite de ${lim} km/h. Art. 218, ${VEL_ENQ[cod].inciso}: ${VEL_ENQ[cod].faixa}.`:`Não passa do limite de ${lim} km/h depois do desconto do radar.`}</p></section>
+      <div class="grid">
+        <div class="cell"><div class="k">Medida (VM)</div><div class="v">${vm} km/h</div><div class="pmeta">desconto de ${desc}</div></div>
+        <div class="cell"><div class="k">Autua a partir de</div><div class="v">${velMinima(lim)} km/h</div><div class="pmeta">medidos pelo radar</div></div>
+        ${cod&&!proibido?`<div class="cell"><div class="k">Penalidade</div><div class="v">${esc(f.penalidade)}</div></div><div class="cell"><div class="k">Pontuação</div><div class="v">${esc(f.pontuacao)}</div></div>`:''}
+      </div>
+      ${cod&&!proibido?`<div class="pbtn-row"><button type="button" id="vcp">Copiar dados</button><a href="#${slug(cod)}">Abrir ficha ${cod}</a></div>`:''}`;
+    const c=document.getElementById('vcp');if(c)c.onclick=()=>copy(txt,c);
+  };
+  [[iLim,'lim'],[iVm,'vm']].forEach(([el,k])=>el.addEventListener('input',()=>{s[k]=el.value;clear()}));
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+    s[b.dataset.k]=b.dataset.v;
+    app.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+    if(s.ok)draw();
+  });
+  app.querySelectorAll('[data-lim]').forEach(b=>b.onclick=()=>{iLim.value=s.lim=b.dataset.lim;clear()});
+  document.getElementById('vclr').onclick=()=>{iLim.value=iVm.value=s.lim=s.vm='';clear();iLim.focus()};
+  document.getElementById('vform').onsubmit=e=>{
+    e.preventDefault();
+    const bad=(m,el)=>{clear();err.textContent=m;err.hidden=false;el.focus()};
+    const int=(v,max)=>/^\d+$/.test(v)&&+v>=1&&+v<=max;
+    if(!int(s.lim,150))return bad('Informe o limite do local em km/h (número inteiro).',iLim);
+    if(!int(s.vm,400))return bad('Informe a velocidade medida em km/h (número inteiro).',iVm);
+    err.hidden=true;s.ok=true;draw();out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  if(s.ok)draw();
+}
+
 {const tg=document.getElementById('sidetg'),set=m=>{document.body.classList.toggle('mini',m);const t=m?'Abrir menu':'Recolher menu';tg.title=t;tg.setAttribute('aria-label',t);tg.querySelector('.lb').textContent=t};
 set(store.get('mini',false));tg.onclick=()=>{const m=!document.body.classList.contains('mini');set(m);store.set('mini',m)}}
 function go(h){location.hash=h}
@@ -1552,8 +1716,9 @@ function route(){
   else if(h.startsWith('nota-')){viewNota(h.slice(5));tab='notas'}
   else if(h.startsWith('e-')){viewEstSec(h.slice(2));tab='estudos'}
   else if(h==='peso'){viewPeso();tab='peso'}
+  else if(h==='velocidade')viewVelocidade();
   else {viewHome();tab='inicio'}
-  document.querySelectorAll('nav.tabs a[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===tab||(a.dataset.alt===tab&&!matchMedia('(min-width:900px)').matches)));
+  document.querySelectorAll('nav.tabs a[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===tab||((a.dataset.alt||'').split(' ').includes(tab)&&!matchMedia('(min-width:900px)').matches)));
   back.classList.toggle('on',h!=='inicio');
   const y=pos[h];
   if(h!=='medidas')window.scrollTo(0,goingBack&&y?y:0);

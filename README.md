@@ -44,3 +44,8 @@ e códigos de ficha (ex.: 518-51) viram links.
 Tela `#notas`. As anotações (nome, assunto, observações, fotos e detalhes) ficam só no aparelho, em IndexedDB
 (`autocerto-notas`), e não vão para o GitHub nem para o Cloudflare. Fotos são reduzidas para 1600 px.
 Há backup e restauração em arquivo `.json` na própria tela.
+
+## Fiscalização de velocidade
+
+Tela `#velocidade`, no `index.html` (`VEL_PASSOS`, `VEL_REGRAS` e a calculadora). Fontes: CTB, MBFT e Resolução Contran 798/2020
+com as mudanças da 804/2020. O desconto do radar e as faixas seguem o Anexo III da 798/2020.
