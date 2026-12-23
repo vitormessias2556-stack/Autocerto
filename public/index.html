@@ -337,6 +337,7 @@ a.ref{color:var(--or)}
 .pbfoot span{font-size:13px;font-weight:700;color:var(--mut)}
 .ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 12px;padding:5px;border-radius:16px;background:rgba(8,18,34,.55);border:1px solid var(--line)}
 .ptabs button{min-height:44px;padding:6px 8px;border:0;border-radius:12px;background:transparent;color:var(--mut);font-weight:700;font-size:13px;line-height:1.2;transition:background .15s,color .15s}
+.pfields[hidden]{display:none}
 .ptabs button.on{background:var(--or);color:#101f36}
 .pbanner{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:11px 14px;margin:0 0 12px;border-radius:14px;border:1px solid rgba(241,159,11,.4);background:rgba(241,159,11,.1);color:var(--ink);font-size:14px;font-weight:600}
 .pbanner b{color:var(--or)}
@@ -479,7 +480,7 @@ function viewHome(){
     <a class="qbtn wide" href="#estudos"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span>Para meus estudos<small>Bizuário e anotações</small></span></a>
     <a class="qbtn wide" href="#notas"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span>Minhas anotações<small>Suas notas, fotos e detalhes por assunto</small></span></a>
     <a class="qbtn full" href="#peso"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M6 7l-3 7h6zM18 7l-3 7h6zM8 21h8"/></svg></span><span>Fiscalização de peso<span class="pskill-badge">M 006 · 2025</span><small>Guia simples para iniciantes, cálculo, exceções, anotações e obs. p/ Auto</small></span></a>
-    <a class="qbtn full" href="#velocidade"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.5"/></svg></span><span>Fiscalização de velocidade<small>Cálculo do radar, enquadramento, passo a passo e regras</small></span></a>
+    <a class="qbtn full" href="#velocidade"><span class="ic biz-ic"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.5"/></svg></span><span>Fiscalização de velocidade<small>Cálculo do radar, local, operação do TruCAM e regras</small></span></a>
   </div>
   <h2 class="sec">Por gravidade</h2>
   <div class="quick">${G.slice(1).map(g=>`<a class="qbtn" href="#fichas" data-g="${g}" style="border-left:6px solid ${gcol(g)}"><span>${g}<small>${F.filter(f=>f.gravidade===g).length} fichas</small></span></a>`).join('')}</div>
@@ -1568,8 +1569,8 @@ const VEL_PASSOS=[
 - Precisa **registrar a imagem** do veículo. Sem medidor de velocidade, ==não existe autuação por excesso de velocidade==.`],
   ['Fique visível',`- O portátil é operado por autoridade ou agente **uniformizado**, em viatura **caracterizada e estacionada**, tripé, suporte fixo ou na mão.
 - ==Nada pode esconder== o equipamento ou o operador: placa, árvore, poste, passarela, ponte, viaduto ou marquise.`],
-  ['Descubra o limite do local',`- Vale a **placa R-19**. Só serve placa **fixa**: placa móvel é proibida para fiscalizar excesso de velocidade.
-- Sem placa, vale o limite do **art. 61 do CTB** (veja em Regras).
+  ['Descubra o limite do local',`- Vale a **placa R-19** enquanto você estiver na distância certa dela (confira na aba **Local**). Só serve placa **fixa**: placa móvel é proibida para fiscalizar excesso de velocidade.
+- Sem placa, ou longe demais dela, vale o limite do **art. 61 do CTB** (veja em Regras).
 - Confira se o limite muda para **veículo pesado**.`],
   ['Desconte o erro do radar e enquadre',`- **Velocidade medida até 100 km/h:** desconte ==7 km/h==.
 - **Acima de 100 km/h:** desconte ==7%== e arredonde.
@@ -1599,7 +1600,7 @@ const VEL_REGRAS=[
 - Se houver acesso por outra via entre a placa e o radar, deve haver **mais uma placa** nesse trecho.`],
   ['Veículo leve x pesado',`- **Leve:** ciclomotor, motoneta, motocicleta, triciclo, quadriciclo, automóvel, utilitário, caminhonete e camioneta, com PBT de até ==3.500 kg==.
 - **Pesado:** ônibus, micro-ônibus, caminhão, caminhão-trator, trator, motor-casa, reboque, semirreboque, combinação de veículos e qualquer outro com PBT acima de 3.500 kg.
-> **Pegadinha:** veículo leve **puxando outro veículo** conta como ==pesado==.`],
+> **Pegadinha:** veículo leve **puxando outro veículo** conta como ==pesado==. Picape grande com PBT acima de 3.500 kg, como a RAM, também: sem placa, o limite dela em rodovia é ==90 km/h==.`],
   ['O que precisa constar no auto',`- Além dos dados exigidos pelo CTB, o auto e a notificação devem ter a ==imagem com a placa do veículo==.
 > **Mudança de regra:** a Res. 804/2020 reescreveu o art. 9º da Res. 798/2020 e retirou a lista antiga, que tinha nove itens.`],
   ['Quando NÃO autuar',`- Velocidade considerada **igual ou abaixo** do limite.
@@ -1628,7 +1629,39 @@ const VEL_REGRAS=[
 | Embarque e desembarque de passageiros | 639-43 |
 | Intensa movimentação de pedestres | 639-44 |`]
 ];
-let velState={aba:'calc',via:'rodovia',radar:'portatil',lim:'',vm:'',ok:false};
+// Intervalo entre a placa R-19 e o radar (Anexo IV da Res. 798/2020).
+const velTrecho=(urbana,lim)=>urbana?(lim>=80?[400,500]:[100,300]):(lim>=80?[1000,2000]:[300,1000]);
+const VEL_OPERA=[
+  ['Antes de sair',`- Confira o **certificado do Inmetro**, a bateria e o **cartão SD**.
+- Veja se o **ponto** e os **operadores** já estão cadastrados no equipamento.
+- No cadastro do ponto, preencha os metros com ==3 dígitos== (ex.: 000, 450). O **sentido** é sempre o lado para onde o radar vai apontar.
+- No notebook, coloque o cartão SD ==antes de ligar==.`],
+  ['No local',`- Escolha um ponto seguro para o operador e para o equipamento.
+- Fique **visível**. É proibido esconder o equipamento ou o operador e também ==operar deitado==.
+- Confira a distância da placa R-19 e do radar fixo na aba **Local**.`],
+  ['Configurar o TruCAM (modo manual)',`- **Operador:** toque abaixo de "Nome do Operador", escolha o nome, digite a senha, confirme e salve.
+- **Local:** toque duas vezes abaixo de "Local", escolha o ponto e salve.
+- Confira a **distância de captura** da segunda imagem e deixe o **acompanhamento habilitado**.
+- Salve e aperte o **gatilho** para entrar em operação.`],
+  ['Ajustar a imagem',`- **Íris:** entre ==8 e 11==.
+- **Foco:** entre 4 e ∞, mais perto do ==infinito==.
+- **AGC:** com muitas nuvens, deixe ==ligado==. No modo manual, a seta para a direita **3 vezes** leva até ele.
+- **Shutter:** no modo manual, a seta para a direita **1 vez** leva até ele.
+
+| Shutter | Quando usar |
+| 200 | Ambiente interno |
+| 400 ou 600 | Dia nublado |
+| 800 ou 1k | Dia ensolarado |
+| 1.5k ou 2k | Sol com muito brilho |`],
+  ['Capturar bem a placa',`- Aponte para o veículo: a velocidade aparece logo.
+- Continue acompanhando e, perto do ponto de captura, mantenha a mira ==na placa==.
+> **O que mais faz a imagem ser arquivada**, nesta ordem: placa **ilegível**, veículo **fora do enquadramento** e placa **fora de foco**. Imagem clara ou escura demais pede ajuste de shutter e íris.`],
+  ['Depois da fiscalização',`- **Envie as imagens.**
+- **Registre** a fiscalização na Parte Diária. Use o texto pronto abaixo.
+- **Prepare** o equipamento para a próxima e guarde na maleta, em lugar seco.
+- **Lentes:** limpe com solução própria e pano macio.`]
+];
+let velState={aba:'calc',via:'rodovia',radar:'portatil',lim:'',vm:'',ok:false,area:'rural',llim:'',dist:'',fixo:'',lok:false,pdi:{br:'',km:'',sent:'crescente',placa:'sim',lim:'',kmp:''}};
 function viewVelocidade(){
   const s=velState;
   const seg=(k,opts)=>opts.map(([v,t,d])=>`<button type="button" data-k="${k}" data-v="${v}" class="${s[k]===v?'on':''}" aria-pressed="${s[k]===v}">${t}${d?`<small>${d}</small>`:''}</button>`).join('');
@@ -1652,11 +1685,84 @@ function viewVelocidade(){
     <details class="box"><summary><span class="dot" style="background:var(--leve)"></span><span style="flex:1">Tabela de enquadramento (VC em km/h)</span></summary><div class="biz">${fmt('| Limite | Média 745-50 | Grave 746-30 | Gravíssima 747-10 |\n'+[20,30,40,50,60,70,80,90,100,110,120].map(l=>`| ${l} | ${velFaixas(l).join(' | ')} |`).join('\n'))}</div></details>`;
   const guia=()=>`<div class="pguide">${VEL_PASSOS.map(([t,x],i)=>`<section class="pgstep"><div class="pgstep-h"><span class="pgnum">${i+1}</span><h3>${esc(t)}</h3></div><div class="biz">${fmt(x)}</div></section>`).join('')}</div>`;
   const regras=()=>VEL_REGRAS.map(([t,x],i)=>`<details class="box"${i?'':' open'}><summary><span class="dot" style="background:var(--or)"></span><span style="flex:1">${esc(t)}</span></summary><div class="biz">${fmt(x)}</div></details>`).join('');
+  const num=(id,lb,v,ph,un,step)=>`<label class="pfield">${lb}<span class="inw"><input id="${id}" type="number" min="0" step="${step||1}" inputmode="${step?'decimal':'numeric'}" placeholder="${ph}" value="${esc(v)}"><span class="un">${un}</span></span></label>`;
+  const local=()=>`<form class="pform" id="lform" novalidate><div class="pcard">
+      <div class="ptit">Posso usar o radar portátil neste ponto?</div>
+      <div class="pseg" role="group" aria-label="Tipo de trecho">${seg('area',[['rural','Rodovia rural'],['urbana','Trecho urbano']])}</div>
+      <div class="pfields two" style="margin-top:12px">
+        ${num('l-lim','Limite na placa R-19',s.llim,'Ex.: 80','km/h')}
+        ${num('l-dist','Distância da placa até você',s.dist,'Ex.: 1500','m')}
+        ${num('l-fixo','Distância do radar fixo mais próximo (se houver)',s.fixo,'Deixe vazio se não houver','m')}
+      </div></div>
+      <div class="perr" id="lerr" role="alert" hidden></div>
+      <div class="pacts"><button type="submit" class="pgo">Verificar o ponto</button></div></form>
+    <div id="lres" aria-live="polite"></div>
+    <details class="box" open><summary><span class="dot" style="background:var(--leve)"></span><span style="flex:1">Distâncias para o radar portátil</span></summary><div class="biz">${fmt(`| Trecho e placa | Vale a placa R-19 | Radar fixo |
+| Urbano, 60 ou 70 | 100 a 300 m | mín. 500 m |
+| Urbano, 80 ou mais | 400 a 500 m | mín. 500 m |
+| Rural, 80 ou mais | 1.000 a 2.000 m | mín. 2.000 m |
+
+- Passou da distância máxima da placa? Vale o limite do **art. 61 do CTB**.
+> Urbano = via rural com característica urbana. Se houver outra placa R-19 no caminho, conte a partir da última.`)}</div></details>`;
+  const opera=()=>{const d=s.pdi;return guia()+`<h2 class="sec">Operação do TruCAM</h2>`+VEL_OPERA.map(([t,x])=>`<details class="box"><summary><span class="dot" style="background:var(--or)"></span><span style="flex:1">${esc(t)}</span></summary><div class="biz">${fmt(x)}</div></details>`).join('')+`
+    <section class="pobs" style="margin-top:18px"><div class="pobs-head"><h3>Texto para a Parte Diária</h3></div>
+      <div class="pfields two">${num('d-br','BR',d.br,'Ex.: 010','')}${num('d-km','Km da fiscalização',d.km,'Ex.: 230','km','any')}</div>
+      <div class="pseg" role="group" aria-label="Sentido">${['crescente','decrescente'].map(v=>`<button type="button" data-d="sent" data-v="${v}" class="${d.sent===v?'on':''}" aria-pressed="${d.sent===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div>
+      <div class="pseg" role="group" aria-label="Placa R-19">${[['sim','Com placa R-19'],['nao','Sem placa (art. 61)']].map(([v,t])=>`<button type="button" data-d="placa" data-v="${v}" class="${d.placa===v?'on':''}" aria-pressed="${d.placa===v}">${t}</button>`).join('')}</div>
+      <div class="pfields two" id="d-pl"${d.placa==='sim'?'':' hidden'}>${num('d-lim','Limite na placa',d.lim,'Ex.: 80','km/h')}${num('d-kmp','Km da placa',d.kmp,'Ex.: 229','km','any')}</div>
+      <textarea id="d-txt" readonly style="min-height:200px" aria-label="Texto para a Parte Diária"></textarea>
+      <div class="pbtn-row" style="margin:0"><button type="button" class="pprim" id="d-cp">Copiar texto</button></div></section>`};
   app.innerHTML=`<section class="fhead"><div class="top"><span class="pskill-badge" style="margin-left:0">CTB · RES. CONTRAN 798/2020</span></div>
-    <h1>Fiscalização de velocidade</h1><div class="art">Cálculo da velocidade considerada, enquadramento e regras do radar.</div></section>
-  <div class="ptabs" role="tablist" aria-label="Seções de velocidade">${[['calc','Calcular'],['guia','Passo a passo'],['regras','Regras']].map(([k,t])=>`<button type="button" role="tab" data-tab="${k}" class="${s.aba===k?'on':''}" aria-selected="${s.aba===k}">${t}</button>`).join('')}</div>
-  ${{calc,guia,regras}[s.aba]()}${foot()}`;
+    <h1>Fiscalização de velocidade</h1><div class="art">Cálculo da velocidade considerada, enquadramento, local, operação e regras do radar.</div></section>
+  <div class="ptabs" style="grid-template-columns:repeat(4,minmax(0,1fr))" role="tablist" aria-label="Seções de velocidade">${[['calc','Calcular'],['local','Local'],['opera','Operação'],['regras','Regras']].map(([k,t])=>`<button type="button" role="tab" data-tab="${k}" class="${s.aba===k?'on':''}" aria-selected="${s.aba===k}">${t}</button>`).join('')}</div>
+  ${{calc,local,opera,regras}[s.aba]()}${foot()}`;
   app.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{s.aba=b.dataset.tab;viewVelocidade()});
+  if(s.aba==='local'){
+    const iL=document.getElementById('l-lim'),iD=document.getElementById('l-dist'),iF=document.getElementById('l-fixo'),err=document.getElementById('lerr'),out=document.getElementById('lres');
+    const clear=()=>{s.lok=false;out.innerHTML='';err.hidden=true};
+    const draw=()=>{
+      const urb=s.area==='urbana',lim=+s.llim,d=+s.dist,[a,b]=velTrecho(urb,lim),mf=urb?500:2000,ml=urb?60:80,m=v=>v.toLocaleString('pt-BR')+' m';
+      let ok=false,t,x;
+      if(s.fixo!==''&&+s.fixo<mf){t='Não: perto demais de um radar fixo';x=`O portátil precisa ficar a pelo menos ${m(mf)} do radar fixo.`}
+      else if(d<a){t='Ainda não: perto demais da placa';x=`Com placa de ${lim} km/h, comece a ${m(a)} da placa.`}
+      else if(d<=b){
+        if(lim<ml){t='Não: limite baixo para o portátil';x=`Neste tipo de via, o portátil exige limite de ${ml} km/h ou mais.`}
+        else{ok=true;t=`Sim: vale a placa de ${lim} km/h`;x=`Autue a partir de ${velMinima(lim)} km/h medidos pelo radar.`}
+      }else{ok=true;t='Sim, mas a placa não vale mais aqui';x=`Você passou de ${m(b)} da placa. Use o limite do art. 61 do CTB. Em rodovia: 110 km/h (pista dupla) ou 100 km/h (pista simples) para leves e motos, e 90 km/h para os demais.`}
+      out.innerHTML=`<section class="pstatus ${ok?'ok':'err'}"><span class="ptag">${ok?'PODE FISCALIZAR':'NÃO FISCALIZE AQUI'}</span><div class="pval" style="font-size:24px">${t}</div><p class="psub">${x}</p></section>
+      <svg viewBox="0 0 340 92" role="img" aria-label="Da placa até ${m(a)}: não fiscalizar. De ${m(a)} a ${m(b)}: vale a placa. Depois: art. 61." style="width:100%;height:auto;display:block;margin:4px 0 14px" font-family="inherit" font-size="11" font-weight="700" text-anchor="middle">
+        <rect x="26" y="34" width="84" height="16" fill="#51617c"/><rect x="110" y="34" width="120" height="16" fill="#1f9d55"/><rect x="230" y="34" width="104" height="16" fill="#f19f0b"/>
+        <circle cx="16" cy="42" r="13" fill="#fff" stroke="#e0342b" stroke-width="3.5"/><text x="16" y="46" fill="#101f36">${lim}</text>
+        <g fill="#d3dceb"><text x="68" y="26">Aguarde</text><text x="170" y="26">Vale a placa</text><text x="282" y="26">Vale o art. 61</text><text x="110" y="66">${m(a)}</text><text x="230" y="66">${m(b)}</text></g>
+        <path d="M${d<a?26+84*d/a:d<=b?110+120*(d-a)/(b-a):Math.min(326,230+104*(d-b)/b)} 53l6 11h-12z" fill="#fff" transform="translate(0 14)"/></svg>`;
+    };
+    [[iL,'llim'],[iD,'dist'],[iF,'fixo']].forEach(([el,k])=>el.addEventListener('input',()=>{s[k]=el.value;clear()}));
+    app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{s.area=b.dataset.v;app.querySelectorAll('[data-k]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});if(s.lok)draw()});
+    document.getElementById('lform').onsubmit=e=>{
+      e.preventDefault();
+      const bad=(m,el)=>{clear();err.textContent=m;err.hidden=false;el.focus()};
+      if(!/^\d+$/.test(s.llim)||+s.llim<1||+s.llim>150)return bad('Informe o limite da placa em km/h. Sem placa, vale o art. 61 do CTB (veja em Regras).',iL);
+      if(!/^\d+$/.test(s.dist))return bad('Informe a distância da placa em metros (número inteiro).',iD);
+      if(iF.validity.badInput||(s.fixo!==''&&!/^\d+$/.test(s.fixo)))return bad('Informe a distância do radar fixo em metros ou deixe vazio.',iF);
+      err.hidden=true;s.lok=true;draw();out.scrollIntoView({behavior:'smooth',block:'nearest'});
+    };
+    if(s.lok)draw();
+    return;
+  }
+  if(s.aba==='opera'){
+    const d=s.pdi,ta=document.getElementById('d-txt'),v=(x,p)=>x===''?p:String(x).replace('.',',');
+    const upd=()=>{
+      const lim=+d.lim,ini=`Foi realizada operação com o radar fotográfico, de acordo com o Manual 04, na BR ${v(d.br,'___')}, km ${v(d.km,'___')}, sentido ${d.sent}, `;
+      ta.value=d.placa==='sim'
+        ?ini+`com captura a partir de ${d.lim!==''&&lim>=1&&lim<=150&&Number.isInteger(lim)?velMinima(lim):'___'} km/h para todos os veículos, considerando a existência de uma placa R-19 de ${v(d.lim,'___')} km/h para todos os veículos, localizada no km ${v(d.kmp,'___')}, no mesmo sentido.`
+        :ini+'com velocidade de acordo com o art. 61 do CTB, em virtude da inexistência de placa de regulamentação R-19 dentro dos limites regulamentares.';
+      document.getElementById('d-pl').hidden=d.placa!=='sim';
+    };
+    [['d-br','br'],['d-km','km'],['d-lim','lim'],['d-kmp','kmp']].forEach(([id,k])=>{const el=document.getElementById(id);el.addEventListener('input',()=>{d[k]=el.value;upd()})});
+    app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{d[b.dataset.d]=b.dataset.v;app.querySelectorAll(`[data-d="${b.dataset.d}"]`).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});upd()});
+    document.getElementById('d-cp').onclick=e=>copy(ta.value,e.currentTarget);
+    upd();return;
+  }
   if(s.aba!=='calc')return;
 
   const iLim=document.getElementById('v-lim'),iVm=document.getElementById('v-vm'),err=document.getElementById('verr'),out=document.getElementById('vres');

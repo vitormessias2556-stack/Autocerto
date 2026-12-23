@@ -47,5 +47,6 @@ Há backup e restauração em arquivo `.json` na própria tela.
 
 ## Fiscalização de velocidade
 
-Tela `#velocidade`, no `index.html` (`VEL_PASSOS`, `VEL_REGRAS` e a calculadora). Fontes: CTB, MBFT e Resolução Contran 798/2020
-com as mudanças da 804/2020. O desconto do radar e as faixas seguem o Anexo III da 798/2020.
+Tela `#velocidade`, no `index.html` (`VEL_PASSOS`, `VEL_OPERA`, `VEL_REGRAS`, a calculadora e a verificação do local). Fontes: CTB, MBFT e Resolução Contran 798/2020
+com as mudanças da 804/2020. A operação do TruCAM vem do
+nivelamento OTEVEL, sem senhas, nomes ou telas de sistemas internos. O desconto do radar e as faixas seguem o Anexo III da 798/2020.
