@@ -1,8 +1,10 @@
 /sw.js
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-store, must-revalidate
 /index.html
-  Cache-Control: no-cache
+  Cache-Control: private, no-store
+/auth.html
+  Cache-Control: private, no-store
 /*.json
-  Cache-Control: no-cache
+  Cache-Control: private, no-store
 /manifest.webmanifest
   Content-Type: application/manifest+json

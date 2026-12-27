@@ -5,33 +5,53 @@ Funciona no celular, pode ser instalado na tela inicial e funciona sem internet 
 
 ## Estrutura
 
-- `public/` — o site publicado (é esta pasta que o Cloudflare Pages serve)
-  - `index.html` — o app inteiro (tela, busca, fichas, Parte Geral)
-  - `fichas.json` — as 411 fichas
-  - `parte-geral.json` — o texto da Parte Geral
-  - `manifest.webmanifest`, `icons/` — o que permite instalar como app
-  - `sw.js` — guarda os arquivos no celular para funcionar offline
-  - `_headers` — regras de cache do Cloudflare
+- `worker/index.js` — Cloudflare Worker que protege o app, valida sessões e fornece a API de autenticação e do painel do administrador
+- `migrations/0001_init.sql` — esquema do banco Cloudflare D1 (`users`, `sessions`, `rate_limits`, `audit_log`)
+- `public/` — arquivos do app servidos pelo Worker (`run_worker_first: true`)
+  - `auth.html` — tela de acesso fechado (Entrar, Solicitar acesso por nome/e-mail/senha e configuração inicial do admin)
+  - `index.html` — o app protegido (busca, fichas, Parte Geral, Estudos, Peso, Velocidade, `#admin` e `#conta`)
+  - `fichas.json`, `parte-geral.json`, `estudos.json` — dados protegidos (exigem sessão aprovada)
+  - `manifest.webmanifest`, `icons/` — metadados para instalar como app
+  - `sw.js` — cache offline somente após o login; apaga os dados salvos se o admin bloquear/revogar o acesso
+  - `_headers` — regras de cache
 - `scripts/` — scripts Python (PyMuPDF) que extraíram os dados do PDF oficial
 
 ## Fonte dos dados
 
 PDF oficial do MBFT no gov.br (Resolução Contran 985/2022, versão de jan/2023).
 
-## Publicação (Cloudflare)
+## App fechado e Controle de acesso (Cloudflare Workers + D1)
 
-Cloudflare Workers: o `wrangler.jsonc` já aponta para `public/` (comando de deploy `npx wrangler deploy`, build vazio).
+O AutoCerto é **fechado no servidor**: visitantes sem sessão aprovada só veem `auth.html`, e tanto o `index.html` quanto os arquivos de dados (`fichas.json`, `parte-geral.json`, `estudos.json` e imagens internas) retornam `401` se acessados sem login aprovado.
 
-Ou, se usar Cloudflare Pages:
+### Como funciona o fluxo
+1. O usuário abre o app, toca em **Solicitar acesso** e informa **Nome completo**, **E-mail** e **Senha**. O cadastro entra como **Pendente**.
+2. Somente após o **Administrador** liberar o cadastro no painel **Controle de acesso (`#admin`)** o usuário consegue entrar.
+3. No painel `#admin`, o administrador pode **aprovar**, **recusar**, **bloquear imediatamente** (derrubando todas as sessões ativas na hora), **reativar**, **cadastrar e liberar usuários diretamente**, **redefinir senhas**, **promover/remover admins** e acompanhar o **histórico de ações**.
+4. Depois de entrar, o app continua funcionando **offline** no celular. Assim que o aparelho volta a ter internet (ou ao reabrir a aba), a sessão é revalidada automaticamente em `/api/auth/me` — se o admin tiver bloqueado o usuário, a cópia offline é apagada na hora e o app volta para a tela de bloqueio.
 
-- Framework preset: **None**
-- Build command: *(vazio)*
-- Build output directory: `public`
+### Configuração na Cloudflare (Workers + D1)
+
+O `wrangler.jsonc` já declara o Worker (`worker/index.js`), os assets protegidos (`run_worker_first: true`) e o binding D1 `DB` (`autocerto-db`).
+
+1. **Banco D1**:
+   - No primeiro `npx wrangler deploy`, o Wrangler cria automaticamente o banco `autocerto-db` (ou você pode criá-lo manualmente no painel da Cloudflare em **Storage & Databases → D1** e vincular ao Worker `autocerto` com o nome de variável **`DB`**).
+   - As tabelas são criadas automaticamente na primeira requisição (e também ficam versionadas em `migrations/0001_init.sql` caso queira rodar `npx wrangler d1 migrations apply autocerto-db --remote`).
+2. **Definir o Administrador principal (recomendado antes de publicar)**:
+   - No painel da Cloudflare (**Workers & Pages → autocerto → Settings → Variables and Secrets**), adicione:
+     - `ADMIN_EMAIL` (Text ou Secret) — seu e-mail de administrador
+     - `ADMIN_PASSWORD` (Secret) — sua senha inicial (mínimo 6 caracteres)
+     - `ADMIN_NAME` *(opcional)* — seu nome exibido no app
+   - Alternativa: se preferir criar o admin pela tela inicial do app, defina o secret `SETUP_KEY` na Cloudflare para exigir uma chave na tela de configuração inicial (evitando que outra pessoa crie o primeiro admin).
+3. **Publicação**:
+   - `npx wrangler deploy` (ou deploy automático via GitHub no Cloudflare Workers Builds).
+
+> **Dica de segurança:** se quiser impedir também a visualização do código e dos arquivos `.json` no GitHub, altere a visibilidade do repositório para **Privado** em *Settings → Danger Zone → Change visibility*.
 
 ## Ao atualizar os dados
 
-Depois de mudar `fichas.json`, `parte-geral.json` ou `index.html`, aumente `VERSION` em `public/sw.js`
-(por exemplo de `v1` para `v2`) para os celulares baixarem a versão nova.
+Depois de mudar `fichas.json`, `parte-geral.json`, `estudos.json` ou `index.html`, aumente `VERSION` em `public/sw.js`
+(por exemplo de `v12` para `v13`) para os celulares baixarem a versão nova.
 
 ## Para meus estudos (bizuário)
 

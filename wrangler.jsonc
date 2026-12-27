@@ -1,9 +1,22 @@
 {
-  // Cloudflare Workers: publica a pasta public/ como site estático.
+  // Cloudflare Workers: API de autenticação/admin + assets protegidos em public/.
   "name": "autocerto",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  // Banco D1 para cadastros, aprovações e sessões.
+  // No primeiro deploy, o Wrangler cria o banco automaticamente se não houver database_id.
+  // Depois você pode opcionalmente preencher "database_id" com o ID exibido no painel da Cloudflare.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "autocerto-db",
+      "migrations_dir": "./migrations"
+    }
+  ]
 }

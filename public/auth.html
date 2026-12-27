@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AutoCerto — Acesso restrito</title>
+<meta name="description" content="AutoCerto — Acesso restrito a usuários autorizados pelo administrador.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1526">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a1526;
+  --navy:#101f36;
+  --card:rgba(26,46,78,.58);
+  --line:rgba(150,180,230,.18);
+  --ink:#eef2f8;
+  --mut:#9aa8c0;
+  --or:#f19f0b;
+  --ok:#1f9d55;
+  --err:#e0342b;
+  --glass:blur(16px) saturate(140%);
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(900px 600px at 85% 95%,rgba(241,159,11,.15),transparent 60%),
+    radial-gradient(800px 500px at 10% 0%,rgba(47,110,220,.18),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink);
+  font:16px/1.5 "Source Sans 3",system-ui,sans-serif;
+}
+h1,h2,.brand,.pill{font-family:Archivo,system-ui,sans-serif}
+.wrap{width:min(440px,100%);display:grid;gap:16px}
+.head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.logo-row{display:flex;align-items:center;gap:12px}
+.logo-row img{width:44px;height:48px}
+.brand{font-weight:800;font-size:30px;line-height:1;letter-spacing:-.01em}
+.brand b{color:var(--or)}
+.tag{font-size:11px;letter-spacing:.1em;color:#c9d3e3;margin-top:3px;text-align:left}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.07em;
+  background:rgba(241,159,11,.14);
+  border:1px solid rgba(241,159,11,.48);
+  color:var(--or);
+}
+.pill svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:22px 20px;
+  -webkit-backdrop-filter:var(--glass);
+  backdrop-filter:var(--glass);
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+  display:grid;
+  gap:16px;
+}
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  padding:5px;border-radius:14px;
+  background:rgba(8,18,34,.62);
+  border:1px solid var(--line);
+}
+.tabs button{
+  height:42px;border:0;border-radius:10px;
+  background:transparent;color:var(--mut);
+  font:700 15px "Source Sans 3",system-ui,sans-serif;
+  cursor:pointer;transition:background .15s,color .15s;
+}
+.tabs button.on{background:var(--or);color:#101f36}
+.intro{margin:0;font-size:15px;color:#cbd6e8;line-height:1.45}
+.intro b{color:#fff}
+form{display:grid;gap:13px}
+label.fld{display:grid;gap:6px;font-size:14px;font-weight:700;color:#d6e0f0}
+.inw{position:relative;display:flex;align-items:center}
+input{
+  width:100%;height:48px;
+  padding:0 14px;border-radius:12px;
+  border:1.5px solid var(--line);
+  background:rgba(8,18,34,.66);
+  color:var(--ink);
+  font:16px/1.2 "Source Sans 3",system-ui,sans-serif;
+}
+.inw input{padding-right:48px}
+input::placeholder{color:#7687a3}
+input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(241,159,11,.16)}
+.eye{
+  position:absolute;right:4px;top:50%;translate:0 -50%;
+  width:40px;height:40px;border:0;border-radius:10px;
+  background:transparent;color:var(--mut);cursor:pointer;
+  display:grid;place-items:center;
+}
+.eye:hover{color:#fff}
+.eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{
+  height:50px;border:0;border-radius:14px;
+  background:var(--or);color:#101f36;
+  font:800 16px Archivo,system-ui,sans-serif;
+  cursor:pointer;transition:filter .15s,opacity .15s;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.sec{
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--line);
+  color:var(--ink);
+  font-family:"Source Sans 3",system-ui,sans-serif;
+  font-weight:700;
+}
+.alert{
+  border-radius:14px;padding:12px 14px;
+  font-size:14px;line-height:1.45;
+  border:1px solid rgba(241,159,11,.45);
+  background:rgba(241,159,11,.12);
+  color:#f8e6c2;
+}
+.alert b{display:block;font-family:Archivo,system-ui,sans-serif;font-size:15px;margin-bottom:2px;color:#fff}
+.alert.err{border-color:rgba(224,52,43,.65);background:rgba(224,52,43,.16);color:#ffd4d1}
+.alert.ok{border-color:rgba(31,157,85,.6);background:rgba(31,157,85,.16);color:#d4f7e2}
+.alert.warn{border-color:rgba(241,159,11,.55);background:rgba(241,159,11,.13)}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:0;line-height:1.45}
+.done-box{display:grid;gap:14px;text-align:center;padding:6px 0}
+.done-ic{
+  width:56px;height:56px;margin:0 auto;border-radius:16px;
+  display:grid;place-items:center;
+  background:rgba(31,157,85,.18);border:1px solid rgba(31,157,85,.55);color:#4ee38d;
+}
+.done-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.done-box h2{margin:0;font-size:21px}
+.done-box p{margin:0;color:#cbd6e8;font-size:15px}
+.code-hint{
+  text-align:left;background:rgba(8,18,34,.7);border:1px solid var(--line);
+  border-radius:12px;padding:12px;font-size:13px;color:#cbd6e8;line-height:1.5;
+}
+.code-hint code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--or)}
+.loading{text-align:center;color:var(--mut);padding:26px 8px;font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head">
+    <div class="logo-row">
+      <img src="mark.png" alt="">
+      <div>
+        <div class="brand">Auto<b>Certo</b></div>
+        <div class="tag">FISCALIZAÇÃO DE TRÂNSITO</div>
+      </div>
+    </div>
+    <span class="pill">
+      <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      APP FECHADO · ACESSO CONTROLADO
+    </span>
+  </div>
+
+  <div id="banner" class="alert" hidden></div>
+
+  <section id="panel" class="card" aria-live="polite">
+    <div class="loading">Verificando acesso…</div>
+  </section>
+
+  <p class="note">Somente pessoas liberadas pelo administrador podem acessar o AutoCerto.</p>
+</main>
+
+<script>
+(() => {
+  const panel = document.getElementById('panel');
+  const banner = document.getElementById('banner');
+  const esc = (s) =>
+    String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // Limpa qualquer cache offline privado antigo assim que cair na tela de acesso fechado
+  async function purgePrivateCaches() {
+    try {
+      localStorage.removeItem('ac-auth-user');
+    } catch {}
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(
+          keys
+            .filter((k) => /^autocerto-v\d+/.test(k) || k.startsWith('autocerto-priv-'))
+            .map((k) => caches.delete(k))
+        );
+      }
+    } catch {}
+    try {
+      if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_PRIVATE_CACHE' });
+      }
+    } catch {}
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+  purgePrivateCaches();
+
+  const params = new URLSearchParams(location.search);
+  const reason = params.get('reason');
+  if (reason === 'blocked') {
+    showBanner('err', 'Acesso bloqueado', 'Seu acesso ao AutoCerto foi bloqueado pelo administrador.');
+  } else if (reason === 'revoked') {
+    showBanner('err', 'Acesso encerrado', 'Sua sessão foi encerrada ou revogada pelo administrador. Entre novamente se estiver liberado.');
+  } else if (reason === 'logout') {
+    showBanner('ok', 'Você saiu da conta', 'Os dados offline deste aparelho foram limpos com segurança.');
+  }
+  if (reason) {
+    history.replaceState(null, '', '/');
+  }
+
+  function showBanner(kind, title, text) {
+    banner.className = 'alert ' + (kind || '');
+    banner.innerHTML = (title ? `<b>${esc(title)}</b>` : '') + esc(text);
+    banner.hidden = false;
+  }
+
+  function wirePasswordToggles(root) {
+    root.querySelectorAll('.eye').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = btn.previousElementSibling;
+        if (!input) return;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+      });
+    });
+  }
+
+  const eyeBtn =
+    '<button type="button" class="eye" aria-label="Mostrar senha"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></button>';
+
+  let activeTab = 'login';
+
+  function renderAuth(tab = 'login', prefillEmail = '') {
+    activeTab = tab;
+    panel.innerHTML = `
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="login" class="${tab === 'login' ? 'on' : ''}" aria-selected="${tab === 'login'}">Entrar</button>
+        <button type="button" role="tab" data-tab="register" class="${tab === 'register' ? 'on' : ''}" aria-selected="${tab === 'register'}">Solicitar acesso</button>
+      </div>
+      <div id="msg" class="alert" hidden></div>
+      ${
+        tab === 'login'
+          ? `
+        <p class="intro">Entre com o <b>e-mail</b> e a <b>senha</b> cadastrados e liberados pelo administrador.</p>
+        <form id="f-login" novalidate>
+          <label class="fld">E-mail
+            <input id="l-email" type="email" autocomplete="email" inputmode="email" placeholder="seu.email@exemplo.com" value="${esc(prefillEmail)}" required>
+          </label>
+          <label class="fld">Senha
+            <div class="inw">
+              <input id="l-pass" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+              ${eyeBtn}
+            </div>
+          </label>
+          <button type="submit" class="btn" id="l-go">Entrar no AutoCerto</button>
+        </form>
+      `
+          : `
+        <p class="intro">Preencha seu <b>nome</b>, <b>e-mail</b> e crie uma <b>senha</b>. O acesso só será liberado após aprovação do administrador.</p>
+        <form id="f-reg" novalidate>
+          <label class="fld">Nome completo
+            <input id="r-name" type="text" autocomplete="name" placeholder="Ex.: Carlos Silva" maxlength="100" required>
+          </label>
+          <label class="fld">E-mail
+            <input id="r-email" type="email" autocomplete="email" inputmode="email" placeholder="seu.email@exemplo.com" maxlength="160" value="${esc(prefillEmail)}" required>
+          </label>
+          <label class="fld">Criar senha (mínimo 6 caracteres)
+            <div class="inw">
+              <input id="r-pass" type="password" autocomplete="new-password" placeholder="Crie uma senha" minlength="6" maxlength="128" required>
+              ${eyeBtn}
+            </div>
+          </label>
+          <label class="fld">Confirmar senha
+            <div class="inw">
+              <input id="r-pass2" type="password" autocomplete="new-password" placeholder="Repita a senha" minlength="6" maxlength="128" required>
+              ${eyeBtn}
+            </div>
+          </label>
+          <button type="submit" class="btn" id="r-go">Enviar solicitação de acesso</button>
+        </form>
+      `
+      }
+    `;
+
+    wirePasswordToggles(panel);
+    panel.querySelectorAll('[data-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        banner.hidden = true;
+        const curEmail = (panel.querySelector('input[type="email"]')?.value || '').trim();
+        renderAuth(b.dataset.tab, curEmail);
+      });
+    });
+
+    const msgEl = document.getElementById('msg');
+    const setMsg = (kind, title, text) => {
+      msgEl.className = 'alert ' + kind;
+      msgEl.innerHTML = (title ? `<b>${esc(title)}</b>` : '') + esc(text);
+      msgEl.hidden = false;
+    };
+
+    const fLogin = document.getElementById('f-login');
+    if (fLogin) {
+      fLogin.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        msgEl.hidden = true;
+        const email = document.getElementById('l-email').value.trim();
+        const password = document.getElementById('l-pass').value;
+        if (!email || !password) {
+          return setMsg('err', 'Campos obrigatórios', 'Informe seu e-mail e sua senha.');
+        }
+        const btn = document.getElementById('l-go');
+        btn.disabled = true;
+        btn.textContent = 'Entrando…';
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const title =
+              data.code === 'PENDING'
+                ? 'Aguardando aprovação'
+                : data.code === 'BLOCKED'
+                  ? 'Acesso bloqueado'
+                  : data.code === 'REJECTED'
+                    ? 'Solicitação recusada'
+                    : 'Não foi possível entrar';
+            const kind = data.code === 'PENDING' ? 'warn' : 'err';
+            setMsg(kind, title, data.error || 'Verifique seus dados e tente novamente.');
+            btn.disabled = false;
+            btn.textContent = 'Entrar no AutoCerto';
+            return;
+          }
+          try {
+            localStorage.setItem('ac-auth-user', JSON.stringify(data.user));
+          } catch {}
+          location.replace('/');
+        } catch {
+          setMsg('err', 'Sem conexão', 'Não foi possível falar com o servidor. Verifique sua internet.');
+          btn.disabled = false;
+          btn.textContent = 'Entrar no AutoCerto';
+        }
+      });
+    }
+
+    const fReg = document.getElementById('f-reg');
+    if (fReg) {
+      fReg.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        msgEl.hidden = true;
+        const name = document.getElementById('r-name').value.trim();
+        const email = document.getElementById('r-email').value.trim();
+        const password = document.getElementById('r-pass').value;
+        const password2 = document.getElementById('r-pass2').value;
+        if (name.length < 2) {
+          return setMsg('err', 'Nome incompleto', 'Informe seu nome completo.');
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          return setMsg('err', 'E-mail inválido', 'Confira o endereço de e-mail digitado.');
+        }
+        if (password.length < 6) {
+          return setMsg('err', 'Senha curta', 'Crie uma senha com pelo menos 6 caracteres.');
+        }
+        if (password !== password2) {
+          return setMsg('err', 'Senhas diferentes', 'A confirmação da senha não confere.');
+        }
+
+        const btn = document.getElementById('r-go');
+        btn.disabled = true;
+        btn.textContent = 'Enviando…';
+        try {
+          const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ name, email, password }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            setMsg(
+              data.code === 'ALREADY_PENDING' ? 'warn' : 'err',
+              data.code === 'ALREADY_PENDING' ? 'Cadastro já enviado' : 'Não foi possível cadastrar',
+              data.error || 'Tente novamente.'
+            );
+            btn.disabled = false;
+            btn.textContent = 'Enviar solicitação de acesso';
+            return;
+          }
+          renderPendingSent(name, email);
+        } catch {
+          setMsg('err', 'Sem conexão', 'Verifique sua internet e tente novamente.');
+          btn.disabled = false;
+          btn.textContent = 'Enviar solicitação de acesso';
+        }
+      });
+    }
+  }
+
+  function renderPendingSent(name, email) {
+    banner.hidden = true;
+    panel.innerHTML = `
+      <div class="done-box">
+        <div class="done-ic">
+          <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h2>Solicitação enviada!</h2>
+        <p><b>${esc(name)}</b> (${esc(email)}), seu cadastro foi registrado e está na fila de aprovação.</p>
+        <p>Assim que o administrador liberar seu acesso, volte aqui e entre com seu e-mail e senha.</p>
+        <button type="button" class="btn sec" id="back-login">Voltar para Entrar</button>
+      </div>
+    `;
+    document.getElementById('back-login').addEventListener('click', () => renderAuth('login', email));
+  }
+
+  function renderSetup(setupKeyRequired) {
+    panel.innerHTML = `
+      <div class="alert warn">
+        <b>Configuração inicial do Administrador</b>
+        Crie a conta do primeiro administrador. Assim que salvar, o AutoCerto ficará fechado e somente pessoas liberadas por você poderão entrar.
+      </div>
+      <div id="msg" class="alert" hidden></div>
+      <form id="f-setup" novalidate>
+        <label class="fld">Nome do administrador
+          <input id="s-name" type="text" autocomplete="name" placeholder="Seu nome" maxlength="100" required>
+        </label>
+        <label class="fld">E-mail do administrador
+          <input id="s-email" type="email" autocomplete="email" inputmode="email" placeholder="admin@exemplo.com" maxlength="160" required>
+        </label>
+        <label class="fld">Senha de acesso (mínimo 6 caracteres)
+          <div class="inw">
+            <input id="s-pass" type="password" autocomplete="new-password" placeholder="Crie uma senha forte" minlength="6" maxlength="128" required>
+            ${eyeBtn}
+          </div>
+        </label>
+        <label class="fld">Confirmar senha
+          <div class="inw">
+            <input id="s-pass2" type="password" autocomplete="new-password" placeholder="Repita a senha" minlength="6" maxlength="128" required>
+            ${eyeBtn}
+          </div>
+        </label>
+        ${
+          setupKeyRequired
+            ? `<label class="fld">Chave de configuração (SETUP_KEY)
+                <input id="s-key" type="password" autocomplete="off" placeholder="Chave definida na Cloudflare" required>
+              </label>`
+            : ''
+        }
+        <button type="submit" class="btn" id="s-go">Criar administrador e fechar o app</button>
+      </form>
+    `;
+    wirePasswordToggles(panel);
+
+    const msgEl = document.getElementById('msg');
+    const setMsg = (title, text) => {
+      msgEl.className = 'alert err';
+      msgEl.innerHTML = `<b>${esc(title)}</b>${esc(text)}`;
+      msgEl.hidden = false;
+    };
+
+    document.getElementById('f-setup').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msgEl.hidden = true;
+      const name = document.getElementById('s-name').value.trim();
+      const email = document.getElementById('s-email').value.trim();
+      const password = document.getElementById('s-pass').value;
+      const password2 = document.getElementById('s-pass2').value;
+      const setupKey = setupKeyRequired ? document.getElementById('s-key').value : '';
+      if (name.length < 2) return setMsg('Nome inválido', 'Informe o nome do administrador.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setMsg('E-mail inválido', 'Informe um e-mail válido.');
+      if (password.length < 6) return setMsg('Senha curta', 'Use pelo menos 6 caracteres.');
+      if (password !== password2) return setMsg('Senhas diferentes', 'A confirmação da senha não confere.');
+
+      const btn = document.getElementById('s-go');
+      btn.disabled = true;
+      btn.textContent = 'Configurando…';
+      try {
+        const res = await fetch('/api/auth/setup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ name, email, password, setupKey }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (data.code === 'ALREADY_CONFIGURED') {
+            renderAuth('login', email);
+            return;
+          }
+          setMsg('Erro na configuração', data.error || 'Tente novamente.');
+          btn.disabled = false;
+          btn.textContent = 'Criar administrador e fechar o app';
+          return;
+        }
+        try {
+          localStorage.setItem('ac-auth-user', JSON.stringify(data.user));
+        } catch {}
+        location.replace('/');
+      } catch {
+        setMsg('Sem conexão', 'Verifique sua internet e tente novamente.');
+        btn.disabled = false;
+        btn.textContent = 'Criar administrador e fechar o app';
+      }
+    });
+  }
+
+  function renderDbMissing(errText) {
+    panel.innerHTML = `
+      <div class="alert err">
+        <b>Banco D1 ainda não vinculado</b>
+        ${esc(errText || 'O app permanece fechado até que o banco Cloudflare D1 (binding DB) esteja configurado no Worker.')}
+      </div>
+      <div class="code-hint">
+        1. No painel da Cloudflare, abra <code>Workers &amp; Pages → autocerto → Settings → Bindings</code>.<br>
+        2. Crie ou vincule um banco <code>D1 Database</code> com o nome de variável <code>DB</code>.<br>
+        3. Faça um novo deploy (ou use <code>npx wrangler deploy</code>).
+      </div>
+      <button type="button" class="btn sec" onclick="location.reload()">Verificar novamente</button>
+    `;
+  }
+
+  async function init() {
+    try {
+      const res = await fetch('/api/auth/status', { credentials: 'same-origin', cache: 'no-store' });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 503 || data.code === 'DB_NOT_CONFIGURED') {
+        renderDbMissing(data.error);
+        return;
+      }
+      if (data.authenticated) {
+        try {
+          localStorage.setItem('ac-auth-user', JSON.stringify(data.user));
+        } catch {}
+        location.replace('/');
+        return;
+      }
+      if (data.needsSetup) {
+        renderSetup(Boolean(data.setupKeyRequired));
+        return;
+      }
+      renderAuth('login');
+    } catch {
+      panel.innerHTML = `
+        <div class="alert err">
+          <b>Sem conexão com o servidor</b>
+          Conecte-se à internet para entrar ou solicitar acesso ao AutoCerto.
+        </div>
+        <button type="button" class="btn" onclick="location.reload()">Tentar novamente</button>
+      `;
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
