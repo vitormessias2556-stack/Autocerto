@@ -10,12 +10,11 @@
     "run_worker_first": true
   },
   // Banco D1 para cadastros, aprovações e sessões.
-  // No primeiro deploy, o Wrangler cria o banco automaticamente se não houver database_id.
-  // Depois você pode opcionalmente preencher "database_id" com o ID exibido no painel da Cloudflare.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "autocerto-db",
+      "database_id": "4f14b7b3-5b18-4a67-9787-cdbf50d6e8b0",
       "migrations_dir": "./migrations"
     }
   ]
